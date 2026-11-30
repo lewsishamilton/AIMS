@@ -98,17 +98,26 @@ export default function PgProgrammeDetailPage({ slug }: { slug: string }) {
   );
 }
 
+/** Intro: gradient heading with an orange accent bar, and black body text. */
 function Intro({ d }: { d: PgProgrammeDetail }) {
   return (
     <section className="mx-auto grid max-w-[1200px] items-stretch gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_420px] lg:py-20">
       {/* Heading at the top, justified text ending level with the glance card's bottom edge. */}
       <div className="flex flex-col justify-between gap-5">
-        <h2 className={`max-w-xl ${H2}`}>{d.introHeading}</h2>
+          <div className="max-w-xl">
+            <h2 className="font-['Manrope',sans-serif] text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-[46px]">
+              {/* Deep navy → royal blue → saffron gradient text. */}
+              <span className="bg-linear-to-r from-[#0d2346] via-[#1D4ED8] to-[#D9581A] bg-clip-text text-transparent dark:from-white dark:via-[#93C5FD] dark:to-[#F59E5B]">
+                {d.introHeading}
+              </span>
+            </h2>
+            <span aria-hidden="true" className="mt-4 block h-1.5 w-24 rounded-full bg-linear-to-r from-[#D9581A] to-[#F59E5B]" />
+          </div>
         <div>
           {d.intro.map((p, i) => (
             <p
               key={p.slice(0, 20)}
-              className={`${i ? "mt-5" : ""} text-left sm:text-justify text-[19px] leading-[1.9] text-[#3d3d3d] [hyphens:auto] dark:text-slate-300`}
+              className={`${i ? "mt-5" : ""} text-left sm:text-justify text-[19px] font-semibold leading-[1.9] text-black [hyphens:auto] dark:text-white`}
             >
               {p}
             </p>
@@ -230,7 +239,7 @@ function ProgramDetails({ d }: { d: PgProgrammeDetail }) {
                     className={`h-3 w-3 shrink-0 rounded-full bg-gradient-to-br shadow-[0_0_0_4px_rgba(19,42,82,0.06)] transition-transform duration-300 group-hover:scale-125 ${badge}`}
                   />
                   <span
-                    className="flex-1 text-left sm:text-justify text-base leading-relaxed text-[#2b2b2b] [hyphens:auto] sm:text-lg dark:text-slate-200"
+                    className="flex-1 text-left sm:text-justify text-base font-semibold leading-relaxed text-black [hyphens:auto] sm:text-lg dark:text-white"
                   >
                     {x}
                   </span>
