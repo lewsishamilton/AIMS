@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT, localDigits, telHref } from "../../data/siteInfo";
 import { motion } from "motion/react";
-import logo from "../../assets/logo.webp";
-import logoWhite from "../../assets/logo-white.webp";
 import {
   Phone,
   Mail,
@@ -160,33 +158,33 @@ export const ContactSection: React.FC = () => {
       className="atmos-cta relative overflow-x-clip scroll-mt-20 bg-white dark:bg-transparent pt-6 sm:pt-8 pb-16 sm:pb-24 lg:pb-28 tracking-[0.015em] transition-colors duration-300"
     >
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Section Header */}
+        {/* Section Header: glowing pill, gradient title and accent bar. */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
+          className="relative text-center max-w-3xl mx-auto mb-12 sm:mb-14"
         >
-          <div className="inline-flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-            <span className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#4b6382] dark:text-teal-400 uppercase">
-              GET IN TOUCH
-            </span>
-            <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-6 -z-10 h-40 w-[28rem] max-w-full -translate-x-1/2 rounded-full bg-[#F97316]/10 blur-3xl dark:bg-[#F97316]/15" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/10 px-4 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.24em] text-[#EA580C] shadow-[0_0_24px_rgba(249,115,22,0.18)] dark:text-[#FDBA74]">
+            <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#F97316]" />
+            Get in touch
+          </span>
 
-          <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#1f3351] dark:text-white leading-[1.18] tracking-tight">
-            Contact Us
+          <h2 className="mt-5 font-['Manrope',sans-serif] text-4xl sm:text-5xl lg:text-[60px] font-extrabold text-[#0b1f45] dark:text-white leading-[1.05] tracking-tight">
+            Contact{" "}
+            <span className="bg-linear-to-r from-[#F97316] via-[#FB923C] to-[#2563EB] bg-clip-text text-transparent">Us</span>
           </h2>
+          <span aria-hidden="true" className="mx-auto mt-5 block h-1.5 w-28 rounded-full bg-linear-to-r from-[#F97316] via-[#FB923C] to-[#2563EB]" />
 
-          <p className="text-[#62748a] dark:text-slate-300 text-sm sm:text-base lg:text-lg mt-3 leading-relaxed">
+          <p className="mt-5 text-[#1f2937] dark:text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
             Have questions about admissions, medical departments, or healthcare
             services? Reach out to our dedicated team.
           </p>
         </motion.div>
 
-        {/* ─── Admissions Enquiry Spotlight ─── */}
+        {/* ─── Admissions Enquiry Spotlight: light peach-orange card with navy text ─── */}
         <motion.div
           id="admissions-enquiry"
           initial={{ opacity: 0, y: 25 }}
@@ -195,24 +193,33 @@ export const ContactSection: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="mb-10 sm:mb-14 scroll-mt-24 sm:scroll-mt-28"
         >
-          <div className="rounded-[24px] border border-[#1f3351]/15 dark:border-white/15 bg-[#fbfaf5] dark:bg-white/[0.04] dark:backdrop-blur-xl p-5 sm:p-7 lg:px-10 lg:py-8 shadow-[0_14px_36px_rgba(13,35,70,0.07)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-12">
+          <div className="relative isolate overflow-hidden rounded-[28px] border border-[#FDBA74]/60 bg-linear-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FED7AA] p-5 sm:p-7 lg:px-10 lg:py-9 text-[#0b1f45] shadow-[0_24px_55px_rgba(249,115,22,0.18)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-12">
+            {/* Decorative rings, glow and dotted texture */}
+            <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full border-[22px] border-[#F97316]/10" />
+            <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 -z-10 h-56 w-56 rounded-full bg-[#FB923C]/25 blur-3xl" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 opacity-30"
+              style={{ backgroundImage: "radial-gradient(rgba(249,115,22,0.35) 1px, transparent 1px)", backgroundSize: "18px 18px" }}
+            />
+
             {/* Who to contact, and their number */}
-            <div className="flex items-center gap-4 sm:gap-5 min-w-0">
-              <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-[#1f3351] text-white dark:bg-white dark:text-[#1f3351] items-center justify-center shrink-0 shadow-sm">
-                <GraduationCap className="w-7 h-7" aria-hidden="true" />
+            <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+              <div className="hidden sm:flex relative w-20 h-20 rounded-3xl bg-linear-to-br from-[#FB923C] to-[#EA580C] text-white items-center justify-center shrink-0 shadow-[0_12px_28px_rgba(234,88,12,0.35)]">
+                <GraduationCap className="w-10 h-10" aria-hidden="true" />
+                <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 h-4 w-4 rounded-full bg-[#22C55E] ring-4 ring-[#FFEDD5]" />
               </div>
-              {/* Number is sized to span the same width as the name above it */}
               <div className="min-w-0">
-                <span className="block text-lg font-bold uppercase tracking-[0.16em] text-[#1f3351] dark:text-white/80">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#F97316]/15 px-3 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#C2410C] ring-1 ring-[#F97316]/35">
                   Admissions Enquiry
                 </span>
-                <h3 className="mt-1 font-['Manrope',sans-serif] text-2xl sm:text-[30px] font-semibold text-[#1f3351] dark:text-white tracking-tight leading-tight">
+                <h3 className="mt-2 font-['Manrope',sans-serif] text-3xl sm:text-[38px] font-extrabold tracking-tight leading-tight text-[#0b1f45]">
                   Dr.Ch.Achireddy
                 </h3>
                 <div className="mt-1.5 flex items-center gap-2">
                   <a
                     href={telHref(CONTACT.admissionsPhone)}
-                    className="text-base sm:text-xl font-semibold text-[#1f3351] dark:text-white tracking-wide whitespace-nowrap hover:underline underline-offset-4"
+                    className="text-lg sm:text-2xl font-bold tracking-wide whitespace-nowrap text-[#C2410C] hover:underline underline-offset-4"
                   >
                     {CONTACT.admissionsPhone}
                   </a>
@@ -221,7 +228,7 @@ export const ContactSection: React.FC = () => {
                     onClick={() => handleCopyNumber(localDigits(CONTACT.admissionsPhone))}
                     aria-label={copied ? "Number copied" : "Copy admissions number"}
                     title={copied ? "Copied" : "Copy number"}
-                    className="relative shrink-0 w-8 h-8 -mr-1.5 rounded-lg after:absolute after:-inset-1.5 after:content-[''] text-[#1f3351]/70 hover:text-[#1f3351] hover:bg-[#1f3351]/[0.06] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                    className="relative shrink-0 w-9 h-9 rounded-xl after:absolute after:-inset-1.5 after:content-[''] bg-white text-[#0b1f45] ring-1 ring-[#F97316]/30 hover:bg-[#F97316] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </button>
@@ -230,11 +237,11 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* What you can do */}
-            <div className="flex flex-col gap-3 w-full lg:w-[340px] shrink-0">
+            <div className="flex flex-col gap-3 w-full lg:w-[360px] shrink-0">
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <a
                   href={telHref(CONTACT.admissionsPhone)}
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-3 rounded-2xl bg-[#1f3351] hover:bg-[#0d2346] text-white dark:bg-white dark:text-[#1f3351] dark:hover:bg-[#fbfaf5] font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.97]"
+                  className="inline-flex items-center justify-center gap-2 min-h-13 px-3 rounded-2xl bg-linear-to-r from-[#F97316] to-[#EA580C] text-white hover:from-[#EA580C] hover:to-[#0b1f45] font-extrabold text-sm sm:text-base shadow-[0_10px_24px_rgba(234,88,12,0.35)] hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.97]"
                 >
                   <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Call Now</span>
@@ -243,7 +250,7 @@ export const ContactSection: React.FC = () => {
                   href={`https://wa.me/91${localDigits(CONTACT.admissionsPhone)}?text=Hello%20Dr.%20Ch.%20Achireddy%20Sir,%20I%20am%20inquiring%20about%20admissions%20at%20AIMS.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-3 rounded-2xl bg-white hover:bg-[#1f3351]/[0.04] text-[#1f3351] border border-[#1f3351]/20 dark:bg-transparent dark:hover:bg-white/10 dark:text-white dark:border-white/25 font-bold text-sm transition-all duration-200 active:scale-[0.97]"
+                  className="inline-flex items-center justify-center gap-2 min-h-13 px-3 rounded-2xl bg-white hover:bg-[#FFF7ED] text-[#0b1f45] ring-1 ring-[#F97316]/30 shadow-[0_8px_18px_rgba(249,115,22,0.12)] font-extrabold text-sm sm:text-base hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.97]"
                 >
                   {/* WhatsApp logo in its own brand green. */}
                   <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" aria-hidden="true">
@@ -255,123 +262,119 @@ export const ContactSection: React.FC = () => {
               </div>
               <Link
                 to="/admissions"
-                className="group inline-flex items-center justify-center gap-1 py-1 text-[13px] font-semibold text-[#1f3351]/75 hover:text-[#1f3351] dark:text-white/70 dark:hover:text-white transition-colors"
+                className="group inline-flex items-center justify-center gap-1.5 py-1 text-sm font-bold text-[#9A3412] hover:text-[#0b1f45] transition-colors"
               >
                 Admissions overview &amp; criteria
-                <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
         </motion.div>
 
-        {/* Two-Column Grid: Contact Information & Contact Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* ─── Left Column: Official Contact Information ─── */}
+        {/* Immersive navy panel: contact story and glass tiles on the left, a floating white form card on the right. */}
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-linear-to-br from-[#0b1f45] via-[#12306a] to-[#1b4596] p-5 sm:p-8 lg:p-12 shadow-[0_40px_90px_rgba(11,31,69,0.35)] dark:shadow-[0_40px_90px_rgba(0,0,0,0.6)]">
+          {/* Backdrop: fine grid, orange and blue glows, and a slow-spinning ring. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.9) 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+            }}
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-24 -z-10 h-96 w-96 rounded-full bg-[#F97316]/25 blur-[110px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#3B82F6]/35 blur-[120px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-28 -z-10 h-80 w-80 rounded-full border-[18px] border-dashed border-[#F97316]/15 animate-[spin_60s_linear_infinite]" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+          {/* ─── Left: story + contact tiles ─── */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 flex flex-col h-full"
+            className="lg:col-span-5 text-white"
           >
-            {/* Main Info Card */}
-            <div className="rounded-[24px] border border-[#dce8ee] dark:border-white/10 bg-[#fbfaf5] dark:bg-white/[0.04] dark:backdrop-blur-xl p-7 sm:p-9 shadow-xs dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
-              <div className="mb-6 pb-5 border-b border-[#dce8ee] dark:border-white/10 flex items-center justify-center">
-                <img loading="lazy" decoding="async"
-                  src={logo}
-                  alt="Arundathi Institute of Medical Sciences & Hospital"
-                  className="h-12 sm:h-14 w-auto object-contain dark:hidden drop-shadow-xs"
-                />
-                <img loading="lazy" decoding="async"
-                  src={logoWhite}
-                  alt="Arundathi Institute of Medical Sciences & Hospital"
-                  className="h-12 sm:h-14 w-auto object-contain hidden dark:block drop-shadow-xs"
-                />
-              </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/50 bg-[#F97316]/15 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FDBA74]">
+              <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#F97316]" />
+              Reach AIMS
+            </span>
+            <h3 className="mt-5 font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.1] tracking-tight">
+              Let&apos;s start a{" "}
+              <span className="bg-linear-to-r from-[#FFD08A] via-[#FB923C] to-[#F97316] bg-clip-text text-transparent">conversation</span>
+            </h3>
+            <p className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-white/75">
+              Admissions, appointments or a quick question — our team replies promptly, and the hospital is open round the clock.
+            </p>
 
-              <div className="flex-1 flex flex-col justify-around gap-6">
-                {/* Location */}
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-white/10 border border-[#dce8ee] dark:border-white/15 text-[#1f3351] dark:text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#4b6382] dark:text-teal-400 uppercase tracking-wider block">
-                      Campus Address
-                    </span>
-                    <p className="text-sm text-[#1f3351] dark:text-slate-200 mt-0.5 leading-relaxed font-medium">
-                      {CONTACT.address}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Phone */}
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-white/10 border border-[#dce8ee] dark:border-white/15 text-[#1f3351] dark:text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#4b6382] dark:text-teal-400 uppercase tracking-wider block">
-                      Hospital &amp; Emergency
-                    </span>
-                    <a
-                      href={telHref(CONTACT.receptionPhone)}
-                      className="text-sm text-[#1f3351] dark:text-teal-300 font-semibold hover:underline block mt-0.5"
-                    >
-                      <span className="text-xs font-medium text-[#4b6382] dark:text-teal-400 mr-1.5">Reception:</span>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {[
+                { Icon: MapPin, label: "Campus", body: <p className="text-sm leading-relaxed text-white/90">{CONTACT.address}</p>, wide: true },
+                {
+                  Icon: Phone,
+                  label: "Reception",
+                  body: (
+                    <a href={telHref(CONTACT.receptionPhone)} className="text-[15px] font-bold text-white hover:text-[#FDBA74] transition-colors whitespace-nowrap">
                       {CONTACT.receptionPhone}
                     </a>
-                    <span className="text-xs text-[#62748a] dark:text-slate-400 block mt-0.5">
-                      Emergency &amp; Ambulance services available 24/7
-                    </span>
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-white/10 border border-[#dce8ee] dark:border-white/15 text-[#1f3351] dark:text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#4b6382] dark:text-teal-400 uppercase tracking-wider block">
-                      Email Inquiry
-                    </span>
-                    <a
-                      href={`mailto:${CONTACT.email}`}
-                      className="text-sm text-[#1f3351] dark:text-teal-300 font-semibold hover:underline block mt-0.5 break-all"
-                    >
+                  ),
+                },
+                { Icon: Clock, label: "OPD Hours", body: <p className="text-sm font-semibold text-white/90">Mon – Sat · 9 AM – 4 PM</p> },
+                {
+                  Icon: Mail,
+                  label: "Email",
+                  body: (
+                    <a href={`mailto:${CONTACT.email}`} className="break-all text-sm font-semibold text-white hover:text-[#FDBA74] transition-colors">
                       {CONTACT.email}
                     </a>
+                  ),
+                  wide: true,
+                },
+              ].map(({ Icon, label, body, wide }) => (
+                <div
+                  key={label}
+                  className={`group flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F97316]/50 hover:bg-white/[0.1] ${wide ? "sm:col-span-2" : ""}`}
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#FDBA74] to-[#EA580C] text-white shadow-[0_8px_18px_rgba(234,88,12,0.4)] transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-[18px] w-[18px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#FB923C]">{label}</span>
+                    <div className="mt-1">{body}</div>
                   </div>
                 </div>
-
-                {/* Working Hours */}
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-white/10 border border-[#dce8ee] dark:border-white/15 text-[#1f3351] dark:text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#4b6382] dark:text-teal-400 uppercase tracking-wider block">
-                      Working Hours
-                    </span>
-                    <p className="text-sm text-[#1f3351] dark:text-slate-200 font-medium mt-0.5">
-                      OPD: Mon - Sat: 9:00 AM - 4:00 PM
-                    </p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
+
+            {/* 24/7 emergency call strip */}
+            <a
+              href={telHref(CONTACT.receptionPhone)}
+              className="group mt-5 flex items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-[#F97316] to-[#EA580C] px-5 py-4 shadow-[0_14px_30px_rgba(249,115,22,0.4)] transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <span>
+                <span className="block text-[11px] font-extrabold uppercase tracking-[0.2em] text-white/85">Emergency &amp; Ambulance</span>
+                <span className="block text-lg font-extrabold text-white">Available 24 / 7</span>
+              </span>
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#EA580C]">
+                <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-white/60" />
+                <PhoneCall className="relative h-5 w-5" />
+              </span>
+            </a>
           </motion.div>
 
-          {/* ─── Right Column: Interactive Form ─── */}
+          {/* ─── Right: floating form card ─── */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 flex flex-col h-full"
+            transition={{ duration: 0.7 }}
+            className="relative lg:col-span-7"
           >
-            <div className="rounded-[24px] border border-[#dce8ee] dark:border-white/10 bg-white dark:bg-white/[0.04] dark:backdrop-blur-xl p-7 sm:p-10 shadow-[0_10px_35px_rgba(13,35,70,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] h-full flex flex-col justify-between">
+            {/* Tilted orange card peeking out behind the form. */}
+            <div aria-hidden="true" className="absolute inset-0 hidden translate-x-3 translate-y-3 rotate-2 rounded-[28px] bg-linear-to-br from-[#FB923C] to-[#EA580C] opacity-90 sm:block" />
+            <div className="relative overflow-hidden rounded-[28px] bg-white dark:bg-[#0f1d32] p-6 sm:p-9 lg:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#F97316] via-[#FB923C] to-[#2563EB]" />
               <h3 className="font-['Manrope',sans-serif] text-xl sm:text-2xl font-bold text-[#1f3351] dark:text-white mb-2">
                 Send Us a Message
               </h3>
@@ -602,6 +605,7 @@ export const ContactSection: React.FC = () => {
               </form>
             </div>
           </motion.div>
+          </div>
         </div>
       </div>
     </section>
