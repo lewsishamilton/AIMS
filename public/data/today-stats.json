@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-25",
-  "updatedAt": "2026-11-26T06:18:04.555Z",
+  "date": "2026-11-29",
+  "updatedAt": "2026-11-30T15:36:05.740Z",
   "stats": {
-    "opd": 1266,
-    "admitted": 105,
+    "opd": 1173,
+    "admitted": 63,
     "discharges": 32,
     "biochemistry": 428,
     "pathology": 229,
