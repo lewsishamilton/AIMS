@@ -254,8 +254,26 @@ function ProgramDetails({ d }: { d: PgProgrammeDetail }) {
   );
 }
 
+/** Eye-catching band title: a gold "Your journey" pill, then gold → orange → pink gradient text and a matching bar. */
+const AdmissionsHeading = () => (
+  <div>
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-[#FFD27A] shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+      <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#FBBF24]" />
+      Your journey
+    </span>
+    <h2 className="mt-4 font-['Manrope',sans-serif] text-4xl font-extrabold leading-[1.05] tracking-tight drop-shadow-[0_4px_18px_rgba(244,123,32,0.35)] sm:text-5xl lg:text-[56px]">
+      <span className="bg-linear-to-r from-[#FFE08A] via-[#FB923C] to-[#F472B6] bg-clip-text text-transparent">
+        Admissions
+        <br />
+        Path
+      </span>
+    </h2>
+    <span aria-hidden="true" className="mt-4 block h-1.5 w-28 rounded-full bg-linear-to-r from-[#FBBF24] via-[#F47B20] to-[#F472B6]" />
+  </div>
+);
+
 function AdmissionsPath({ d }: { d: PgProgrammeDetail }) {
-  return <PgAdmissionsPath heading={<Title a="Admissions" b="Path" light />} steps={d.admissionSteps} notes={d.admissionNotes} />;
+  return <PgAdmissionsPath heading={<AdmissionsHeading />} steps={d.admissionSteps} notes={d.admissionNotes} />;
 }
 
 function Eligibility({ d }: { d: PgProgrammeDetail }) {
