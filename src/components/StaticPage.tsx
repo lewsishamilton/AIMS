@@ -165,9 +165,16 @@ const SplitSection: React.FC<{
   ratio?: string;
   flip: boolean;
 }> = ({ block, image, ratio, flip }) => (
-  <Reveal className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-    <div className={flip ? "lg:order-2" : ""}>
-      <Frame src={image} alt={block.title ?? "AIMS"} ratio={ratio} />
+  // largeText sections grow the photograph vertically: on desktop it stretches to the full height of the text.
+  <Reveal
+    className={`grid gap-8 lg:grid-cols-2 lg:gap-14 ${block.largeText ? "lg:items-stretch" : "items-center"}`}
+  >
+    <div className={`${flip ? "lg:order-2" : ""} ${block.largeText ? "lg:h-full" : ""}`}>
+      <Frame
+        src={image}
+        alt={block.title ?? "AIMS"}
+        ratio={block.largeText ? `${ratio ?? "aspect-[4/3]"} lg:aspect-auto lg:h-full lg:min-h-[520px]` : ratio}
+      />
     </div>
     <div className={flip ? "lg:order-1" : ""}>
       <SectionBody block={block} />

@@ -120,13 +120,18 @@ function ProgrammeCard({ p, index }: { p: PgProgramme; index: number }) {
             ))}
           </ul>
         )}
-        <Link
-          to={pgPath(p.slug)}
-          className="mt-auto inline-flex w-fit items-center gap-2 pt-6 text-base font-bold text-[#D9581A] hover:text-[#B4410F] dark:text-[#FDBA74]"
-        >
-          View programme
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        {/* Orange pill button with a white arrow badge; lifts and glows on hover. */}
+        <div className="mt-auto pt-6">
+          <Link
+            to={pgPath(p.slug)}
+            className="group/btn inline-flex w-fit items-center gap-3 rounded-full bg-linear-to-r from-[#F47B20] to-[#D9581A] py-2 pl-5 pr-2 text-base font-bold text-white shadow-[0_8px_20px_rgba(244,123,32,0.35)] ring-1 ring-[#F47B20]/30 transition-all duration-300 hover:-translate-y-0.5 hover:from-[#D9581A] hover:to-[#132a52] hover:shadow-[0_12px_28px_rgba(19,42,82,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47B20]"
+          >
+            View programme
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#D9581A] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover:translate-x-0.5">
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          </Link>
+        </div>
       </div>
     </article>
   );
