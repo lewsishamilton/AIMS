@@ -106,6 +106,7 @@ export const ACADEMIC_PAGES: Record<string, StaticPageDef> = {
           "The MD and MS programmes follow the curriculum and assessment framework prescribed by the National Medical Commission and are affiliated to Kaloji Narayana Rao University of Health Sciences. The specialities, sanctioned intake and seat matrix available in each academic year are notified by the National Medical Commission and the university before counselling.",
         ],
         layout: "full",
+        largeText: true,
       },
       {
         title: "Year 1 — Foundations",

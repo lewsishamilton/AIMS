@@ -272,7 +272,7 @@ export const AboutSection: React.FC = () => {
                       {slide.paragraphs.map((paragraph, pIdx) => (
                         <p
                           key={pIdx}
-                          className={expanded ? (pIdx > 0 ? "m-rise" : "") : pIdx === 0 ? "max-md:line-clamp-3" : "max-md:hidden"}
+                          className={`text-justify text-black ${expanded ? (pIdx > 0 ? "m-rise" : "") : pIdx === 0 ? "max-md:line-clamp-3" : "max-md:hidden"}`}
                         >
                           {paragraph}
                         </p>

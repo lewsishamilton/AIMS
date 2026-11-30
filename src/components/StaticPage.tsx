@@ -217,12 +217,19 @@ const ProseSection: React.FC<{ block: ContentBlock }> = ({ block }) => {
 
 /** Title, prose and bullets — shared by the photo and no-photo layouts. */
 const SectionBody: React.FC<{ block: ContentBlock }> = ({ block }) => {
-  const text = useBodyText("text-sm leading-relaxed text-[#596d86] dark:text-slate-300 sm:text-base");
+  const defaultText = useBodyText("text-sm leading-relaxed text-[#596d86] dark:text-slate-300 sm:text-base");
+  // largeText: a size step up for both heading and body, with near-black body text.
+  const text = block.largeText
+    ? "text-base leading-[1.8] font-medium text-[#0b0b0b] text-justify [hyphens:auto] dark:text-slate-100 sm:text-lg lg:text-xl"
+    : defaultText;
+  const headingSize = block.largeText
+    ? "text-3xl sm:text-4xl lg:text-[44px]"
+    : "text-2xl sm:text-3xl lg:text-[32px]";
   return (
   <>
     {block.badges && block.badges.length > 0 && <Badges items={block.badges} />}
     {block.title && (
-      <h2 className="font-['Manrope',sans-serif] text-2xl font-bold leading-tight tracking-tight text-[#162740] dark:text-white sm:text-3xl lg:text-[32px]">
+      <h2 className={`font-['Manrope',sans-serif] font-bold leading-tight tracking-tight text-[#162740] dark:text-white ${headingSize}`}>
         {block.title}
       </h2>
     )}

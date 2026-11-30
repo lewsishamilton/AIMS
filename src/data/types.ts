@@ -38,6 +38,8 @@ export interface ContentBlock {
   badges?: string[];
   /** "half" tiles sit two per row, "third" tiles three per row (e.g. the MBBS phases). */
   layout?: "full" | "half" | "third";
+  /** Larger heading and larger, black body text for a lead section. */
+  largeText?: boolean;
 }
 
 export interface DepartmentDetails {

@@ -90,8 +90,17 @@ function ProgrammeCard({ p, index }: { p: PgProgramme; index: number }) {
 
       {/* Words */}
       <div className="flex grow flex-col p-6 sm:p-7">
-        <h3 className="font-['Manrope',sans-serif] text-2xl font-extrabold leading-tight text-[#132a52] dark:text-white">{p.name}</h3>
-        <p className="mt-3 text-left sm:text-justify text-base leading-[1.75] text-[#111] [hyphens:auto] sm:text-[17px] dark:text-slate-200">{p.summary}</p>
+        {/* Department name: blue-to-orange gradient text over an orange bar that stretches on hover. */}
+        <h3 className="font-['Manrope',sans-serif] text-[26px] font-extrabold leading-tight tracking-tight sm:text-[30px]">
+          <span className="bg-linear-to-r from-[#132a52] via-[#1D4ED8] to-[#F47B20] bg-clip-text text-transparent dark:from-white dark:via-[#93C5FD] dark:to-[#FDBA74]">
+            {p.name}
+          </span>
+        </h3>
+        <span
+          aria-hidden="true"
+          className="mt-2.5 block h-1 w-14 rounded-full bg-linear-to-r from-[#F47B20] to-[#FDBA74] transition-all duration-500 group-hover:w-28"
+        />
+        <p className="mt-3 text-justify text-base font-medium leading-[1.8] text-[#0b0b0b] [hyphens:auto] sm:text-lg dark:text-slate-100">{p.summary}</p>
         {tech.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Technology in ${PG_ADVANCES[p.slug].speciality}`}>
             {tech.map((x, n) => (
@@ -134,10 +143,10 @@ export default function PgProgrammesShowcase() {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9581A] sm:text-[13px]">Programmes offered</p>
-          <h2 id="pg-programmes" className="mt-2 font-['Manrope',sans-serif] text-3xl font-bold leading-tight tracking-tight text-[#162740] sm:text-4xl lg:text-[40px] dark:text-white">
+          <h2 id="pg-programmes" className="mt-2 font-['Manrope',sans-serif] text-3xl font-bold leading-tight tracking-tight text-[#162740] sm:text-4xl lg:text-[48px] dark:text-white">
             MD &amp; MS Programmes
           </h2>
-          <p className="mt-3 text-left sm:text-justify text-base leading-[1.75] text-[#111] [hyphens:auto] sm:text-lg dark:text-slate-200">
+          <p className="mt-4 text-justify text-base font-medium leading-[1.8] text-[#0b0b0b] [hyphens:auto] sm:text-lg lg:text-xl dark:text-slate-100">
             Ten postgraduate specialities, each shown with the technology its residents train with at AIMS and where
             the speciality is heading. Open a programme for its curriculum, fees, eligibility and admission path.
           </p>
