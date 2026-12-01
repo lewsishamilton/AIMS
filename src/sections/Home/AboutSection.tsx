@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { HeadingBar, HeadingPill, HeadingTitle } from "../../components/HomeHeading";
 import aboutImg from "../../assets/about.webp";
 import hospitalImg from "../../assets/aims-hospital.webp";
 
@@ -240,15 +241,17 @@ export const AboutSection: React.FC = () => {
                 key={`${slide.kicker}-${idx}`}
                 className="w-1/4 flex-shrink-0 px-2 sm:px-4"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+                {/* Desktop: the image stretches to the slide's full height. Every slide in the track shares the
+                    tallest slide's height, so both images come out the same size. */}
+                <div className="grid h-full grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center lg:items-stretch">
                   {/* Image Column */}
-                  <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-                    <div className="relative z-10 overflow-hidden rounded-[26px] border border-[#dce8ee] dark:border-white/15 bg-white dark:bg-white/5 shadow-md dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] pointer-events-none">
+                  <div className="relative mx-auto w-full max-w-lg lg:max-w-none lg:h-full">
+                    <div className="relative z-10 overflow-hidden rounded-[26px] border border-[#dce8ee] dark:border-white/15 bg-white dark:bg-white/5 shadow-md dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] pointer-events-none lg:h-full">
                       <img loading="lazy" decoding="async"
                         src={slide.image}
                         alt={slide.imageAlt}
                         draggable={false}
-                        className="w-full h-[240px] sm:h-[300px] lg:h-[400px] object-cover pointer-events-none select-none"
+                        className="w-full h-[260px] sm:h-[340px] lg:h-full lg:min-h-[480px] object-cover pointer-events-none select-none"
                       />
                     </div>
                   </div>
@@ -256,23 +259,15 @@ export const AboutSection: React.FC = () => {
                   {/* Text Column */}
                   <div className="flex flex-col justify-center">
                     {/* Kicker with Academics-style lines design */}
-                    <div className="inline-flex items-center gap-3 mb-3.5">
-                      <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-                      <span className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#4b6382] dark:text-teal-400 uppercase select-none">
-                        {slide.kicker}
-                      </span>
-                      <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-                    </div>
+                    <HeadingPill className="self-start select-none">{slide.kicker}</HeadingPill>
+                    <HeadingTitle text={slide.title} className="lg:text-[48px]" />
+                    <span className="mb-5 block"><HeadingBar left /></span>
 
-                    <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-[0.01em] text-[#1f3351] dark:text-white mb-5">
-                      {slide.title}
-                    </h2>
-
-                    <div className="space-y-4 text-base leading-relaxed text-[#62748a] dark:text-slate-300 mb-7 max-md:mb-2">
+                    <div className="space-y-4 text-base sm:text-lg lg:text-xl leading-[1.75] font-medium text-black dark:text-slate-100 mb-7 max-md:mb-2">
                       {slide.paragraphs.map((paragraph, pIdx) => (
                         <p
                           key={pIdx}
-                          className={`text-justify text-black ${expanded ? (pIdx > 0 ? "m-rise" : "") : pIdx === 0 ? "max-md:line-clamp-3" : "max-md:hidden"}`}
+                          className={`text-justify [hyphens:auto] ${expanded ? (pIdx > 0 ? "m-rise" : "") : pIdx === 0 ? "max-md:line-clamp-3" : "max-md:hidden"}`}
                         >
                           {paragraph}
                         </p>
@@ -297,7 +292,7 @@ export const AboutSection: React.FC = () => {
                           <span className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-dark dark:bg-teal-500 text-white text-xs font-bold">
                             ✓
                           </span>
-                          <strong className="text-sm font-bold text-[#1f3351] dark:text-white">
+                          <strong className="text-base lg:text-lg font-bold text-black dark:text-white">
                             {tick}
                           </strong>
                         </div>

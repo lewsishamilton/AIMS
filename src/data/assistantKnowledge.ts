@@ -13,6 +13,7 @@ import { DEPARTMENT_METADATA } from "./departmentsData";
 import { MACHINES_DATA } from "./machines";
 import { departments as AWARD_DEPARTMENTS, facultyAchievements, nationalAwards } from "./awardsData";
 import { TODAY_METRICS } from "../lib/hospitalStats";
+import { PG_PROGRAMMES, pgPath } from "./pages/postgraduate";
 import {
   BLANK_FORM_URL,
   RECRUITMENT_EMAIL,
@@ -630,6 +631,8 @@ export interface AssistantReply {
   links: AssistantLink[];
   /** How the reply was found: a direct answer, the closest pages, or general help. */
   kind?: "answer" | "suggestions" | "fallback";
+  /** Page the assistant opens straight away (used for PG fee questions). */
+  goTo?: string;
 }
 
 export const FALLBACK: AssistantReply = {
@@ -643,8 +646,53 @@ export const FALLBACK: AssistantReply = {
   kind: "fallback",
 };
 
-export function matchQuestion(question: string): AssistantReply {
+// ── PG (MD / MS) fee questions ─────────────────────────────────────────────────────────────
+
+/** The question is about fees. */
+const FEE_WORDS = /\b(fee|fees|tuition|cost|costs|charges)\b/;
+/** The question is about postgraduate study (so MBBS / hospital fee questions keep the existing answer). */
+const PG_WORDS = /\b(pg|p\.g|postgraduate|post[- ]?graduate|post[- ]?graduation|md|ms|m\.d|m\.s|md\/ms|neet[- ]?pg|residency)\b/;
+/** Words that name each programme, so "MS orthopaedics fee" answers for that programme only. */
+const PG_PROGRAMME_WORDS: Record<string, RegExp> = {
+  "md-general-medicine": /\b(general medicine|medicine)\b/,
+  "md-dermatology": /\b(dermatology|dermatolog\w*|skin|dvl)\b/,
+  "ms-general-surgery": /\b(general surgery|surgery)\b/,
+  "ms-orthopedics": /\b(orthop\w*|ortho)\b/,
+  "md-paediatrics": /\b(pa?ediatric\w*|child)\b/,
+  "ms-ophthalmology": /\b(ophthalmolog\w*|eye)\b/,
+  "ms-obstetrics-and-gynaecology": /\b(obstetric\w*|gyn\w*|obg|og)\b/,
+  "md-anesthesiology": /\b(ana?esthes\w*|anesthesia|anaesthesia)\b/,
+  "md-pathology": /\b(pathology)\b/,
+  "md-biochemistry": /\b(biochemistry)\b/,
+};
+
+/**
+ * PG fee question → open the Fee Structure section of a programme page directly (every programme page
+ * shows the full Clinical / Para Clinical / Non Clinical table). A named programme opens its own page;
+ * otherwise the PG page the visitor is on, or General Medicine. Returns null for any other question.
+ */
+function pgFeeReply(q: string, currentPath = ""): AssistantReply | null {
+  if (!FEE_WORDS.test(q) || !PG_WORDS.test(q)) return null;
+
+  const named = Object.keys(PG_PROGRAMME_WORDS).find((s) => PG_PROGRAMME_WORDS[s].test(q));
+  const current = PG_PROGRAMMES.find((p) => currentPath.replace(/\/+$/, "") === pgPath(p.slug));
+  const programme = PG_PROGRAMMES.find((p) => p.slug === named) ?? current ?? PG_PROGRAMMES[0];
+  const path = `${pgPath(programme.slug)}#fee-structure`;
+  return {
+    text: named
+      ? `Opening the ${programme.name} fee structure.`
+      : "Opening the PG (MD / MS) fee structure.",
+    links: [{ label: "PG Fee Structure", path }],
+    kind: "answer",
+    goTo: path,
+  };
+}
+
+/** `currentPath`: the page the visitor is on, so a general PG fee question can stay on that programme. */
+export function matchQuestion(question: string, currentPath?: string): AssistantReply {
   const q = question.trim().toLowerCase();
+  const pgFee = pgFeeReply(q, currentPath);
+  if (pgFee) return pgFee;
   if (/^(hi|hello|hey|hai|namaste|namaskar|good (morning|afternoon|evening))\b/.test(q) && q.split(/\s+/).length <= 3) {
     return { text: "Hello! I can answer questions about AIMS and take you to the right page. What would you like to know?", links: [], kind: "answer" };
   }

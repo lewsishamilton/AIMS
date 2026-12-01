@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { HeadingBar, HeadingPill, HeadingTitle, HEADING_TEXT } from "../../components/HomeHeading";
 import { ArrowRight } from "lucide-react";
 import preclinicalImg from "../../assets/preclinical.webp";
 import paraclinicalImg from "../../assets/paraclinical.webp";
@@ -43,19 +44,11 @@ const DepartmentsSection = () => {
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="m-reveal text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-            <span className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#4b6382] dark:text-teal-400 uppercase">
-              ACADEMICS
-            </span>
-            <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-          </div>
+          <HeadingPill>Academics</HeadingPill>
+          <HeadingTitle text="Our Departments" />
+          <HeadingBar />
 
-          <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight tracking-tight text-[#162740] dark:text-white mb-3.5">
-            Our Departments
-          </h2>
-
-          <p className="text-[#596d86] dark:text-slate-300 text-base sm:text-[17px] leading-relaxed font-normal">
+          <p className={HEADING_TEXT}>
             Three pillars of medical education, designed to build competence from theory to bedside.
           </p>
         </div>

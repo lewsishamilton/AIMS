@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react"
+import { HeadingBar, HeadingPill, HeadingTitle, HEADING_TEXT } from "../../components/HomeHeading";
 import { motion } from "motion/react"
 import { ContainerAnimated, ContainerStagger } from "../../components/ui/animated-gallery"
 import {
@@ -156,7 +157,7 @@ const InfoTip: React.FC<{ text: string; side?: "left" | "right" }> = ({ text, si
 )
 
 const Chip: React.FC<{ icon: LucideIcon; label: string; value: React.ReactNode }> = ({ icon: Icon, label, value }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#f8fafc] px-2.5 py-1.5 text-xs text-[#62748a] dark:bg-white/5 dark:text-slate-400">
+  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#f8fafc] px-2.5 py-1.5 text-sm font-medium text-black dark:bg-white/5 dark:text-slate-400">
     <Icon className="h-3.5 w-3.5 text-[#1f3351] dark:text-teal-300" aria-hidden="true" />
     {label}
     <b className="font-bold tabular-nums text-[#1f3351] dark:text-white">{value}</b>
@@ -223,7 +224,7 @@ const TrendChart: React.FC = () => {
             <g key={f}>
               <line x1={PAD_L} x2={W - PAD_X} y1={base - f * (base - PAD_TOP)} y2={base - f * (base - PAD_TOP)}
                 className={f === 0 ? "stroke-[#cbd5e1] dark:stroke-white/20" : "stroke-[#eef2f6] dark:stroke-white/[0.06]"} />
-              <text x={PAD_L - 12} y={base - f * (base - PAD_TOP) + 4} textAnchor="end" className="fill-[#94a3b8] text-[12px] tabular-nums">
+              <text x={PAD_L - 12} y={base - f * (base - PAD_TOP) + 4} textAnchor="end" className="fill-black dark:fill-slate-300 text-[14px] font-semibold tabular-nums">
                 {fmt(Math.round(f * max))}
               </text>
             </g>
@@ -236,7 +237,7 @@ const TrendChart: React.FC = () => {
             <g key={i}>
               {(i % 3 === 0 || i === hover || i === points.length - 1) && (
                 <text x={x} y={base + 16} textAnchor="end" transform={`rotate(-35 ${x} ${base + 16})`}
-                  className={`text-[11px] ${i === hover ? "fill-[#1f3351] dark:fill-white font-bold" : "fill-[#62748a] dark:fill-slate-400"}`}>
+                  className={`text-[13px] font-semibold ${i === hover ? "fill-[#1f3351] dark:fill-white font-bold" : "fill-black dark:fill-slate-300"}`}>
                   {points[i].label}
                 </text>
               )}
@@ -276,7 +277,7 @@ const TrendChart: React.FC = () => {
 }
 
 const Legend: React.FC<{ color: string; label: string }> = ({ color, label }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] px-2.5 py-1 text-xs font-semibold text-[#4b6382] dark:border-white/15 dark:text-slate-300">
+  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] px-2.5 py-1 text-sm font-semibold text-black dark:border-white/15 dark:text-slate-300">
     <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} aria-hidden="true" />
     {label}
   </span>
@@ -299,7 +300,7 @@ const DeptChart: React.FC = () => {
               on ? "bg-[#f1f5f9] dark:bg-white/10" : ""
             }`}
           >
-            <span className={`text-[11px] font-bold tabular-nums ${i < 3 ? "text-[#1f3351] dark:text-teal-300" : "text-[#94a3b8]"}`}>{i + 1}</span>
+            <span className={`text-[13px] font-bold tabular-nums ${i < 3 ? "text-[#1f3351] dark:text-teal-300" : "text-black dark:text-slate-300"}`}>{i + 1}</span>
             <span className="truncate text-xs sm:text-[13px] font-medium text-[#1f3351] dark:text-slate-200">{d.name}</span>
             <div className="flex items-center gap-2 min-w-0">
               <motion.div
@@ -315,7 +316,7 @@ const DeptChart: React.FC = () => {
               </motion.div>
               <span className="shrink-0 text-xs sm:text-[13px] tabular-nums font-bold text-[#1f3351] dark:text-white">{fmt(total)}</span>
               {d.ip ? (
-                <span className="hidden sm:inline-flex shrink-0 items-center gap-2 text-[11px] font-medium tabular-nums text-[#94a3b8] dark:text-slate-500">
+                <span className="hidden sm:inline-flex shrink-0 items-center gap-2 text-[13px] font-semibold tabular-nums text-[#111827] dark:text-slate-300">
                   <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full" style={{ background: OP_C }} />{fmt(d.op)}</span>
                   <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full" style={{ background: IP_C }} />{fmt(d.ip)}</span>
                 </span>
@@ -363,7 +364,7 @@ const TodayChart: React.FC<{ figures: TodayStats }> = ({ figures }) => {
                 <div className={`font-['Manrope',sans-serif] text-xl sm:text-2xl font-bold tabular-nums leading-none ${lead ? "" : "text-[#1f3351] dark:text-white"}`}>
                   {fmt(figures[m.key])}
                 </div>
-                <div className={`mt-1 text-[11px] sm:text-xs font-semibold ${lead ? "opacity-80" : "text-[#62748a] dark:text-slate-400"}`}>{m.label}</div>
+                <div className={`mt-1 text-[13px] sm:text-sm font-semibold ${lead ? "opacity-80" : "text-black dark:text-slate-200"}`}>{m.label}</div>
               </div>
             </div>
           )
@@ -389,7 +390,7 @@ const TodayChart: React.FC<{ figures: TodayStats }> = ({ figures }) => {
                 {items.map((m) => (
                   <li key={m.key}>
                     <div className="flex items-baseline justify-between text-xs">
-                      <span className="font-medium text-[#4b6382] dark:text-slate-300">{m.label}</span>
+                      <span className="font-semibold text-black dark:text-slate-200">{m.label}</span>
                       <span className="font-bold tabular-nums text-[#1f3351] dark:text-white">{fmt(figures[m.key])}</span>
                     </div>
                     <div className="mt-1 h-1.5 rounded-full bg-[#eef2f6] dark:bg-white/10">
@@ -486,19 +487,12 @@ export const AnalysisSection: React.FC = () => {
     <section className="relative bg-white dark:bg-transparent transition-colors duration-300 overflow-x-clip py-12 sm:py-16 [--op-color:#1f3351] [--wave-color:#3b5b8a] dark:[--op-color:#0d9488] dark:[--wave-color:#2dd4bf]">
       <ContainerStagger className="relative z-20 place-self-center px-6 pb-8 text-center">
         <ContainerAnimated>
-          <div className="inline-flex items-center justify-center gap-3 mb-3">
-            <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-            <span className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#4b6382] dark:text-teal-400 uppercase">
-              ANALYSIS
-            </span>
-            <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-          </div>
-          <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-[0.02em] text-[#1f3351] dark:text-white">
-            Hospital at a Glance
-          </h2>
+          <HeadingPill>Analysis</HeadingPill>
+          <HeadingTitle text="Hospital at a Glance" />
+          <HeadingBar />
         </ContainerAnimated>
-        <ContainerAnimated className="mt-4">
-          <p className="leading-normal tracking-tight text-[#62748a] dark:text-slate-300 max-w-xl mx-auto text-base sm:text-lg">
+        <ContainerAnimated>
+          <p className={`${HEADING_TEXT} max-w-xl mx-auto`}>
             Outpatient and inpatient services delivered across every department at AIMS.
           </p>
         </ContainerAnimated>
@@ -512,13 +506,13 @@ export const AnalysisSection: React.FC = () => {
                 <k.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <div className="font-['Manrope',sans-serif] text-xl sm:text-2xl font-bold text-[#1f3351] dark:text-white tabular-nums leading-tight">
+                <div className="font-['Manrope',sans-serif] text-2xl sm:text-[32px] font-extrabold text-black dark:text-white tabular-nums leading-tight">
                   {fmt(k.value)}{k.plus && "+"}
                 </div>
-                <div className="mt-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider leading-snug text-[#62748a] dark:text-slate-400">
+                <div className="mt-1 text-xs sm:text-sm font-bold uppercase tracking-wider leading-snug text-black dark:text-slate-200">
                   {k.label} <InfoTip text={k.info} side={i % 2 ? "right" : "left"} />
                 </div>
-                {k.sub && <div className="text-[11px] text-[#94a3b8] dark:text-slate-500">{k.sub}</div>}
+                {k.sub && <div className="mt-0.5 text-xs sm:text-[13px] font-medium text-[#111827] dark:text-slate-300">{k.sub}</div>}
               </div>
             </div>
           ))}
@@ -532,10 +526,10 @@ export const AnalysisSection: React.FC = () => {
                 role="tab"
                 aria-selected={t.key === tab}
                 onClick={() => setTab(t.key)}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base font-semibold transition-colors ${
                   t.key === tab
                     ? "bg-white text-[#1f3351] shadow-sm dark:bg-teal-400 dark:text-[#0b1a2e]"
-                    : "text-[#4b6382] dark:text-slate-300 hover:text-[#1f3351] dark:hover:text-white"
+                    : "text-black dark:text-slate-300 hover:text-[#1f3351] dark:hover:text-white"
                 }`}
               >
                 <t.icon className="h-4 w-4" aria-hidden="true" />

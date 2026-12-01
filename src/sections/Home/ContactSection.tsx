@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { HeadingBar, HeadingPill, HeadingTitle, HEADING_TEXT } from "../../components/HomeHeading";
 import { Link } from "react-router-dom";
 import { CONTACT, localDigits, telHref } from "../../data/siteInfo";
 import { motion } from "motion/react";
@@ -167,18 +168,11 @@ export const ContactSection: React.FC = () => {
           className="relative text-center max-w-3xl mx-auto mb-12 sm:mb-14"
         >
           <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-6 -z-10 h-40 w-[28rem] max-w-full -translate-x-1/2 rounded-full bg-[#F97316]/10 blur-3xl dark:bg-[#F97316]/15" />
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/10 px-4 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.24em] text-[#EA580C] shadow-[0_0_24px_rgba(249,115,22,0.18)] dark:text-[#FDBA74]">
-            <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#F97316]" />
-            Get in touch
-          </span>
+          <HeadingPill>Get in touch</HeadingPill>
+          <HeadingTitle text="Contact Us" />
+          <HeadingBar />
 
-          <h2 className="mt-5 font-['Manrope',sans-serif] text-4xl sm:text-5xl lg:text-[60px] font-extrabold text-[#0b1f45] dark:text-white leading-[1.05] tracking-tight">
-            Contact{" "}
-            <span className="bg-linear-to-r from-[#F97316] via-[#FB923C] to-[#2563EB] bg-clip-text text-transparent">Us</span>
-          </h2>
-          <span aria-hidden="true" className="mx-auto mt-5 block h-1.5 w-28 rounded-full bg-linear-to-r from-[#F97316] via-[#FB923C] to-[#2563EB]" />
-
-          <p className="mt-5 text-[#1f2937] dark:text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
+          <p className={HEADING_TEXT}>
             Have questions about admissions, medical departments, or healthcare
             services? Reach out to our dedicated team.
           </p>
@@ -378,7 +372,7 @@ export const ContactSection: React.FC = () => {
               <h3 className="font-['Manrope',sans-serif] text-xl sm:text-2xl font-bold text-[#1f3351] dark:text-white mb-2">
                 Send Us a Message
               </h3>
-              <p className="text-sm text-[#62748a] dark:text-slate-300 mb-6">
+              <p className="text-base font-medium text-black dark:text-slate-200 mb-6">
                 Fill in your details below and our administration will get back
                 to you promptly.
               </p>

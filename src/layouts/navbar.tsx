@@ -277,7 +277,7 @@ const Navbar = () => {
         : "bg-black/60 glass-dropdown-card backdrop-blur-2xl rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.25)]";
 
     const dropdownItemClass = isWhiteTheme
-        ? "text-gray-700 hover:text-black hover:bg-gray-100/80 rounded-lg"
+        ? "text-black hover:text-black hover:bg-gray-100/80 rounded-lg"
         : "text-white/85 hover:text-white hover:bg-white/15 rounded-lg";
 
     const renderContactCallButton = (isMobile = false) => {
@@ -388,7 +388,7 @@ const Navbar = () => {
 
     const renderDesktopNavItem = (link: NavLinkItem, idx: number, alignRight = false) => {
         const activeHoverPill = isWhiteTheme
-            ? "text-gray-800 hover:text-black group-hover:bg-gray-100/90"
+            ? "text-black hover:text-black group-hover:bg-gray-100/90"
             : "text-white/90 hover:text-white group-hover:bg-white/15 group-hover:backdrop-blur-xl group-hover:border-white/25 group-hover:shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_0_rgba(255,255,255,0.35)]";
 
         const menuKey = `${alignRight ? "r" : "l"}-${idx}`;
@@ -404,7 +404,7 @@ const Navbar = () => {
                 {/* Menu Button */}
                 <Link
                     to={link.path}
-                    className={`relative z-10 flex items-center gap-1.5 whitespace-nowrap px-1.5 min-[1440px]:px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold tracking-wide text-[13px] 2xl:text-sm border border-transparent transition-all duration-300 ease-out ${activeHoverPill}`}
+                    className={`relative z-10 flex items-center gap-1.5 whitespace-nowrap px-1.5 min-[1440px]:px-2.5 2xl:px-3.5 py-1.5 rounded-full font-bold tracking-wide text-[14px] min-[1440px]:text-[15px] 2xl:text-[16px] border border-transparent transition-all duration-300 ease-out ${activeHoverPill}`}
                 >
                     <span>{link.name}</span>
                     {link.dropdown && <ChevronDown />}
@@ -434,7 +434,7 @@ const Navbar = () => {
                                     <Link
                                         to={item.path}
                                         {...external(item.path)}
-                                        className={`flex items-center justify-between px-3 py-1.5 text-[13.5px] font-semibold transition-all duration-150 ${dropdownItemClass}`}
+                                        className={`flex items-center justify-between px-3 py-1.5 text-[15px] font-semibold transition-all duration-150 ${dropdownItemClass}`}
                                     >
                                         <span>{item.name}</span>
                                         {item.subItems && <ChevronRight />}
@@ -455,7 +455,7 @@ const Navbar = () => {
                                                     <div key={subIdx} className="relative group/l3">
                                                         <Link
                                                             to={sub.path}
-                                                            className={`flex items-center justify-between gap-3 whitespace-nowrap px-3 py-1.5 text-[13.5px] font-semibold transition-all duration-150 ${dropdownItemClass}`}
+                                                            className={`flex items-center justify-between gap-3 whitespace-nowrap px-3 py-1.5 text-[15px] font-semibold transition-all duration-150 ${dropdownItemClass}`}
                                                         >
                                                             <span>{sub.name}</span>
                                                             {sub.subItems && <ChevronRight />}
@@ -473,7 +473,7 @@ const Navbar = () => {
                                                                         <Link
                                                                             key={leafIdx}
                                                                             to={leaf.path}
-                                                                            className={`block whitespace-nowrap px-3 py-1.5 text-[13.5px] font-semibold transition-all duration-150 ${dropdownItemClass}`}
+                                                                            className={`block whitespace-nowrap px-3 py-1.5 text-[15px] font-semibold transition-all duration-150 ${dropdownItemClass}`}
                                                                         >
                                                                             {leaf.name}
                                                                         </Link>
@@ -605,11 +605,11 @@ const Navbar = () => {
 
                 {/* Mobile Drawer */}
                 <div
-                    className={`fixed top-0 left-0 z-[60] w-full h-screen flex flex-col justify-start items-start px-6 sm:px-8 pt-20 pb-10 text-sm font-semibold tracking-wide transition-transform duration-300 xl:hidden overflow-y-auto overscroll-contain ${
+                    className={`fixed top-0 left-0 z-[60] w-full h-screen flex flex-col justify-start items-start px-6 sm:px-8 pt-20 pb-10 text-base font-semibold tracking-wide transition-transform duration-300 xl:hidden overflow-y-auto overscroll-contain ${
                         isMenuOpen ? "translate-x-0 m-drawer-open" : "-translate-x-full"
                     } ${
                         drawerLight
-                            ? "bg-[#fbfaf5] text-[#1f3351] shadow-2xl"
+                            ? "bg-[#fbfaf5] text-black shadow-2xl"
                             : "bg-[#070d18]/95 backdrop-blur-2xl text-white border-r border-white/10"
                     }`}
                 >
@@ -631,8 +631,8 @@ const Navbar = () => {
                     <div className="m-stagger w-full flex flex-col">
                         {navLinks.map((link, idx) => {
                             const isOpen = openDrawerIdx === idx;
-                            const subLinkClass = `block py-1.5 text-[13px] transition-colors ${
-                                drawerLight ? "text-[#1f3351]/75 hover:text-[#1f3351]" : "text-white/70 hover:text-white"
+                            const subLinkClass = `block py-1.5 text-[15px] transition-colors ${
+                                drawerLight ? "text-black hover:text-[#1f3351]" : "text-white/70 hover:text-white"
                             }`;
                             // A top-level item without a dropdown (e.g. CAREERS) is a plain link.
                             if (!link.dropdown) {
@@ -677,8 +677,8 @@ const Navbar = () => {
                                                             to={item.path}
                                         {...external(item.path)}
                                                             onClick={() => setIsMenuOpen(false)}
-                                                            className={`py-1.5 text-sm font-semibold transition-colors ${
-                                                                drawerLight ? "text-[#1f3351] hover:text-[#0d2346]" : "text-white/90 hover:text-white"
+                                                            className={`py-1.5 text-base font-semibold transition-colors ${
+                                                                drawerLight ? "text-black hover:text-[#0d2346]" : "text-white/90 hover:text-white"
                                                             }`}
                                                         >
                                                             {item.name}

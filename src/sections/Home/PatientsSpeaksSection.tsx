@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { HeadingBar, HeadingPill, HeadingTitle, HEADING_TEXT } from "../../components/HomeHeading";
 import { X } from "lucide-react";
 import {
   ROW_1_SHORTS,
@@ -123,17 +124,10 @@ export const PatientsSpeaksSection: React.FC = () => {
 
       {/* Section Header */}
       <div className="relative z-10 w-full max-w-[1340px] mx-auto px-4 sm:px-14 lg:px-20 text-center mb-10 m-reveal sm:mb-12">
-        <div className="inline-flex items-center justify-center gap-3 mb-3">
-          <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-          <span className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#4b6382] dark:text-teal-400 uppercase">
-            TESTIMONIALS
-          </span>
-          <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-        </div>
-        <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-[0.02em] text-[#1f3351] dark:text-white">
-          Patients Speaks
-        </h2>
-        <p className="leading-normal tracking-tight text-[#62748a] dark:text-slate-300 max-w-2xl mx-auto text-base sm:text-lg mt-3">
+        <HeadingPill>Testimonials</HeadingPill>
+        <HeadingTitle text="Patients Speaks" />
+        <HeadingBar />
+        <p className={`${HEADING_TEXT} max-w-2xl mx-auto`}>
           Real recovery stories shared by our patients. All surgeries and operations are provided completely <span className="font-semibold text-[#1f3351] dark:text-teal-400">free of cost</span> with compassion, dignity, and clinical excellence at Arundathi Hospital.
         </p>
       </div>

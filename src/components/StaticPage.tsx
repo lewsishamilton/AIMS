@@ -140,7 +140,29 @@ const Bullets: React.FC<{ items: string[]; columns?: boolean }> = ({
   );
 };
 
-const Badges: React.FC<{ items: string[] }> = ({ items }) => (
+/** Premium gradients for large badges, in order: royal blue, gold, emerald. */
+const PREMIUM_BADGES = [
+  "from-[#1E3A8A] via-[#2563EB] to-[#3B82F6] shadow-[0_10px_24px_rgba(37,99,235,0.35)]",
+  "from-[#B45309] via-[#D97706] to-[#F59E0B] shadow-[0_10px_24px_rgba(217,119,6,0.35)]",
+  "from-[#047857] via-[#059669] to-[#10B981] shadow-[0_10px_24px_rgba(5,150,105,0.35)]",
+];
+
+const Badges: React.FC<{ items: string[]; large?: boolean }> = ({ items, large = false }) =>
+  large ? (
+    // One row, one equal column per badge; a long label wraps inside its own pill rather than dropping a line.
+    <div className="mb-5 grid gap-2 sm:gap-2.5" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+      {items.map((b, i) => (
+        <span
+          key={i}
+          className={`relative flex items-center justify-center overflow-hidden rounded-2xl bg-linear-to-r px-2 py-2.5 text-center text-[11px] font-extrabold uppercase leading-tight tracking-[0.06em] text-white ring-1 ring-white/30 sm:px-3 sm:text-[13px] xl:text-sm ${PREMIUM_BADGES[i % PREMIUM_BADGES.length]}`}
+        >
+          {/* Soft top sheen for a polished look. */}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-white/15" />
+          <span className="relative">{b}</span>
+        </span>
+      ))}
+    </div>
+  ) : (
   <div className="mb-4 flex flex-wrap gap-2">
     {items.map((b, i) => (
       <span
@@ -234,7 +256,7 @@ const SectionBody: React.FC<{ block: ContentBlock }> = ({ block }) => {
     : "text-2xl sm:text-3xl lg:text-[32px]";
   return (
   <>
-    {block.badges && block.badges.length > 0 && <Badges items={block.badges} />}
+    {block.badges && block.badges.length > 0 && <Badges items={block.badges} large={block.largeText} />}
     {block.title && (
       <h2 className={`font-['Manrope',sans-serif] font-bold leading-tight tracking-tight text-[#162740] dark:text-white ${headingSize}`}>
         {block.title}

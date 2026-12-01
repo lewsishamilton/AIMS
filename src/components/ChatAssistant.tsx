@@ -66,7 +66,10 @@ export default function ChatAssistant() {
     setMessages((m) => [...m, { from: "user", text: q }]);
     setInput("");
     const { matchQuestion } = await import("../data/assistantKnowledge");
-    setMessages((m) => [...m, { from: "bot", ...matchQuestion(q) }]);
+    const reply = matchQuestion(q, window.location.pathname);
+    setMessages((m) => [...m, { from: "bot", ...reply }]);
+    // Some answers (PG fee questions) open their page straight away.
+    if (reply.goTo) go({ label: "", path: reply.goTo });
   };
 
   const go = (link: AssistantLink) => {
@@ -74,7 +77,13 @@ export default function ChatAssistant() {
       window.open(link.path, "_blank", "noopener,noreferrer");
       return;
     }
-    navigate(link.path);
+    // Already on this exact page + section: the address doesn't change, so scroll to the section here.
+    const [pathPart, hashPart] = link.path.split("#");
+    if (hashPart && window.location.pathname === pathPart && window.location.hash === `#${hashPart}`) {
+      document.getElementById(hashPart)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      navigate(link.path);
+    }
     // On phones the panel covers the page, so close it to show where we went.
     if (window.matchMedia("(max-width: 639px)").matches) setOpen(false);
   };

@@ -316,7 +316,8 @@ const FEE_CARDS = FEE_GROUPS.map((g) => ({ ...g, ...FEE_STYLES[g.title] }));
 
 function FeeStructure() {
   return (
-    <section className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 lg:py-20">
+    // id: the assistant opens /academics/postgraduate/<programme>#fee-structure for PG fee questions.
+    <section id="fee-structure" className="mx-auto max-w-[1200px] scroll-mt-24 px-5 py-14 sm:px-8 lg:py-20">
       <Title a="Fee" b="Structure" />
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {FEE_CARDS.map((g) => (

@@ -147,7 +147,12 @@ export default function PgProgrammesShowcase() {
     <section aria-labelledby="pg-programmes">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9581A] sm:text-[13px]">Programmes offered</p>
+          {/* Premium gold pill with a sparkle icon. */}
+          <p className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-[#7C2D12] via-[#C2410C] to-[#F59E0B] px-5 py-2.5 text-sm font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_10px_26px_rgba(194,65,12,0.35)] ring-1 ring-white/30 sm:text-base">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-white/15" />
+            <Sparkles className="relative h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            <span className="relative">Programmes offered</span>
+          </p>
           <h2 id="pg-programmes" className="mt-2 font-['Manrope',sans-serif] text-3xl font-bold leading-tight tracking-tight text-[#162740] sm:text-4xl lg:text-[48px] dark:text-white">
             MD &amp; MS Programmes
           </h2>

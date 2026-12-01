@@ -56,7 +56,7 @@ const StatCounter: React.FC<{ target: number }> = ({ target }) => {
   return (
     <div
       ref={elementRef}
-      className="font-['DM_Sans',sans-serif] text-base xs:text-lg sm:text-2xl lg:text-3xl font-black leading-none text-[#1f3351] dark:text-white"
+      className="font-['DM_Sans',sans-serif] text-lg xs:text-xl sm:text-[28px] lg:text-[36px] font-black leading-none text-black dark:text-white"
     >
       {count}+
     </div>
@@ -81,7 +81,7 @@ export const HeroStats: React.FC = () => {
                 }`}
               >
                 <StatCounter target={item.value} />
-                <span className="text-[8.5px] min-[380px]:text-[9.5px] sm:text-[10px] lg:text-[11px] font-bold text-[#1f3351]/80 dark:text-slate-300 uppercase tracking-tight sm:tracking-wider mt-0.5 sm:mt-1 text-center leading-tight">
+                <span className="text-[9.5px] min-[380px]:text-[10.5px] sm:text-xs lg:text-sm font-extrabold text-black dark:text-slate-200 uppercase tracking-tight sm:tracking-wider mt-0.5 sm:mt-1 text-center leading-tight">
                   {item.label}
                 </span>
               </div>
