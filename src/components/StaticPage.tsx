@@ -18,6 +18,7 @@ import RecruitmentShowcase from "./RecruitmentShowcase";
 import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
+import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
 import ResidencyYears from "./ResidencyYears";
 import { ClinicalResearch, PgAdmissionsOffice, PgEligibility } from "./PgOverviewSections";
 
@@ -479,6 +480,7 @@ const PAGE_WIDGETS: Record<string, React.FC | undefined> = {
 /** Purpose-built layouts that replace the standard card grid (placed where the cards would go). */
 const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
   "/academics/postgraduate": PgProgrammesShowcase,
+  "/facilities/academic": AcademicFacilitiesShowcase,
 };
 
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */

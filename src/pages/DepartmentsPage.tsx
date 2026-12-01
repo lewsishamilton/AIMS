@@ -1,11 +1,20 @@
 import React, { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import DepartmentCard from "../sections/Faculty/DepartmentCard";
+import { HeadingBar, HeadingPill } from "../components/HomeHeading";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 import {
   DEPARTMENTS,
   getCategoryCounts,
   type DepartmentCategory,
 } from "../data/facultyData";
+
+const ITEM = {
+  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } },
+};
 
 export const DepartmentsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -50,20 +59,41 @@ export const DepartmentsPage: React.FC = () => {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <section className="atmos-page relative pt-24 lg:pt-32 pb-20 bg-[#fbfaf5] dark:bg-transparent overflow-hidden tracking-[0.015em] min-h-screen transition-colors duration-300">
       <div className="relative z-10 w-full max-w-[1340px] mx-auto px-4 sm:px-14 lg:px-20">
         {/* Main Heading & Subtitle */}
-        <div className="text-center max-w-3xl mx-auto mb-10 lg:mb-12">
-          <h1 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-[0.02em] text-[#1f3351] dark:text-white">
-            Academic Departments
-          </h1>
-          <p className="text-base sm:text-lg leading-relaxed text-[#62748a] dark:text-slate-300 mt-3">
+        <motion.div
+          className="text-center max-w-4xl mx-auto mb-10 lg:mb-14"
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
+        >
+          <motion.div variants={ITEM}>
+            <HeadingPill>Explore AIMS</HeadingPill>
+          </motion.div>
+          <motion.h1
+            variants={ITEM}
+            className="mt-5 font-['Manrope',sans-serif] text-4xl sm:text-5xl lg:text-[60px] font-extrabold leading-[1.08] tracking-tight text-[#0b1f45] dark:text-white"
+          >
+            Academic{" "}
+            <span className="bg-linear-to-r from-[#F97316] via-[#FB923C] to-[#2563EB] bg-clip-text text-transparent">Departments</span>
+          </motion.h1>
+          <motion.div variants={ITEM}>
+            <HeadingBar />
+          </motion.div>
+          <motion.p variants={ITEM} className="text-lg sm:text-xl lg:text-[22px] font-medium leading-relaxed text-black dark:text-slate-100 mt-5">
             Explore the specialized academic departments across Pre-Clinical, Para-Clinical, and Clinical disciplines at Arundathi Institute of Medical Sciences.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* Category Tabs */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 mb-10 flex-wrap">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
+          className="flex items-center justify-center gap-2 sm:gap-3 mb-12 flex-wrap"
+        >
           {categories.map((cat) => {
             const count = categoryCounts[cat];
             const isActive = selectedCategory === cat;
@@ -71,26 +101,49 @@ export const DepartmentsPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => handleCategorySelect(cat)}
-                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                className={`relative overflow-hidden px-6 py-3 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#1f3351] dark:bg-teal-500 hover:dark:bg-teal-400 text-white shadow-sm"
-                    : "bg-white dark:bg-white/5 text-[#62748a] dark:text-slate-300 hover:text-[#1f3351] dark:hover:text-teal-300 dark:hover:border-teal-400/50 border border-[#dce8ee] dark:border-white/15"
+                    ? "text-white shadow-[0_8px_20px_rgba(244,123,32,0.35)]"
+                    : "bg-white dark:bg-white/5 text-black dark:text-slate-100 hover:text-[#D9581A] hover:border-[#F47B20]/50 dark:hover:text-[#FDBA74] border border-[#dce8ee] dark:border-white/15 shadow-xs"
                 }`}
               >
-                {cat} ({count})
+                {isActive && (
+                  <motion.span
+                    layoutId="dept-cat-glow"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-linear-to-r from-[#F47B20] to-[#D9581A]"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">
+                  {cat} <span className={isActive ? "opacity-90" : "text-[#D9581A] dark:text-[#FDBA74]"}>({count})</span>
+                </span>
               </button>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Departments Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredDepartments.map((dept) => (
-            <DepartmentCard key={dept.id} department={dept} />
-          ))}
-        </div>
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <AnimatePresence mode="popLayout">
+            {filteredDepartments.map((dept, i) => (
+              <motion.div
+                key={dept.id}
+                layout
+                initial={{ opacity: 0, y: 40, scale: 0.96, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.25 } }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: EASE }}
+              >
+                <DepartmentCard department={dept} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
+    </MotionConfig>
   );
 };
 
