@@ -38,6 +38,10 @@ export const PATIENT_SHORTS: PatientShort[] = [
   { id: "B98Tx-cxSig", title: "Free Pediatric Treatment", category: "Pediatrics" },
   { id: "oFPhsqmIg7U", title: "Free Appendicitis Surgery", category: "General Surgery" },
   { id: "1RPglU_NChQ", title: "Free Eye Surgery", category: "Ophthalmology" },
+  { id: "7QWQgIRjv7o", title: "Free Appendicitis Surgery & Recovery", category: "General Surgery" },
+  { id: "oE_XvmL6xv8", title: "Free Dialysis Treatment", category: "Nephrology" },
+  { id: "TBraRCD6Bmk", title: "Free Cervical Spinal Surgery", category: "Spine Surgery" },
+  { id: "-CKwvOMCq94", title: "Free Urology Surgery", category: "Urology" },
 ];
 
 // Two scrolling rows, split as evenly as the list allows (first row takes the extra one).
