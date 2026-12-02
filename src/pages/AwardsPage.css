@@ -37,12 +37,6 @@
   --aw-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-.awards-page *, .awards-page *::before, .awards-page *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 .awards-page {
   font-family: var(--aw-font-primary);
   color: var(--aw-text-main);
@@ -53,31 +47,42 @@
   overflow-x: hidden;
 }
 
-.awards-page h1, .awards-page h2, .awards-page h3, .awards-page h4, .awards-page h5, .awards-page h6 {
-  color: var(--aw-color-primary-navy);
-}
+/* Element resets live in the base layer so Tailwind utilities used on this page can override them,
+   while every unlayered rule below still takes priority as before. */
+@layer base {
+  .awards-page *, .awards-page *::before, .awards-page *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-.awards-page small, .awards-page .small {
-  color: var(--aw-text-secondary);
-}
 
-.awards-page img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
+  .awards-page h1, .awards-page h2, .awards-page h3, .awards-page h4, .awards-page h5, .awards-page h6 {
+    color: var(--aw-color-primary-navy);
+  }
 
-.awards-page button {
-  font-family: var(--aw-font-primary);
-  cursor: pointer;
-  border: none;
-  background: none;
-}
+  .awards-page small, .awards-page .small {
+    color: var(--aw-text-secondary);
+  }
 
-.awards-page a {
-  font-family: var(--aw-font-primary);
-  color: inherit;
-  text-decoration: none;
+  .awards-page img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .awards-page button {
+    font-family: var(--aw-font-primary);
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  .awards-page a {
+    font-family: var(--aw-font-primary);
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 /* Base Container */
@@ -1958,3 +1963,294 @@ html.dark .awards-page .national-award-title-text {
 html.dark .awards-page .annual-day-block {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
 }
+
+
+/* ==========================================================================
+   PREMIUM LAYER (.aw-premium) — blacker, larger text; jewel-tone accents;
+   gradient-edged cards that lift on hover; slow-zooming photographs.
+   ========================================================================== */
+.awards-page.aw-premium {
+  --aw-text-main: #000000;
+  --aw-text-secondary: #0b0b0b;
+  --aw-text-muted: #111111;
+  --aw-text-small: #111111;
+  --aw-color-primary-navy: #0b1f45;
+  --aw-radius-md: 22px;
+  --aw-radius-lg: 26px;
+  --aw-shadow-sm: 0 14px 36px rgba(19, 42, 82, 0.08);
+  --aw-shadow-md: 0 18px 44px rgba(19, 42, 82, 0.12);
+  --aw-shadow-lg: 0 26px 60px rgba(19, 42, 82, 0.18);
+  background-color: #FAF9F5;
+}
+
+/* Premium section headers */
+.awards-page.aw-premium .aw-premium-header { margin-bottom: 48px; }
+.awards-page.aw-premium .domain-heading-subtitle { color: #000 !important; }
+
+/* Sticky section navigation */
+.awards-page.aw-premium .quick-nav-bar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(19, 42, 82, 0.08);
+}
+.awards-page.aw-premium .main-domain-btn {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #000;
+  border-radius: 999px;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+}
+.awards-page.aw-premium .main-domain-btn:hover { color: #C2410C; background: rgba(249, 115, 22, 0.08); }
+.awards-page.aw-premium .main-domain-btn.domain-btn-active {
+  color: #fff;
+  background: linear-gradient(90deg, #F97316, #EA580C);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+}
+
+/* Shared card finish */
+.awards-page.aw-premium .dept-fixed-card-container,
+.awards-page.aw-premium .faculty-award-card,
+.awards-page.aw-premium .national-award-card,
+.awards-page.aw-premium .student-rigor-card,
+.awards-page.aw-premium .wing-card-clean,
+.awards-page.aw-premium .ns-award-category-card,
+.awards-page.aw-premium .external-medal-tile,
+.awards-page.aw-premium .sports-single-hero-card,
+.awards-page.aw-premium .annual-day-block {
+  position: relative;
+  border-radius: 26px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 16px 40px rgba(19, 42, 82, 0.10);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+  overflow: hidden;
+}
+.awards-page.aw-premium .faculty-award-card::before,
+.awards-page.aw-premium .national-award-card::before,
+.awards-page.aw-premium .student-rigor-card::before,
+.awards-page.aw-premium .wing-card-clean::before,
+.awards-page.aw-premium .dept-fixed-card-container::before,
+.awards-page.aw-premium .sports-single-hero-card::before,
+.awards-page.aw-premium .annual-day-block::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  z-index: 3;
+  background: linear-gradient(90deg, #F97316, #F59E0B, #2563EB, #F97316);
+  background-size: 220% 100%;
+  animation: mbbs-flow 7s ease-in-out infinite;
+}
+.awards-page.aw-premium .faculty-award-card:hover,
+.awards-page.aw-premium .national-award-card:hover,
+.awards-page.aw-premium .student-rigor-card:hover,
+.awards-page.aw-premium .wing-card-clean:hover,
+.awards-page.aw-premium .ns-award-category-card:hover,
+.awards-page.aw-premium .external-medal-tile:hover {
+  transform: translateY(-6px);
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: 0 28px 60px rgba(19, 42, 82, 0.18), 0 0 0 1px rgba(249, 115, 22, 0.15);
+}
+
+/* Slow zoom on every card photograph */
+.awards-page.aw-premium .faculty-photo,
+.awards-page.aw-premium .national-card-img,
+.awards-page.aw-premium .rigor-img,
+.awards-page.aw-premium .wing-single-img,
+.awards-page.aw-premium .topper-grid-img,
+.awards-page.aw-premium .sports-dual-img,
+.awards-page.aw-premium .ns-featured-image,
+.awards-page.aw-premium .ns-second-full-img {
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+.awards-page.aw-premium .faculty-award-card:hover .faculty-photo,
+.awards-page.aw-premium .national-award-card:hover .national-card-img,
+.awards-page.aw-premium .student-rigor-card:hover .rigor-img,
+.awards-page.aw-premium .wing-card-clean:hover .wing-single-img,
+.awards-page.aw-premium .topper-grid-cell:hover .topper-grid-img,
+.awards-page.aw-premium .sports-dual-pane:hover .sports-dual-img,
+.awards-page.aw-premium .ns-stacked-photo-wrap:hover img {
+  transform: scale(1.08);
+  filter: saturate(1.1);
+}
+.awards-page.aw-premium .sports-dual-img { animation: aw-drift 14s ease-in-out infinite alternate; }
+.awards-page.aw-premium .sports-pane-2 .sports-dual-img { animation-delay: -4s; }
+.awards-page.aw-premium .sports-pane-3 .sports-dual-img { animation-delay: -8s; }
+@keyframes aw-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateX(-2%); } }
+
+/* Department slides: animated layer stack */
+.awards-page.aw-premium .dept-fixed-card-container { height: 420px; }
+.awards-page.aw-premium .aw-slide-layer { position: absolute; inset: 0; }
+.awards-page.aw-premium .dept-main-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #0d2346, #1D4ED8, #D9581A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.awards-page.aw-premium .dept-floating-badge,
+.awards-page.aw-premium .faculty-badge-pill,
+.awards-page.aw-premium .sports-badge-pill {
+  background: linear-gradient(90deg, #B45309, #D97706, #F59E0B);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.awards-page.aw-premium .dept-arrow-btn {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.4);
+  z-index: 4;
+}
+.awards-page.aw-premium .dept-category-tag,
+.awards-page.aw-premium .national-award-domain-tag {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #C2410C;
+}
+.awards-page.aw-premium .dept-slide-counter { font-size: 0.9rem; font-weight: 800; color: #000; }
+
+/* ── Larger, blacker text ── */
+.awards-page.aw-premium .dept-achievement-heading,
+.awards-page.aw-premium .faculty-person-name,
+.awards-page.aw-premium .national-awardee-name,
+.awards-page.aw-premium .rigor-card-title,
+.awards-page.aw-premium .wing-typography-title {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0b1f45;
+  line-height: 1.25;
+}
+.awards-page.aw-premium .dept-desc-text,
+.awards-page.aw-premium .faculty-desc-text,
+.awards-page.aw-premium .national-award-desc,
+.awards-page.aw-premium .rigor-desc-text,
+.awards-page.aw-premium .wing-short-desc,
+.awards-page.aw-premium .sports-summary-desc,
+.awards-page.aw-premium .ns-event-summary,
+.awards-page.aw-premium .activity-text {
+  font-size: 1.06rem;
+  line-height: 1.75;
+  font-weight: 500;
+  color: #000;
+  text-align: justify;
+  hyphens: auto;
+}
+.awards-page.aw-premium .dept-meta-item,
+.awards-page.aw-premium .faculty-dept-line,
+.awards-page.aw-premium .national-awardee-prog,
+.awards-page.aw-premium .rigor-event-line,
+.awards-page.aw-premium .scholars-names,
+.awards-page.aw-premium .sports-venue-lead,
+.awards-page.aw-premium .ext-meta-line,
+.awards-page.aw-premium .wing-motto-text {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #000;
+}
+.awards-page.aw-premium .dept-rec-text,
+.awards-page.aw-premium .faculty-significance-bar,
+.awards-page.aw-premium .national-award-title-text,
+.awards-page.aw-premium .ns-award-distinction-badge {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #000;
+}
+.awards-page.aw-premium .dept-rec-lead,
+.awards-page.aw-premium .scholars-lead,
+.awards-page.aw-premium .activity-label { font-size: 0.8rem; color: #C2410C; font-weight: 800; }
+.awards-page.aw-premium .dept-recognition-bar,
+.awards-page.aw-premium .faculty-significance-bar,
+.awards-page.aw-premium .national-award-box,
+.awards-page.aw-premium .rigor-scholars-box,
+.awards-page.aw-premium .wing-key-activity {
+  background: linear-gradient(135deg, #FFF7ED, #FFFFFF 60%, #EFF6FF);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 16px;
+}
+
+/* Nari Shakti — gold showcase */
+.awards-page.aw-premium .nari-shakti-subdomain-block {
+  border-radius: 30px;
+  box-shadow: 0 24px 60px rgba(180, 83, 9, 0.14);
+}
+.awards-page.aw-premium .ns-main-heading {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #7C2D12, #D97706, #F59E0B, #7C2D12);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: mbbs-flow 6s ease-in-out infinite;
+}
+.awards-page.aw-premium .ns-tagline-text { font-size: 0.95rem; font-weight: 800; }
+.awards-page.aw-premium .ns-institutional-quote { font-size: 1.15rem; color: #000; font-weight: 600; }
+.awards-page.aw-premium .ns-presided-note { font-size: 0.98rem; color: #000; }
+.awards-page.aw-premium .ns-award-category-title { font-size: 1.15rem; font-weight: 800; color: #000; }
+.awards-page.aw-premium .ns-award-category-desc { font-size: 0.98rem; color: #000; line-height: 1.65; }
+.awards-page.aw-premium .ns-awardee-chip { font-size: 0.95rem; color: #000; font-weight: 600; }
+.awards-page.aw-premium .ns-awardee-dept { font-size: 0.85rem; color: #000; }
+
+/* National, student, sports and topper headings */
+.awards-page.aw-premium .national-block-title,
+.awards-page.aw-premium .annual-title,
+.awards-page.aw-premium .sports-meet-heading {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #0d2346, #1D4ED8, #D9581A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.awards-page.aw-premium .national-block-desc,
+.awards-page.aw-premium .annual-subline { font-size: 1.1rem; color: #000; font-weight: 500; }
+.awards-page.aw-premium .national-badge-top,
+.awards-page.aw-premium .annual-badge {
+  background: linear-gradient(90deg, #1E3A8A, #2563EB, #3B82F6);
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+.awards-page.aw-premium .sports-subcol-title h4 { font-size: 1.1rem; font-weight: 800; color: #000; }
+.awards-page.aw-premium .sports-event-name { font-size: 0.95rem; font-weight: 700; color: #000; }
+.awards-page.aw-premium .sports-winner-text { font-size: 1rem; font-weight: 600; color: #000; }
+.awards-page.aw-premium .ext-tourn-heading { font-size: 1.1rem; font-weight: 800; color: #0b1f45; }
+.awards-page.aw-premium .topper-grid-cell { border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(19, 42, 82, 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .awards-page.aw-premium *::before,
+  .awards-page.aw-premium .sports-dual-img,
+  .awards-page.aw-premium .ns-main-heading { animation: none !important; }
+}
+
+/* Dark theme for the premium layer */
+html.dark .awards-page.aw-premium {
+  --aw-text-main: #e2e8f0;
+  --aw-text-secondary: #e2e8f0;
+  --aw-text-muted: #cbd5e1;
+  --aw-color-primary-navy: #ffffff;
+  background-color: transparent;
+}
+html.dark .awards-page.aw-premium [class*="-desc"],
+html.dark .awards-page.aw-premium [class*="-text"],
+html.dark .awards-page.aw-premium [class*="-name"],
+html.dark .awards-page.aw-premium [class*="-title"],
+html.dark .awards-page.aw-premium [class*="-heading"],
+html.dark .awards-page.aw-premium [class*="-line"],
+html.dark .awards-page.aw-premium [class*="-lead"],
+html.dark .awards-page.aw-premium [class*="-prog"],
+html.dark .awards-page.aw-premium [class*="-bar"],
+html.dark .awards-page.aw-premium .main-domain-btn:not(.domain-btn-active) { color: #e2e8f0; }
+html.dark .awards-page.aw-premium .dept-recognition-bar,
+html.dark .awards-page.aw-premium .faculty-significance-bar,
+html.dark .awards-page.aw-premium .national-award-box,
+html.dark .awards-page.aw-premium .rigor-scholars-box,
+html.dark .awards-page.aw-premium .wing-key-activity { background: rgba(255, 255, 255, 0.05); }
+html.dark .awards-page.aw-premium .quick-nav-bar { background: rgba(11, 22, 38, 0.85); }

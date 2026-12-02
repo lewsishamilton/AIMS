@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ChevronRight,
   ChevronLeft,
@@ -17,6 +18,7 @@ import {
   Activity,
 } from "lucide-react";
 import "./AwardsPage.css";
+import { Heading, PremiumKeyframes } from "../components/MbbsShowcase";
 import {
   institutionInfo,
   departments,
@@ -36,6 +38,27 @@ import {
 function toTitleCase(str: string) {
   if (!str) return str;
   return str.toLowerCase().replace(/(?:^|\s|-|\/)\S/g, (char) => char.toUpperCase());
+}
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Fade, lift and un-blur the first time an element scrolls into view. */
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 40, filter: "blur(6px)" },
+  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
+  viewport: { once: true, amount: 0.12 },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
+
+/** Premium section header: orange pill, gradient title, accent bar and black intro. */
+function DomainHeader({ pill, title, children }: { pill: string; title: string; children?: ReactNode }) {
+  return (
+    <motion.div {...rise()} className="domain-section-header aw-premium-header">
+      <Heading pill={pill} title={title}>
+        {children}
+      </Heading>
+    </motion.div>
+  );
 }
 
 function ImagePlaceholder({
@@ -60,26 +83,80 @@ function ImagePlaceholder({
   );
 }
 
-/** The site's kicker: a small uppercase label flanked by rules, used above every major heading. */
-function Kicker({ text, className = "" }: { text: string; className?: string }) {
-  return (
-    <div className={`inline-flex items-center justify-center gap-3 ${className}`}>
-      <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-      <span className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#4b6382] dark:text-teal-400 uppercase">
-        {text}
-      </span>
-      <span className="w-8 sm:w-10 h-[1.5px] bg-[#cbd5e1] dark:bg-white/20" />
-    </div>
-  );
-}
+const HERO_STATS = [
+  { icon: Layers, value: departments.length, label: "Departments" },
+  { icon: Award, value: facultyAchievements.length, label: "Faculty honours" },
+  { icon: Microscope, value: studentAchievements.length, label: "Student distinctions" },
+  { icon: Sparkles, value: wings.length, label: "Student wings" },
+];
 
 function PageHero() {
   return (
-    <header className="page-hero-container" id="hero-archive">
-      <div className="hero-inner-wrapper">
-        <Kicker text="The AIMS Story" className="hero-kicker" />
-        <h1 className="hero-main-title">Awards & Achievements</h1>
-        <p className="hero-intro-lead">{institutionInfo.introStatement}</p>
+    <header className="aw-premium-hero relative overflow-hidden px-4 pb-14 pt-32 sm:px-8 lg:pb-16 lg:pt-40" id="hero-archive">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <span className="absolute -left-24 top-16 h-96 w-96 rounded-full bg-[#F97316]/15 blur-3xl motion-safe:animate-[mbbs-blob_16s_ease-in-out_infinite]" />
+        <span className="absolute -right-24 top-24 h-[26rem] w-[26rem] rounded-full bg-[#2563EB]/12 blur-3xl motion-safe:animate-[mbbs-blob_20s_ease-in-out_infinite_reverse]" />
+        <span className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#F59E0B]/15 blur-3xl motion-safe:animate-[mbbs-blob_18s_ease-in-out_infinite]" />
+      </div>
+      <motion.div
+        className="relative mx-auto max-w-5xl text-center"
+        initial="hidden"
+        animate="show"
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
+      >
+        {[
+          <motion.span
+            key="trophy"
+            className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-linear-to-br from-[#F59E0B] via-[#F97316] to-[#EA580C] text-white shadow-[0_18px_40px_rgba(249,115,22,0.4)]"
+            animate={{ y: [0, -8, 0], rotate: [0, -4, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Trophy className="h-10 w-10" />
+          </motion.span>,
+          <span key="pill" className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#EA580C] shadow-[0_0_24px_rgba(249,115,22,0.18)] sm:text-[13px]">
+            <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#F97316]" />
+            The AIMS Story
+          </span>,
+          <h1 key="h" className="mt-5 font-['Manrope',sans-serif] text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0b1f45] sm:text-5xl lg:text-[64px] dark:text-white">
+            Awards &amp;{" "}
+            <span className="bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB] bg-size-[200%_auto] bg-clip-text text-transparent motion-safe:animate-[mbbs-flow_6s_ease-in-out_infinite]">
+              Achievements
+            </span>
+          </h1>,
+          <span key="bar" aria-hidden="true" className="mx-auto mt-5 block h-1.5 w-28 rounded-full bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />,
+          <p key="lead" className="mx-auto mt-6 max-w-4xl text-lg font-medium leading-relaxed text-black sm:text-xl lg:text-[22px] dark:text-slate-100">
+            {institutionInfo.introStatement}
+          </p>,
+        ].map((node, i) => (
+          <motion.div
+            key={i}
+            variants={{
+              hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+              show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } },
+            }}
+          >
+            {node}
+          </motion.div>
+        ))}
+      </motion.div>
+
+      <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+        {HERO_STATS.map((st, i) => (
+          <motion.div
+            key={st.label}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 + i * 0.1, ease: EASE }}
+            className="group relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-5 text-center shadow-[0_14px_36px_rgba(19,42,82,0.08)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(19,42,82,0.16)] dark:border-white/10 dark:bg-white/[0.04]"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-[#0b1f45] to-[#2563EB] text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+              <st.icon className="h-6 w-6" />
+            </span>
+            <p className="mt-3 font-['Manrope',sans-serif] text-3xl font-extrabold text-black sm:text-4xl dark:text-white">{st.value}</p>
+            <p className="mt-1 text-sm font-bold uppercase tracking-[0.08em] text-black sm:text-base dark:text-slate-200">{st.label}</p>
+          </motion.div>
+        ))}
       </div>
     </header>
   );
@@ -149,6 +226,14 @@ function DepartmentSection({ department, index }: { department: Department; inde
 
   const handleNext = () => setCurrentSlide((prev) => (prev + 1) % totalSlides);
   const handlePrev = () => setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  const [paused, setPaused] = useState(false);
+
+  // Slides advance on their own every few seconds; hovering pauses them.
+  useEffect(() => {
+    if (totalSlides < 2 || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setCurrentSlide((prev) => (prev + 1) % totalSlides), 5500);
+    return () => window.clearTimeout(t);
+  }, [currentSlide, paused, totalSlides]);
 
   const isEven = index % 2 === 0;
 
@@ -159,23 +244,42 @@ function DepartmentSection({ department, index }: { department: Department; inde
       aria-label={name}
     >
       <div className="section-container">
-        <div className="dept-header-wrap">
+        <motion.div {...rise()} className="dept-header-wrap">
           <h2 className="dept-main-title">{toTitleCase(name)}</h2>
-        </div>
+        </motion.div>
 
-        <div className="dept-fixed-card-container">
+        <motion.div
+          {...rise(0.1)}
+          className="dept-fixed-card-container"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           <div className="dept-slide-layout">
             <div className="dept-image-pane">
-              {activeAchievement.image ? (
-                <img
-                  src={activeAchievement.image}
-                  alt={activeAchievement.title}
-                  loading="lazy"
-                  className="dept-fixed-img"
-                />
-              ) : (
-                <ImagePlaceholder title={name} subtitle={activeAchievement.category || "Departmental Achievement"} />
-              )}
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={currentSlide}
+                  className="aw-slide-layer"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.9, ease: "easeInOut" }}
+                >
+                  {activeAchievement.image ? (
+                    <motion.img
+                      src={activeAchievement.image}
+                      alt={activeAchievement.title}
+                      loading="lazy"
+                      className="dept-fixed-img"
+                      initial={{ scale: 1.12 }}
+                      animate={{ scale: 1.02 }}
+                      transition={{ duration: 6.5, ease: "linear" }}
+                    />
+                  ) : (
+                    <ImagePlaceholder title={name} subtitle={activeAchievement.category || "Departmental Achievement"} />
+                  )}
+                </motion.div>
+              </AnimatePresence>
 
               {activeAchievement.badge && <span className="dept-floating-badge">{activeAchievement.badge}</span>}
 
@@ -201,7 +305,13 @@ function DepartmentSection({ department, index }: { department: Department; inde
               )}
             </div>
 
-            <div className="dept-content-pane">
+            <motion.div
+              key={currentSlide}
+              className="dept-content-pane"
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, ease: EASE }}
+            >
               <div className="dept-content-top-row">
                 {activeAchievement.category && <span className="dept-category-tag">{activeAchievement.category}</span>}
                 {totalSlides > 1 && (
@@ -242,9 +352,9 @@ function DepartmentSection({ department, index }: { department: Department; inde
                   </div>
                 </div>
               )}
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -254,7 +364,7 @@ function NariShaktiSection() {
   const { title, subtitle, quote, description, presidedBy, images = [], categories } = nariShaktiPuraskar;
 
   return (
-    <div className="nari-shakti-subdomain-block" id="subdomain-nari-shakti">
+    <motion.div {...rise()} className="nari-shakti-subdomain-block" id="subdomain-nari-shakti">
       <div className="ns-hero-banner">
         <div className="ns-tagline-wrap">
           <Sparkles size={16} className="ns-sparkle-icon" />
@@ -298,7 +408,8 @@ function NariShaktiSection() {
             const isOjaswi = cat.award.toLowerCase().includes("ojaswi");
             const isArundathi = cat.award.toLowerCase().includes("arundathi");
             return (
-              <div
+              <motion.div
+                {...rise(idx * 0.08)}
                 key={idx}
                 className={`ns-award-category-card ${isArundathi ? "ns-arundathi-card" : ""} ${isOjaswi ? "ns-ojaswi-card" : ""}`}
               >
@@ -325,12 +436,12 @@ function NariShaktiSection() {
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -349,8 +460,8 @@ function NationalAwardsSection() {
       </div>
 
       <div className="national-awards-grid">
-        {nationalAwards.map((item) => (
-          <div key={item.id} className="national-award-card">
+        {nationalAwards.map((item, i) => (
+          <motion.div {...rise((i % 3) * 0.1)} key={item.id} className="national-award-card">
             <div className="national-card-media">
               {item.image ? (
                 <img src={item.image} alt={`${item.recipient} - ${item.award}`} loading="lazy" className="national-card-img" />
@@ -371,7 +482,7 @@ function NationalAwardsSection() {
 
               <p className="national-award-desc">{item.details}</p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
@@ -382,17 +493,13 @@ function FacultyAchievements() {
   return (
     <section id="domain-faculty" className="major-domain-section faculty-domain" aria-label="Faculty Achievements Domain">
       <div className="section-container">
-        <div className="domain-section-header">
-          <Kicker text="Faculty Recognition" className="mb-3" />
-          <h2 className="domain-heading-title">Faculty Achievements</h2>
-          <p className="domain-heading-subtitle">
+        <DomainHeader pill="Faculty Recognition" title="Faculty Achievements">
             Celebrating pedagogical excellence, clinical milestones, research discoveries, and institutional leadership of AIMS faculty.
-          </p>
-        </div>
+          </DomainHeader>
 
         <div className="faculty-cards-grid">
-          {facultyAchievements.map((faculty) => (
-            <div key={faculty.id} className={`faculty-award-card ${faculty.id === "fac-10" ? "faculty-card-center" : ""}`}>
+          {facultyAchievements.map((faculty, i) => (
+            <motion.div {...rise((i % 3) * 0.1)} key={faculty.id} className={`faculty-award-card ${faculty.id === "fac-10" ? "faculty-card-center" : ""}`}>
               <div className="faculty-card-photo-wrapper">
                 {faculty.image ? (
                   <img
@@ -422,7 +529,7 @@ function FacultyAchievements() {
                   <strong>Honour:</strong> {faculty.significance}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -437,19 +544,15 @@ function StudentAchievements() {
   return (
     <section id="domain-students" className="major-domain-section student-domain" aria-label="Student Achievements Domain">
       <div className="section-container">
-        <div className="domain-section-header">
-          <Kicker text="Scholar Distinctions" className="mb-3" />
-          <h2 className="domain-heading-title">Student Achievements</h2>
-          <p className="domain-heading-subtitle">
+        <DomainHeader pill="Scholar Distinctions" title="Student Achievements">
             Showcasing scholastic rigor, research presentations, hackathons, and state-level competitive distinctions.
-          </p>
-        </div>
+          </DomainHeader>
 
         <div className="student-research-grid">
-          {studentAchievements.map((item) => {
+          {studentAchievements.map((item, i) => {
             const isCentered = item.id === "stu-7" || item.title.includes("Webinar");
             return (
-              <div key={item.id} className={`student-rigor-card ${isCentered ? "student-rigor-card-centered" : ""}`}>
+              <motion.div {...rise((i % 3) * 0.1)} key={item.id} className={`student-rigor-card ${isCentered ? "student-rigor-card-centered" : ""}`}>
                 <div className="rigor-card-media">
                   {item.image ? (
                     <img src={item.image} alt={item.title} loading="lazy" className="rigor-img" />
@@ -474,12 +577,12 @@ function StudentAchievements() {
 
                   <p className="rigor-desc-text">{item.details}</p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
 
-        <div className="annual-day-block" id="subdomain-toppers">
+        <motion.div {...rise()} className="annual-day-block" id="subdomain-toppers">
           <div className="annual-day-header">
             <div className="annual-badge">
               <Trophy size={16} />
@@ -504,13 +607,13 @@ function StudentAchievements() {
           {academicToppers.gallery && academicToppers.gallery.length > 0 && (
             <div className="toppers-eight-images-grid">
               {academicToppers.gallery.map((imgSrc, idx) => (
-                <div key={idx} className="topper-grid-cell">
+                <motion.div {...rise((idx % 4) * 0.08)} key={idx} className="topper-grid-cell">
                   <img src={imgSrc} alt={`Academic Topper Felicitation ${idx + 1}`} loading="lazy" className="topper-grid-img" />
-                </div>
+                </motion.div>
               ))}
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -548,15 +651,11 @@ function SportsSection() {
   return (
     <section id="domain-sports" className="major-domain-section sports-domain" aria-label="Sports Domain">
       <div className="section-container">
-        <div className="domain-section-header">
-          <Kicker text="Athletics" className="mb-3" />
-          <h2 className="domain-heading-title">Sports</h2>
-          <p className="domain-heading-subtitle">
+        <DomainHeader pill="Athletics" title="Sports Glory">
             Celebrating athletic triumphs, collegiate tournaments, and indomitable sportsmanship of AIMS athletes.
-          </p>
-        </div>
+          </DomainHeader>
 
-        <div className="sports-single-hero-card">
+        <motion.div {...rise()} className="sports-single-hero-card">
           <div className="sports-dual-images-row sports-three-images-row">
             {images.map((imgSrc, idx) => (
               <div key={idx} className={`sports-dual-pane sports-pane-${idx + 1}`}>
@@ -591,7 +690,7 @@ function SportsSection() {
                 </div>
                 <div className="external-medals-stack">
                   {externalEvents.map((ext, eIdx) => (
-                    <div key={eIdx} className="external-medal-tile">
+                    <motion.div {...rise(eIdx * 0.08)} key={eIdx} className="external-medal-tile">
                       <div className="ext-medal-badge">
                         <Medal size={14} />
                         <span>{ext.result}</span>
@@ -603,15 +702,15 @@ function SportsSection() {
                       <p className="ext-meta-line">
                         <strong>Athlete:</strong> {ext.athlete}
                       </p>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="sports-single-hero-card sports-season-card">
+        <motion.div {...rise()} className="sports-single-hero-card sports-season-card">
           <div className="sports-single-content-pane">
             <h3 className="sports-meet-heading">{sportsSeason2025.title}</h3>
             <p className="sports-summary-desc">{sportsSeason2025.summary}</p>
@@ -635,7 +734,7 @@ function SportsSection() {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -645,17 +744,13 @@ function CulturalWingsSection() {
   return (
     <section id="domain-wings" className="major-domain-section wings-domain" aria-label="Wings Domain">
       <div className="section-container">
-        <div className="domain-section-header">
-          <Kicker text="Student Council" className="mb-3" />
-          <h2 className="domain-heading-title">Wings</h2>
-          <p className="domain-heading-subtitle">
+        <DomainHeader pill="Student Council" title="Student Wings">
             Specialized collectives of the Student Council orchestrating co-curricular, artistic, and literary life.
-          </p>
-        </div>
+          </DomainHeader>
 
         <div className="wings-clean-grid">
-          {wings.map((wing) => (
-            <div key={wing.id} className="wing-card-clean" data-wing={wing.id}>
+          {wings.map((wing, i) => (
+            <motion.div {...rise((i % 3) * 0.1)} key={wing.id} className="wing-card-clean" data-wing={wing.id}>
               <div className="wing-single-media">
                 {wing.image ? (
                   <img src={wing.image} alt={wing.name} loading="lazy" className="wing-single-img" />
@@ -676,7 +771,7 @@ function CulturalWingsSection() {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -686,21 +781,18 @@ function CulturalWingsSection() {
 
 export default function AwardsPage() {
   return (
-    <div className="awards-page aims-awards-app">
+    <MotionConfig reducedMotion="user">
+    <PremiumKeyframes />
+    <div className="awards-page aims-awards-app aw-premium">
       <PageHero />
       <StickyNavIndex />
 
       <main className="archive-main-flow">
         <section id="domain-departments" className="major-domain-container">
           <div className="section-container">
-            <div className="domain-section-header">
-              <Kicker text="Academics & Clinical Units" className="mb-3" />
-              <h2 className="domain-heading-title">Departments</h2>
-              <p className="domain-heading-subtitle">
-                Every academic and clinical department operating at the forefront of medical training, bedside diagnostics, and foundational
-                science.
-              </p>
-            </div>
+            <DomainHeader pill="Academics & Clinical Units" title="Department Milestones">
+            Every academic and clinical department operating at the forefront of medical training, bedside diagnostics, and foundational science.
+          </DomainHeader>
           </div>
 
           <div className="departments-flow-list">
@@ -716,5 +808,6 @@ export default function AwardsPage() {
         <CulturalWingsSection />
       </main>
     </div>
+    </MotionConfig>
   );
 }
