@@ -39,10 +39,15 @@ const KEYFRAMES = `
 
 /* ───────────────────────── Shared pieces ───────────────────────── */
 
+/** Keyframes used by the gradient and glow animations; render once per page. */
+export function PremiumKeyframes() {
+  return <style>{KEYFRAMES}</style>;
+}
+
 const paragraphs = (c: ContentBlock["content"]) => (Array.isArray(c) ? c : c ? [c] : []);
 
 /** Crossfading photographs with a slow pan and zoom; pauses while hovered. */
-function KenBurns({ images, alt, interval = 5000, offset = 0 }: { images: string[]; alt: string; interval?: number; offset?: number }) {
+export function KenBurns({ images, alt, interval = 5000, offset = 0 }: { images: string[]; alt: string; interval?: number; offset?: number }) {
   const list = images.filter(Boolean);
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -95,7 +100,7 @@ function KenBurns({ images, alt, interval = 5000, offset = 0 }: { images: string
 }
 
 /** Orange pill + extra-bold title whose last word carries a flowing gradient. */
-function Heading({ pill, title, align = "center", children }: { pill: string; title: string; align?: "center" | "left"; children?: ReactNode }) {
+export function Heading({ pill, title, align = "center", children }: { pill: string; title: string; align?: "center" | "left"; children?: ReactNode }) {
   const cut = title.lastIndexOf(" ");
   const lead = cut === -1 ? "" : title.slice(0, cut + 1);
   const accent = cut === -1 ? title : title.slice(cut + 1);
