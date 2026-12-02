@@ -12,13 +12,24 @@ import SeatMatrix from "./SeatMatrix";
 import ApplicationForms from "./ApplicationForms";
 import ComplaintsFeedbackForm from "./ComplaintsFeedbackForm";
 import CampusVirtualTour from "./CampusVirtualTour";
-import { GovernmentApprovalDocs, UniversityAffiliationDocs, MbbsCurriculumDoc } from "./DocumentList";
+import { GovernmentApprovalDocs, UniversityAffiliationDocs } from "./DocumentList";
 import PageHero from "./PageHero";
 import RecruitmentShowcase from "./RecruitmentShowcase";
 import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
 import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
+import {
+  CriteriaCategories,
+  CriteriaDocuments,
+  CriteriaNote,
+  CriteriaRequirements,
+  MbbsCurriculum,
+  MbbsEligibility,
+  MbbsLearning,
+  MbbsOverview,
+  MbbsPhases,
+} from "./MbbsShowcase";
 import ResidencyYears from "./ResidencyYears";
 import { ClinicalResearch, PgAdmissionsOffice, PgEligibility } from "./PgOverviewSections";
 
@@ -486,6 +497,21 @@ const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */
 type SectionLayout = { titles: string[]; Layout: React.FC<{ blocks: ContentBlock[] }> };
 const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
+  "/academics/mbbs": [
+    { titles: ["Programme Overview"], Layout: MbbsOverview },
+    { titles: ["Phase I — Pre-Clinical", "Phase II — Para-Clinical", "Phase III — Clinical"], Layout: MbbsPhases },
+    { titles: ["Compulsory Rotating Internship", "Teaching & Clinical Learning"], Layout: MbbsLearning },
+    { titles: ["Eligibility at a Glance"], Layout: MbbsEligibility },
+  ],
+  "/admissions/criteria": [
+    { titles: ["Admission Categories"], Layout: CriteriaCategories },
+    {
+      titles: ["Educational Qualification", "NEET-UG Requirement", "Age & Nationality", "Additional Requirement for NRI Seats"],
+      Layout: CriteriaRequirements,
+    },
+    { titles: ["Documents to Carry at Verification"], Layout: CriteriaDocuments },
+    { titles: ["Please Note"], Layout: CriteriaNote },
+  ],
   "/academics/postgraduate": [
     { titles: ["Year 1 — Foundations", "Year 2 — Clinical Responsibility", "Year 3 — Senior Residency"], Layout: ResidencyYears },
     { titles: ["Clinical Learning", "Research & Dissertation"], Layout: ClinicalResearch },
@@ -499,7 +525,7 @@ const PAGE_BOTTOM_WIDGETS: Record<string, React.FC | undefined> = {
   "/facilities/campus-life": CampusVirtualTour,
   "/approvals/government": GovernmentApprovalDocs,
   "/approvals/university-affiliation": UniversityAffiliationDocs,
-  "/academics/mbbs": MbbsCurriculumDoc,
+  "/academics/mbbs": MbbsCurriculum,
 };
 
 const StaticPage: React.FC<StaticPageDef> = ({

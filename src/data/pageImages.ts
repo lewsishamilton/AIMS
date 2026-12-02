@@ -184,10 +184,12 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
   // ── Careers ──
   "/careers": { heroImage: IMG.meuLectureHall, heroSubtitleStrong: true },
   "/admissions/apply": { heroImage: IMG.collegeBuildingFront, heroSubtitleStrong: true },
+  "/admissions/criteria": { heroSubtitleStrong: true },
 
   // ── Academics ──
   ...PG_PROGRAMME_MEDIA,
   "/academics/mbbs": {
+    heroSubtitleStrong: true,
     sectionImages: {
       "Phase I — Pre-Clinical": IMG.anatomyMuseum,
       "Phase II — Para-Clinical": IMG.microscopyLab2,
