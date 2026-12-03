@@ -540,10 +540,10 @@ const Navbar = () => {
                     <div className="hidden xl:flex items-center gap-2 min-[1440px]:gap-3 shrink-0">
                         <Link
                             to="/aims-in-the-news"
-                            title="AIMS in the News"
+                            title="AIMS Chronicles"
                             className={`virtual-tour-btn ${isNavTransparent ? "is-glass" : ""} flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide`}
                         >
-                            <span className="relative z-10 whitespace-nowrap">AIMS in News</span>
+                            <span className="relative z-10 whitespace-nowrap">AIMS Chronicles</span>
                         </Link>
                         <Link
                             to="/virtual-tour"
@@ -564,7 +564,7 @@ const Navbar = () => {
                     <div className="flex xl:hidden items-center gap-1 min-[360px]:gap-1.5 min-[400px]:gap-2 py-3 shrink-0">
                         <Link
                             to="/aims-in-the-news"
-                            title="AIMS in the News"
+                            title="AIMS Chronicles"
                             className={`virtual-tour-btn ${isNavTransparent ? "is-glass" : ""} flex items-center justify-center px-2 min-[360px]:px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide`}
                         >
                             <span className="relative z-10">News</span>
