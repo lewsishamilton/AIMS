@@ -12,13 +12,14 @@ import SeatMatrix from "./SeatMatrix";
 import ApplicationForms from "./ApplicationForms";
 import ComplaintsFeedbackForm from "./ComplaintsFeedbackForm";
 import CampusVirtualTour from "./CampusVirtualTour";
-import { GovernmentApprovalDocs, UniversityAffiliationDocs } from "./DocumentList";
+import { UniversityAffiliationDocs } from "./DocumentList";
 import PageHero from "./PageHero";
 import RecruitmentShowcase from "./RecruitmentShowcase";
 import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
 import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
+import { ApprovalsCards, ApprovalsConsent, ApprovalsDocs, ApprovalsIntro, ApprovalsVerify } from "./ApprovalsShowcase";
 import {
   CriteriaCategories,
   CriteriaDocuments,
@@ -497,6 +498,15 @@ const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */
 type SectionLayout = { titles: string[]; Layout: React.FC<{ blocks: ContentBlock[] }> };
 const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
+  "/approvals/government": [
+    { titles: ["Approvals on Record"], Layout: ApprovalsIntro },
+    {
+      titles: ["Essentiality Certificate", "NMC Letter of Permission", "KNRUHS Affiliation Order", "Nursing Programme Approval"],
+      Layout: ApprovalsCards,
+    },
+    { titles: ["Consent to Operate"], Layout: ApprovalsConsent },
+    { titles: ["Verifying an Approval"], Layout: ApprovalsVerify },
+  ],
   "/academics/mbbs": [
     { titles: ["Programme Overview"], Layout: MbbsOverview },
     { titles: ["Phase I — Pre-Clinical", "Phase II — Para-Clinical", "Phase III — Clinical"], Layout: MbbsPhases },
@@ -523,7 +533,7 @@ const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
 /** Purpose-built blocks rendered below main content or cards. */
 const PAGE_BOTTOM_WIDGETS: Record<string, React.FC | undefined> = {
   "/facilities/campus-life": CampusVirtualTour,
-  "/approvals/government": GovernmentApprovalDocs,
+  "/approvals/government": ApprovalsDocs,
   "/approvals/university-affiliation": UniversityAffiliationDocs,
   "/academics/mbbs": MbbsCurriculum,
 };

@@ -185,6 +185,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
   "/careers": { heroImage: IMG.meuLectureHall, heroSubtitleStrong: true },
   "/admissions/apply": { heroImage: IMG.collegeBuildingFront, heroSubtitleStrong: true },
   "/admissions/criteria": { heroSubtitleStrong: true },
+  "/approvals/government": { heroSubtitleStrong: true },
 
   // ── Academics ──
   ...PG_PROGRAMME_MEDIA,
