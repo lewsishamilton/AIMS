@@ -16,8 +16,7 @@ interface AboutSlide {
 
 const ABOUT_KEYFRAMES = `
 @keyframes about-kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translateX(-2%); } }
-@keyframes about-sway { 0%,100% { transform: rotate(2deg); } 50% { transform: rotate(3.5deg); } }
-@keyframes about-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes about-flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @keyframes about-blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(36px,-26px) scale(1.08); } 66% { transform: translate(-28px,22px) scale(0.95); } }
 `;
 
@@ -230,7 +229,7 @@ export const AboutSection: React.FC = () => {
     <section
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="atmos-soft relative pt-20 lg:pt-28 pb-6 sm:pb-8 bg-white dark:bg-transparent overflow-hidden tracking-[0.015em] transition-colors duration-300"
+      className="atmos-soft relative pt-4 lg:pt-6 pb-6 sm:pb-8 bg-white dark:bg-transparent overflow-hidden tracking-[0.015em] transition-colors duration-300"
     >
       <style>{ABOUT_KEYFRAMES}</style>
       {/* Drifting colour glows */}
@@ -238,7 +237,7 @@ export const AboutSection: React.FC = () => {
         <span className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#F97316]/12 blur-3xl motion-safe:animate-[about-blob_16s_ease-in-out_infinite]" />
         <span className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#2563EB]/10 blur-3xl motion-safe:animate-[about-blob_20s_ease-in-out_infinite_reverse]" />
       </div>
-      <div className="relative z-10 w-full max-w-[1340px] mx-auto px-4 sm:px-14 lg:px-20">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8">
         {/* Sliding & Draggable Viewport */}
         <div
           onMouseDown={handleMouseDown}
@@ -263,29 +262,28 @@ export const AboutSection: React.FC = () => {
             {TRACK_SLIDES.map((slide, idx) => (
               <div
                 key={`${slide.kicker}-${idx}`}
-                className="w-1/4 flex-shrink-0 px-2 sm:px-4"
+                className="w-1/4 flex-shrink-0 px-2 py-6 sm:px-4 sm:py-8"
               >
-                {/* Desktop: the image stretches to the slide's full height. Every slide in the track shares the
-                    tallest slide's height, so both images come out the same size. */}
-                <div className="grid h-full grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center lg:items-stretch">
+                {/* One premium card per slide: photo on the left, words on the right. Everything stays inside the
+                    card, so nothing is clipped by the sliding window. Every slide shares the tallest slide's height. */}
+                <div className="relative grid h-full grid-cols-1 gap-6 overflow-hidden rounded-[32px] border border-black/[0.06] bg-white p-3 shadow-[0_24px_60px_rgba(19,42,82,0.12)] sm:p-4 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:items-stretch dark:border-white/10 dark:bg-white/[0.04]">
+                  {/* Flowing gradient edge along the top of the card */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 z-20 h-1.5 bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB] bg-size-[200%_100%] motion-safe:animate-[about-flow_6s_ease-in-out_infinite]"
+                  />
+
                   {/* Image Column */}
-                  <div className="relative mx-auto w-full max-w-lg lg:max-w-none lg:h-full">
-                    {/* Gradient frame that sways gently behind the photo */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute -inset-2 rounded-[32px] bg-linear-to-br from-[#F97316] via-[#F59E0B] to-[#2563EB] opacity-90 motion-safe:animate-[about-sway_6s_ease-in-out_infinite]"
+                  <div className="relative overflow-hidden rounded-[24px] pointer-events-none lg:h-full">
+                    <img loading="lazy" decoding="async"
+                      src={slide.image}
+                      alt={slide.imageAlt}
+                      draggable={false}
+                      className="w-full h-[240px] sm:h-[340px] lg:h-full lg:min-h-[500px] object-cover select-none motion-safe:animate-[about-kenburns_14s_ease-in-out_infinite_alternate]"
                     />
-                    <div className="relative z-10 overflow-hidden rounded-[28px] border-4 border-white dark:border-white/15 bg-white dark:bg-white/5 shadow-[0_28px_70px_rgba(19,42,82,0.25)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] pointer-events-none lg:h-full">
-                      <img loading="lazy" decoding="async"
-                        src={slide.image}
-                        alt={slide.imageAlt}
-                        draggable={false}
-                        className="w-full h-[260px] sm:h-[340px] lg:h-full lg:min-h-[480px] object-cover pointer-events-none select-none motion-safe:animate-[about-kenburns_14s_ease-in-out_infinite_alternate]"
-                      />
-                      <div className="absolute inset-0 bg-linear-to-t from-[#0b172a]/55 via-transparent to-transparent" />
-                    </div>
-                    {/* Floating badge */}
-                    <div className="absolute -bottom-5 left-5 z-20 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-[0_16px_40px_rgba(19,42,82,0.25)] ring-1 ring-black/5 backdrop-blur pointer-events-none motion-safe:animate-[about-float_4s_ease-in-out_infinite] sm:left-8 dark:bg-[#0b1626]/95">
+                    <div className="absolute inset-0 bg-linear-to-t from-[#0b172a]/65 via-transparent to-transparent" />
+                    {/* Badge sits inside the photo */}
+                    <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.25)] backdrop-blur sm:bottom-5 sm:left-5 dark:bg-[#0b1626]/95">
                       <span className={`flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br text-white shadow-md ${slide.badge.tone}`}>
                         <slide.badge.icon className="h-6 w-6" />
                       </span>
@@ -294,16 +292,20 @@ export const AboutSection: React.FC = () => {
                         <span className="block text-sm font-semibold text-black/80 dark:text-slate-200">{slide.badge.sub}</span>
                       </span>
                     </div>
+                    {/* Slide number */}
+                    <span className="absolute right-4 top-4 rounded-full bg-black/35 px-3 py-1 font-['Manrope',sans-serif] text-sm font-extrabold text-white backdrop-blur sm:right-5 sm:top-5">
+                      0{(idx % 2 === 1 ? 1 : 2)} / 02
+                    </span>
                   </div>
 
                   {/* Text Column */}
-                  <div className="flex flex-col justify-center">
+                  <div className="flex flex-col justify-center px-3 pb-5 sm:px-4 lg:py-8 lg:pl-0 lg:pr-8">
                     {/* Kicker with Academics-style lines design */}
                     <HeadingPill className="self-start select-none">{slide.kicker}</HeadingPill>
-                    <HeadingTitle text={slide.title} className="lg:text-[48px]" />
+                    <HeadingTitle text={slide.title} className="text-[32px]! sm:text-[40px]! lg:text-[44px]!" />
                     <span className="mb-5 block"><HeadingBar left /></span>
 
-                    <div className="space-y-4 text-base sm:text-lg lg:text-xl leading-[1.75] font-medium text-black dark:text-slate-100 mb-7 max-md:mb-2">
+                    <div className="space-y-4 text-base sm:text-lg lg:text-[19px] leading-[1.8] font-medium text-black dark:text-slate-100 mb-7 max-md:mb-2">
                       {slide.paragraphs.map((paragraph, pIdx) => (
                         <p
                           key={pIdx}
