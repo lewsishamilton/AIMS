@@ -1,7 +1,7 @@
 import React from "react";
 import FloatingPoster from "./FloatingPoster";
 
-const POPUP_IMAGE = "/images/admissions-popup.png?v=4";
+const POPUP_IMAGE = "/images/admissions-popup.jpg?v=5";
 
 /**
  * Existing admissions poster, fixed in the center of the home page.

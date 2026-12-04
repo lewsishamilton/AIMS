@@ -673,6 +673,20 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       include: ['maplibre-gl'],
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          // Long-lived library code gets its own files, so a site update does not make returning
+          // visitors download React, the router or the animation library again.
+          codeSplitting: {
+            groups: [
+              { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+              { name: 'vendor-motion', test: /node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
     server: {
       watch: {
         // The publish endpoint writes these files; do not reload the page for
