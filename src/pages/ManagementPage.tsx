@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Phone, Copy, Check, Crown, Users, GraduationCap, Landmark } from "lucide-react";
+import { Phone, Copy, Check, Crown, Landmark } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
 import { Heading, PremiumKeyframes } from "../components/MbbsShowcase";
 import {
@@ -318,27 +318,6 @@ export default function ManagementPage() {
           ))}
         </motion.div>
 
-        <div className="relative mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:gap-5">
-          {[
-            { icon: Users, value: EXECUTIVE_MEMBERS.length, label: "Executive Committee" },
-            { icon: GraduationCap, value: DEAN_AND_PRINCIPAL.length, label: "Academic Leaders" },
-          ].map((st, i) => (
-            <motion.div
-              key={st.label}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 + i * 0.1, ease: EASE }}
-              className="group relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-5 text-center shadow-[0_14px_36px_rgba(19,42,82,0.08)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(19,42,82,0.16)] dark:border-white/10 dark:bg-white/[0.04]"
-            >
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-[#0b1f45] to-[#2563EB] text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                <st.icon className="h-6 w-6" />
-              </span>
-              <p className="mt-3 font-['Manrope',sans-serif] text-3xl font-extrabold text-black sm:text-4xl dark:text-white">{st.value}</p>
-              <p className="mt-1 text-sm font-bold uppercase tracking-[0.08em] text-black sm:text-base dark:text-slate-200">{st.label}</p>
-            </motion.div>
-          ))}
-        </div>
       </header>
 
       {/* ─── Main Content ─── */}
