@@ -19,6 +19,7 @@ import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
 import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
+import { AdmissionsDesk, AdmissionsIntro, AdmissionsSteps } from "./AdmissionsOverview";
 import { ApprovalsCards, ApprovalsConsent, ApprovalsDocs, ApprovalsIntro, ApprovalsVerify } from "./ApprovalsShowcase";
 import {
   CriteriaCategories,
@@ -498,6 +499,14 @@ const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */
 type SectionLayout = { titles: string[]; Layout: React.FC<{ blocks: ContentBlock[] }> };
 const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
+  "/admissions": [
+    { titles: ["How Admission Works"], Layout: AdmissionsIntro },
+    {
+      titles: ["Step 1 — Qualify NEET-UG", "Step 2 — Register for Counselling", "Step 3 — Web Options & Allotment", "Step 4 — Report & Verify"],
+      Layout: AdmissionsSteps,
+    },
+    { titles: ["Talk to the Admissions Office"], Layout: AdmissionsDesk },
+  ],
   "/approvals/government": [
     { titles: ["Approvals on Record"], Layout: ApprovalsIntro },
     {
