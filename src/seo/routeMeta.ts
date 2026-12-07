@@ -1,3 +1,4 @@
+import { SEARCH_COPY } from "./searchCopy";
 import { STATIC_PAGES } from "../data/pages";
 import { DEPARTMENT_METADATA } from "../data/departmentsData";
 import { ALL_LEADERSHIP_MEMBERS } from "../data/managementData";
@@ -184,7 +185,7 @@ function buildPages(): RouteMeta[] {
   for (const [path, page] of Object.entries(STATIC_PAGES)) {
     // MD / MS programme pages use their detailed content for a richer title and description.
     const pg = pgDetailFor(path);
-    pages.push(pg ? { path, ...pgMeta(pg), description: snippet(pgMeta(pg).description) } : { path, title: titled(page.title), description: snippet(page.subtitle ?? page.title) });
+    pages.push(pg ? { path, ...pgMeta(pg), description: snippet(pgMeta(pg).description) } : { path, title: SEARCH_COPY[path]?.title ?? titled(page.title), description: snippet(SEARCH_COPY[path]?.description ?? page.subtitle ?? page.title) });
   }
 
   for (const c of COMMITTEES) {
@@ -238,3 +239,6 @@ export function metaFor(pathname: string): RouteMeta | undefined {
   const path = pathname.replace(/\/+$/, "") || "/";
   return lookup.get(path) ?? lookupLower.get(path.toLowerCase());
 }
+
+/** Confirmation URLs remain accessible to applicants but should stay out of search. */
+export const isConfirmationPath = (path: string) => /\/thank-you\/?$/i.test(path);

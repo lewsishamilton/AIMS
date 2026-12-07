@@ -1,7 +1,7 @@
 /**
  * Runs after `vite build`. Gives every page a real HTML file so the server answers 200 (not 404)
  * and search engines see that page's own title, description, canonical address and share preview.
- * Also writes sitemap.xml, robots.txt and 404.html.
+ * Also writes sitemap.xml, robots.txt and standalone error pages.
  *
  * Page metadata comes from src/seo/routeMeta.ts, the same module the site uses in the browser.
  * Node runs it directly; the hooks below resolve extensionless imports and turn asset imports
@@ -40,9 +40,10 @@ registerHooks({
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dist = join(root, "dist");
-const { CANONICAL_PAGES, SERVED_PATHS, SITE_NAME, SITE_URL, urlFor } = await import("../../src/seo/routeMeta.ts");
+const { CANONICAL_PAGES, SERVED_PATHS, SITE_NAME, SITE_URL, urlFor, isConfirmationPath } = await import("../../src/seo/routeMeta.ts");
 const { pgDetailFor, pgJsonLd, pgStaticHtml, pgMeta } = await import("../../src/seo/pgProgrammeSeo.ts");
 const { PG_PROGRAMME_DETAILS } = await import("../../src/data/pgProgrammeDetails.ts");
+const { staticPageHtml } = await import("../../src/seo/staticPageHtml.ts");
 type Meta = (typeof CANONICAL_PAGES)[number];
 
 // The tags sit between markers, so running this again (dist/index.html is also the home page it
@@ -81,20 +82,21 @@ function headTags(meta: Meta, robots?: string): string {
 }
 
 /**
- * MD / MS programme pages also get schema.org structured data and their text as plain HTML in #root,
- * so crawlers that do not run JavaScript (most AI crawlers) can read them. The app replaces #root
- * as soon as it starts.
+ * Put a readable version of each page in #root. Programme pages also get structured data.
+ * React replaces this HTML when the app starts.
  */
 function page(meta: Meta, robots?: string): string {
-  let html = template.replace(SEO_BLOCK, headTags(meta, robots));
+  let html = template.replace(SEO_BLOCK, () => headTags(meta, robots));
   const pg = robots ? undefined : pgDetailFor(meta.path);
   if (pg) {
     const ld = JSON.stringify(pgJsonLd(pg)).replace(/</g, "\\u003c");
     html = html
-      .replace("</head>", `  <script type="application/ld+json">${ld}</script>\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${pgStaticHtml(pg)}</div>`);
+      .replace("</head>", () => `  <script type="application/ld+json">${ld}</script>\n  </head>`);
   }
-  return html;
+  const content = robots ? "" : pg ? pgStaticHtml(pg) : staticPageHtml(meta);
+  return html.replace(/<div id="root">(?:<!-- page:start -->[\s\S]*?<!-- page:end -->)?<\/div>/, () =>
+    `<div id="root"><!-- page:start -->${content}<!-- page:end --></div>`
+  );
 }
 
 // One folder per address. Case-only variants (/Faculty, /faculty) share a folder on Windows and
@@ -106,20 +108,54 @@ for (const [path, meta] of SERVED_PATHS) {
   written.add(key);
   const file = path === "/" ? join(dist, "index.html") : join(dist, ...path.split("/").filter(Boolean), "index.html");
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, page(meta));
+  writeFileSync(file, page(meta, isConfirmationPath(path) ? "noindex" : undefined));
 }
 
-writeFileSync(
-  join(dist, "404.html"),
-  page({ path: "/404", title: `Page not found | ${SITE_NAME}`, description: "The page you are looking for is not on this site." }, "noindex")
-);
+function errorPage(code: 404 | 500, title: string, message: string) {
+  const links = [
+    ["/", "AIMS homepage"],
+    ["/admissions/", "Admissions"],
+    ["/patient-care/opd-timings/", "OPD timings"],
+    ["/services/emergency-trauma/", "Emergency care"],
+    ["/contact/", "Contact AIMS"],
+  ];
+  return `<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>${esc(title)} | AIMS Hyderabad</title>
+  <style>
+    body { margin: 0; padding: 2rem 1rem; background: #eef3f8; color: #0d2346; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 40rem; margin: 8vh auto; padding: clamp(1.25rem, 5vw, 3rem); background: #fff; border-radius: 1rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: .5rem 0; }
+    a { color: #164e80; text-underline-offset: .18em; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Arundathi Institute of Medical Sciences &amp; Hospital · Error ${code}</p>
+    <h1>${esc(title)}</h1>
+    <p>${esc(message)}</p>
+    <nav aria-label="Useful pages">
+      <ul>${links.map(([path, label]) => `<li><a href="${path}">${label}</a></li>`).join("")}</ul>
+    </nav>
+  </main>
+</body>
+</html>
+`;
+}
 
-const today = new Date().toISOString().slice(0, 10);
+writeFileSync(join(dist, "404.html"), errorPage(404, "Page not found", "This page may have moved or the address may be incorrect. Choose a page below to continue."));
+writeFileSync(join(dist, "500.html"), errorPage(500, "Something went wrong", "Try again in a moment. If you need help now, use the contact or emergency care links below."));
+
 writeFileSync(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${CANONICAL_PAGES.map((p) => `  <url><loc>${urlFor(p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${CANONICAL_PAGES.map((p) => `  <url><loc>${esc(urlFor(p.path))}</loc></url>`).join("\n")}
 </urlset>
 `
 );
@@ -152,4 +188,4 @@ writeFileSync(
 );
 
 if (!existsSync(join(dist, "images", "og-aims.jpg"))) console.warn("[seo] public/images/og-aims.jpg is missing; share previews will have no image");
-console.log(`[seo] ${written.size} page files, ${CANONICAL_PAGES.length} sitemap URLs, robots.txt, 404.html`);
+console.log(`[seo] ${written.size} page files, ${CANONICAL_PAGES.length} sitemap URLs, robots.txt, 404.html, 500.html`);

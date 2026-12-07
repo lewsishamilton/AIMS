@@ -1,7 +1,7 @@
 import type { StaticPageDef } from "../../components/StaticPage";
 
 // Drafted from what the site actually does (contact form via FormSubmit, theme saved in the browser,
-// YouTube / Google Maps / CARTO / Google Fonts embeds, no analytics). Review before publishing.
+// YouTube / Google Maps / CARTO / Google Fonts embeds, configurable analytics). Review before publishing.
 export const LEGAL_PAGES: Record<string, StaticPageDef> = {
   "/terms-and-conditions": {
     eyebrow: "Legal",
@@ -83,7 +83,7 @@ export const LEGAL_PAGES: Record<string, StaticPageDef> = {
       {
         title: "What We Do Not Collect",
         content:
-          "This website does not use analytics or advertising trackers, does not ask you to create an account, and does not take payments online.",
+          "When enabled, this website uses Google Analytics to measure visits to public pages. The site sends page titles and page addresses without query strings and does not send form entries to Google Analytics. This site does not ask you to create an account or take payments online.",
         layout: "half",
       },
       {
