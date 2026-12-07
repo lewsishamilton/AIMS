@@ -349,6 +349,61 @@
   transform: none;
 }
 
+/* Full-clipping framing for Chronicles 11–15 — match natural aspect ratio & left-column balance */
+#chronicle-11 .compact-image-frame-box {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 985 / 913;
+  background-color: #ffffff;
+}
+
+#chronicle-12 .compact-image-frame-box {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1338 / 703;
+  background-color: #ffffff;
+}
+
+#chronicle-13 .compact-image-frame-box {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1351 / 948;
+  background-color: #ffffff;
+}
+
+#chronicle-14 .compact-image-frame-box {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 609 / 934;
+  background-color: #ffffff;
+}
+
+#chronicle-15 .compact-image-frame-box {
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 570 / 1020;
+  background-color: #ffffff;
+}
+
+#chronicle-11 .compact-card-img,
+#chronicle-12 .compact-card-img,
+#chronicle-13 .compact-card-img,
+#chronicle-14 .compact-card-img,
+#chronicle-15 .compact-card-img {
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+#chronicle-11.chronicle-compact-card:hover .compact-card-img,
+#chronicle-12.chronicle-compact-card:hover .compact-card-img,
+#chronicle-13.chronicle-compact-card:hover .compact-card-img,
+#chronicle-14.chronicle-compact-card:hover .compact-card-img,
+#chronicle-15.chronicle-compact-card:hover .compact-card-img {
+  transform: none;
+}
+
 /* Supporting Container & Read More Toggle (Mobile Read More Pattern) */
 .chronicle-read-more-btn {
   display: none; /* Hidden on laptop/desktop view */
@@ -378,6 +433,12 @@
     max-width: 520px;
     width: 100%;
     aspect-ratio: 1032 / 504;
+  }
+  #chronicle-11 .compact-image-frame-box,
+  #chronicle-12 .compact-image-frame-box,
+  #chronicle-13 .compact-image-frame-box {
+    max-width: 520px;
+    width: 100%;
   }
   .compact-archive-edition {
     display: none;
@@ -486,6 +547,11 @@
   #chronicle-06 .compact-image-frame-box {
     max-width: 100%;
     aspect-ratio: 1032 / 504;
+  }
+  #chronicle-11 .compact-image-frame-box,
+  #chronicle-12 .compact-image-frame-box,
+  #chronicle-13 .compact-image-frame-box {
+    max-width: 100%;
   }
 }
 

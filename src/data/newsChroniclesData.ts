@@ -9,13 +9,10 @@ import chronicle8 from "../assets/News/chronicle-8.webp";
 import chronicle9 from "../assets/News/chronicle-9.webp";
 import chronicle10 from "../assets/News/chronicle-10.webp";
 import chronicle11 from "../assets/News/chronicle-11.webp";
-import chronicle11Card from "../assets/News/chronicle-11-card.webp";
 import chronicle12 from "../assets/News/chronicle-12.webp";
-import chronicle12Card from "../assets/News/chronicle-12-card.webp";
 import chronicle13 from "../assets/News/chronicle-13.webp";
-import chronicle13Card from "../assets/News/chronicle-13-card.webp";
 import chronicle14 from "../assets/News/chronicle-14.webp";
-import chronicle14Card from "../assets/News/chronicle-14-card.webp";
+import chronicle15 from "../assets/News/chronicle-15.webp";
 import image1 from "../assets/News/image-1.webp";
 import image2 from "../assets/News/image-2.webp";
 import image3 from "../assets/News/image-3.webp";
@@ -196,8 +193,7 @@ export const chronicles: ChronicleItem[] = [
       "Veteran athlete Marri Laxman Reddy, Chairman of MLR Institutions, Arundathi Hospital and St. Martin's Children's Educational Society, urged young people to develop an interest in exercise and sports. Physiotherapist Dr. Jaganmohan Reddy Soma, national-level cyclist Dr. B.R. Hariharan, and Tanisk and Kulashekar, who excel in swimming and cycling competitions, were felicitated, and coach Krishna was honoured with a cash award.",
       "Avanthika Constructions Chairman and Managing Director Yannam Srinivasa Reddy, Medgenix Pharma India Pvt. Ltd. Managing Director Bhaskar Uppala, K Ramesh, MLR Institute of Technology Director Dr. Radhika Devi, Arundathi Hospital Dean Dr. Devanand, and AIMS students and faculty attended."
     ],
-    image: chronicle11,
-    cardImage: chronicle11Card
+    image: chronicle11
   },
   {
     id: 12,
@@ -211,8 +207,7 @@ export const chronicles: ChronicleItem[] = [
       "Marathon runner Dr. Jagan Mohan Reddy, sprinter Hariharan, national cyclist Tanisk and swimmer Kulashekar were felicitated at the ceremony.",
       "Retired IAS officer Satyanarayana, members of the Masters Athletics Association of Telangana, Avanthika Constructions MD Yannam Srinivasa Reddy, Medgenix Pharma MD Bhaskar Uppala and others attended."
     ],
-    image: chronicle12,
-    cardImage: chronicle12Card
+    image: chronicle12
   },
   {
     id: 13,
@@ -226,8 +221,7 @@ export const chronicles: ChronicleItem[] = [
       "The programme was organised under the leadership of Marri Laxman Reddy, Chairman of Arundathi Institute of Medical Sciences, MLR Group of Institutions and St. Martin's Children Educational Society, whose continued efforts towards promoting sports and fitness have been inspiring students and young achievers. First-year MBBS students, doctors, faculty and staff attended.",
       "Dr. N. Satyanarayana, IAS (Retd.), recognised the achievements of Dr. Jagan Mohan Reddy Soma, Dr. B. R. Hariharan, Tanisk and Kulashekar. The event also highlighted the Masters Athletic Association, Telangana State, and its supporters — Yannam Srinivasa Reddy, Chairman and MD of Avanthika Constructions and Chief Patron; Bhaskar Uppala, Managing Director of Medgenix Pharma India Pvt Ltd and Patron; and K Ramesh, Patron."
     ],
-    image: chronicle13,
-    cardImage: chronicle13Card
+    image: chronicle13
   },
   {
     id: 14,
@@ -241,8 +235,21 @@ export const chronicles: ChronicleItem[] = [
       "Retired IAS officer Dr. N. Satyanarayana attended as chief guest. Dr. Jagan Mohan Reddy Soma, Dr. B. R. Hariharan, Tanisk and Kulashekar, who have excelled in sports at national and international level, were felicitated and presented with cash prizes, and coach Krishna was specially honoured for training the sportspersons.",
       "Marri Laxman Reddy urged parents to give sports the same importance as studies, saying sport builds discipline and determination along with physical fitness, and that the achievers' success is an inspiration to young people. MLRIT Director Dr. Radhika Devi, Arundathi Hospital Dean Dr. Devanand, first-year MBBS students, doctors, faculty and hospital staff attended."
     ],
-    image: chronicle14,
-    cardImage: chronicle14Card
+    image: chronicle14
+  },
+  {
+    id: 15,
+    number: "15",
+    title: "WHITE COAT CEREMONY FOR 2026-27 MBBS BATCH",
+    subtitle: "CS NEWS · 4 DECEMBER 2026",
+    category: "MEDICAL EDUCATION",
+    tags: ["White Coat Ceremony", "MBBS Batch"],
+    description: "Arundhathi Institute of Medical Sciences (AIMS), Hyderabad, conducted its White Coat Ceremony for the 2026–27 batch on December 4, marking the beginning of the medical journey for 150 first-year MBBS students.",
+    supportingContent: [
+      "Retired Major General (Dr.) Alapati Venkata Krishna Mohan attended as Chief Guest, while international para-swimmer and Asian Para Games medalist Ravi Karthik Budigina and his coach John Siddiqui joined as Guests of Honour, alongside Special Guest Kulashekar Varanasi. Presided over by Chairman Marri Laxman Reddy with Dean Dr. Devanand and Principal Dr. Suma Preethi, the ceremony saw students receive their white coats and collectively take the medical oath, pledging to uphold ethics, discipline, compassion and commitment to patient care.",
+      "Addressing the gathering, the Chief Guest emphasized dedication, integrity and service in the medical profession, while Chairman Marri Laxman Reddy reaffirmed AIMS' commitment to nurturing skilled and compassionate doctors. The distinguished sportspersons were also felicitated for their achievements, inspiring the 150 aspiring doctors with stories of perseverance and determination."
+    ],
+    image: chronicle15
   }
 ];
 
