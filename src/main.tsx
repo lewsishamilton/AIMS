@@ -17,3 +17,11 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+// The app has replaced the prerendered copy in #root: fade out the loading screen from index.html.
+requestAnimationFrame(() => {
+  const splash = document.getElementById('boot-splash')
+  if (!splash) return
+  splash.classList.add('boot-done')
+  setTimeout(() => splash.remove(), 300)
+})
