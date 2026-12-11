@@ -185,6 +185,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
   "/careers": { heroImage: IMG.meuLectureHall, heroSubtitleStrong: true },
   "/admissions/apply": { heroImage: IMG.collegeBuildingFront, heroSubtitleStrong: true },
   "/admissions/criteria": { heroSubtitleStrong: true },
+  "/patient-care/citizen-charter": { heroSubtitleStrong: true },
   "/admissions": { heroSubtitleStrong: true },
   "/approvals/government": { heroSubtitleStrong: true },
 
@@ -263,6 +264,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
 
   // ── Facilities ──
   "/facilities/hospital": {
+    heroSubtitleStrong: true,
     cardImages: {
       "Outpatient Department": IMG.opdWaiting,
       "Inpatient Department": IMG.lobbyCorridor,
@@ -313,6 +315,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
 
   // ── Medical services ──
   "/services/specialities": {
+    heroSubtitleStrong: true,
     cardImages: {
       "General Medicine": IMG.generalMedicine,
       "Pulmonology / Respiratory Medicine": IMG.respiratory,
@@ -326,6 +329,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
     },
   },
   "/services/super-specialities": {
+    heroSubtitleStrong: true,
     cardImages: {
       Cardiology: IMG.cathLab,
       "Cardio Thoracic & Vascular Surgery": IMG.heartLung,
@@ -338,12 +342,14 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
     },
   },
   "/services/emergency-trauma": {
+    heroSubtitleStrong: true,
     sectionImages: {
       "Casualty Infrastructure": IMG.icuVentilator,
       "Emergency Support Services": IMG.bloodBankStorage,
     },
   },
   "/services/diagnostics": {
+    heroSubtitleStrong: true,
     sectionImages: { "One Diagnostic Campus": IMG.centralLabBench },
     cardImages: {
       "Radiology & Imaging": IMG.mri,

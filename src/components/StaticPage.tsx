@@ -19,6 +19,14 @@ import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
 import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
+import { CharterIntro, CharterList, CharterNotice, CharterTiles } from "./CharterShowcase";
+import SpecialitiesShowcase, {
+  DiagnosticsIntro,
+  DiagnosticsShowcase,
+  HospitalFacilitiesShowcase,
+  SuperSpecialitiesShowcase,
+} from "./SpecialitiesShowcase";
+import { EmergencyCapabilities, EmergencyContact, EmergencyGuide, EmergencyIntro } from "./EmergencyShowcase";
 import { AdmissionsDesk, AdmissionsIntro, AdmissionsSteps } from "./AdmissionsOverview";
 import { ApprovalsCards, ApprovalsConsent, ApprovalsDocs, ApprovalsIntro, ApprovalsVerify } from "./ApprovalsShowcase";
 import {
@@ -494,11 +502,33 @@ const PAGE_WIDGETS: Record<string, React.FC | undefined> = {
 const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
   "/academics/postgraduate": PgProgrammesShowcase,
   "/facilities/academic": AcademicFacilitiesShowcase,
+  "/services/specialities": SpecialitiesShowcase,
+  "/services/super-specialities": SuperSpecialitiesShowcase,
+  "/services/diagnostics": DiagnosticsShowcase,
+  "/facilities/hospital": HospitalFacilitiesShowcase,
 };
 
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */
 type SectionLayout = { titles: string[]; Layout: React.FC<{ blocks: ContentBlock[] }> };
 const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
+  "/patient-care/citizen-charter": [
+    { titles: ["General Information"], Layout: CharterIntro },
+    { titles: ["Working Hours", "Staff Uniform"], Layout: CharterTiles },
+    { titles: ["Casualty and Emergency Services"], Layout: CharterList },
+    { titles: ["OPD Services", "OPD Timings", "Diagnostic Services", "Cafeteria"], Layout: CharterTiles },
+    { titles: ["Support Services and Facilities"], Layout: CharterList },
+    { titles: ["Investigation Process", "Medical Certificates", "Patient Assistance", "Visiting Hours"], Layout: CharterTiles },
+    { titles: ["Safety Measures"], Layout: CharterNotice },
+    { titles: ["Complaints and Grievances"], Layout: CharterNotice },
+    { titles: ["Eligibility for MBBS Admissions"], Layout: CharterList },
+  ],
+  "/services/diagnostics": [{ titles: ["One Diagnostic Campus"], Layout: DiagnosticsIntro }],
+  "/services/emergency-trauma": [
+    { titles: ["Round-the-Clock Casualty"], Layout: EmergencyIntro },
+    { titles: ["Casualty Infrastructure", "Emergency Support Services"], Layout: EmergencyCapabilities },
+    { titles: ["Emergency Contact"], Layout: EmergencyContact },
+    { titles: ["What to Bring", "For Attendants"], Layout: EmergencyGuide },
+  ],
   "/admissions": [
     { titles: ["How Admission Works"], Layout: AdmissionsIntro },
     {
