@@ -62,6 +62,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Loading screen: covers the crawler-readable copy in #root until the app starts (main.tsx removes it).
+         It hides itself after 8s even if scripts fail, and never shows without JavaScript. -->
+    <style>
+      #boot-splash { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center; background: #0d2346; transition: opacity .3s ease; animation: boot-splash-out .3s ease 8s forwards; }
+      #boot-splash.boot-done { opacity: 0; pointer-events: none; }
+      #boot-splash .boot-ring { width: 72px; height: 72px; border-radius: 50%; border: 3px solid rgba(255,255,255,.18); border-top-color: #fff; animation: boot-spin .9s linear infinite; position: absolute; }
+      #boot-splash img { width: 40px; height: 40px; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-splash-out { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #boot-splash .boot-ring { animation: none; } }
+    </style>
+    <noscript><style>#boot-splash { display: none; }</style></noscript>
+    <div id="boot-splash" aria-hidden="true"><span class="boot-ring"></span><img src="/favicon.svg" alt="" /></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
