@@ -185,6 +185,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
   "/careers": { heroImage: IMG.meuLectureHall, heroSubtitleStrong: true },
   "/admissions/apply": { heroImage: IMG.collegeBuildingFront, heroSubtitleStrong: true },
   "/admissions/criteria": { heroSubtitleStrong: true },
+  "/admissions/seat-matrix": { heroSubtitleStrong: true },
   "/patient-care/citizen-charter": { heroSubtitleStrong: true },
   "/admissions": { heroSubtitleStrong: true },
   "/approvals/government": { heroSubtitleStrong: true },
