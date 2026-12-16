@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-10",
-  "updatedAt": "2026-12-11T05:56:58.012Z",
+  "date": "2026-12-15",
+  "updatedAt": "2026-12-16T08:10:16.807Z",
   "stats": {
-    "opd": 1307,
-    "admitted": 67,
+    "opd": 1381,
+    "admitted": 94,
     "discharges": 32,
-    "biochemistry": 825,
+    "biochemistry": 885,
     "pathology": 314,
     "microbiology": 207,
     "xray": 89,
