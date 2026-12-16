@@ -2,17 +2,20 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { BarChart3, Cookie, ShieldCheck, X } from "lucide-react";
-import { getConsent, onConsentOpen, setConsent, type ConsentChoice } from "../lib/consent";
+import { getConsent, onConsentChange, onConsentOpen, setConsent, type ConsentChoice } from "../lib/consent";
 
 /**
- * Cookie consent banner. Shown until the visitor chooses; "Accept all" allows Google Analytics,
- * "Essential only" keeps it off. It can be reopened with openConsentSettings().
+ * Cookie settings banner, opened with openConsentSettings() (Cookie Settings on the Privacy Policy page).
+ * "Accept all" allows Google Tag Manager / Analytics, "Essential only" keeps them off.
  */
 export default function CookieConsent() {
-  const [open, setOpen] = useState(() => typeof window !== "undefined" && getConsent() === null);
+  // The first-visit banner is plain HTML in index.html (so it shows instantly); this one only opens from Cookie Settings.
+  const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<ConsentChoice | null>(() => (typeof window !== "undefined" ? getConsent() : null));
 
   useEffect(() => onConsentOpen(() => setOpen(true)), []);
+  // Keep the shown status in step with a choice made in the instant (HTML) banner.
+  useEffect(() => onConsentChange(setCurrent), []);
 
   const choose = (choice: ConsentChoice) => {
     setConsent(choice);
