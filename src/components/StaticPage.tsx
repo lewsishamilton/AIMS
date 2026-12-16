@@ -19,6 +19,7 @@ import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
 import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
+import CookieSettingsPanel from "./CookieSettingsPanel";
 import { CharterIntro, CharterList, CharterNotice, CharterTiles } from "./CharterShowcase";
 import SpecialitiesShowcase, {
   DiagnosticsIntro,
@@ -575,6 +576,7 @@ const PAGE_BOTTOM_WIDGETS: Record<string, React.FC | undefined> = {
   "/approvals/government": ApprovalsDocs,
   "/approvals/university-affiliation": UniversityAffiliationDocs,
   "/academics/mbbs": MbbsCurriculum,
+  "/privacy-policy": CookieSettingsPanel,
 };
 
 const StaticPage: React.FC<StaticPageDef> = ({

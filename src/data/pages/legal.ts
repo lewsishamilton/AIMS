@@ -83,13 +83,13 @@ export const LEGAL_PAGES: Record<string, StaticPageDef> = {
       {
         title: "What We Do Not Collect",
         content:
-          "When enabled, this website uses Google Analytics to measure visits to public pages. The site sends page titles and page addresses without query strings and does not send form entries to Google Analytics. This site does not ask you to create an account or take payments online.",
+          "Only if you choose \"Accept all\" in the cookie banner, this website uses Google Analytics, which sets its own cookies (_ga), to measure visits to public pages. The site sends page titles and page addresses without query strings and never sends form entries to Google Analytics. If you choose \"Essential only\", Google Analytics does not load. This site does not ask you to create an account or take payments online.",
         layout: "half",
       },
       {
         title: "Stored in Your Browser",
         content:
-          "If you switch between light and dark mode, that choice is saved in your own browser so the site remembers it. It is never sent to us, and clearing your browser data removes it.",
+          "Your light or dark mode choice and your cookie choice are saved in your own browser so the site remembers them. They are never sent to us, and clearing your browser data removes them. You can change your cookie choice at any time with Cookie Settings at the foot of this page.",
         layout: "half",
       },
       {
