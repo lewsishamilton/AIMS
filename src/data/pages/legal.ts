@@ -83,7 +83,7 @@ export const LEGAL_PAGES: Record<string, StaticPageDef> = {
       {
         title: "What We Do Not Collect",
         content:
-          "Only if you choose \"Accept all\" in the cookie banner, this website uses Google Analytics, which sets its own cookies (_ga), to measure visits to public pages. The site sends page titles and page addresses without query strings and never sends form entries to Google Analytics. If you choose \"Essential only\", Google Analytics does not load. This site does not ask you to create an account or take payments online.",
+          "Only if you choose \"Accept all\" in the cookie banner, this website uses Google Analytics, loaded through Google Tag Manager, which sets its own cookies (_ga), to measure visits to public pages. The site sends page titles and page addresses without query strings and never sends form entries to Google Analytics. If you choose \"Essential only\", neither Google Tag Manager nor Google Analytics loads. This site does not ask you to create an account or take payments online.",
         layout: "half",
       },
       {
