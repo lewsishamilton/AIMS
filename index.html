@@ -66,6 +66,15 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18622248823');
+
+      // Google Ads conversion: a tap on an admissions phone link (+91 90009 94842 or +91 80557 78999), on any page.
+      // The label is from the "Website phone tap" conversion action in Google Ads. Nothing is sent if it is empty.
+      var PHONE_CONVERSION_LABEL = 'VWA4COrrqc4dEPfu469F';
+      document.addEventListener('click', function (e) {
+        if (PHONE_CONVERSION_LABEL && e.target.closest('a[href$="9000994842"], a[href$="8055778999"]')) {
+          gtag('event', 'conversion', { send_to: 'AW-18622248823/' + PHONE_CONVERSION_LABEL });
+        }
+      }, true);
     </script>
   </head>
   <body>
