@@ -1,5 +1,5 @@
 import logoWhite from "../assets/logo-white.webp";
-import { Hospital } from "lucide-react";
+import { ArrowUpRight, Hospital, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT, MAPS_EMBED_URL, MAPS_URL, telHref } from "../data/siteInfo";
 
 // Mirrors the navbar's order: Discover → Academics/Admissions → Hospital/Patient Care.
@@ -41,6 +41,48 @@ const footerColumns = [
   },
 ];
 
+const socialLinks = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/people/Aims-MedCollege/100092051179931/",
+    path: "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/arundathihospital/",
+    path: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z",
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@arundathihospital",
+    path: "M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/arundathi-institute-of-medical-sciences/",
+    path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  },
+];
+
+// Light blue is the footer's one accent: every icon, and links on hover.
+const ICON = "h-[18px] w-[18px] shrink-0 text-[#7DD3FC]";
+const HEADING = "text-base font-semibold text-white";
+const TEXT_LINK = "text-sm leading-relaxed text-[#C3D3EA] transition-colors hover:text-[#7DD3FC]";
+
+const contactRows = [
+  { Icon: MapPin, href: MAPS_URL, text: CONTACT.address },
+  {
+    Icon: Phone,
+    href: telHref(CONTACT.admissionsPhone),
+    label: `Admissions (${CONTACT.admissionsContact})`,
+    text: CONTACT.admissionsPhone,
+  },
+  { Icon: Mail, href: `mailto:${CONTACT.admissionsEmail}`, text: CONTACT.admissionsEmail },
+  { Icon: Hospital, href: telHref(CONTACT.receptionPhone), label: "Hospital Reception", text: CONTACT.receptionPhone },
+  { Icon: Hospital, href: telHref(CONTACT.hospitalPhone2), text: CONTACT.hospitalPhone2 },
+  { Icon: Mail, href: `mailto:${CONTACT.email}`, text: CONTACT.email },
+];
+
 export default function Footer() {
   return (
     <>
@@ -55,152 +97,68 @@ export default function Footer() {
                     font-weight: 600;
                 }
             `}</style>
-      <footer className="atmos-footer bg-[#0d2346] dark:bg-[#040810] py-12 px-4 sm:px-6 lg:px-8 tracking-[0.015em] border-t dark:border-white/10 transition-colors duration-300">
-        <div className="w-full max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-x-8 gap-y-10 max-md:gap-x-6 max-md:gap-y-9">
-
-            <div className="col-span-2 md:col-span-3 lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left">
-              <a
-                href="/"
-                className="flex items-center justify-center md:justify-start"
-              >
-                <img loading="lazy" decoding="async"
-                  src={logoWhite}
-                  alt="Arundathi Institute of Medical Sciences & Hospital"
-                  className="h-13 md:h-16 w-auto object-contain transition-colors duration-300 drop-shadow-sm"
-                />
-              </a>
-
-              <h3 className="text-sm text-white font-medium mt-5">
-                Contact Us
-              </h3>
-              {/* Left-aligned on every width so each icon lines up with its text; on phones it sits centred as a block,
-                  with room on the right for the Apply tabs. */}
-              <div className="mt-4 flex w-full max-w-sm flex-col items-start gap-3 text-left max-md:w-fit max-md:pr-6">
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-sm text-white/60 hover:text-white transition-colors"
-                >
-                  <svg
-                    className="w-4 h-4 mt-0.5 text-white/70 shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M10 0C5.86 0 2.5 3.36 2.5 7.5c0 6.25 7.5 12.5 7.5 12.5s7.5-6.25 7.5-12.5C17.5 3.36 14.14 0 10 0zm0 10.5a3 3 0 110-6 3 3 0 010 6z" />
-                  </svg>
-                  <span>{CONTACT.address}</span>
-                </a>
-                <a
-                  href={telHref(CONTACT.admissionsPhone)}
-                  className="flex items-start gap-3 text-sm text-white/90 hover:text-white transition-colors font-medium"
-                >
-                  <svg
-                    className="w-4 h-4 mt-0.5 text-white/80 shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M2 3.5A1.5 1.5 0 013.5 2h2.1a1 1 0 01.98.8l.9 4.5a1 1 0 01-.6 1.14l-2.08.83a13.1 13.1 0 005.9 5.9l.83-2.08a1 1 0 011.14-.6l4.5.9a1 1 0 01.8.98v2.1a1.5 1.5 0 01-1.5 1.5h-1C9.2 19 2 11.65 2 5v-1.5z" />
-                  </svg>
-                  <span>Admissions (Dr. Ch. Achireddy): <span className="whitespace-nowrap">{CONTACT.admissionsPhone}</span></span>
-                </a>
-                <a
-                  href={`mailto:${CONTACT.admissionsEmail}`}
-                  className="flex items-center gap-3 text-sm text-white/90 hover:text-white transition-colors font-medium"
-                >
-                  <svg className="w-4 h-4 text-white/80 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M2.5 4A1.5 1.5 0 001 5.5v.32l9 4.5 9-4.5V5.5A1.5 1.5 0 0017.5 4h-15zM19 7.68l-8.55 4.27a1 1 0 01-.9 0L1 7.68V14.5A1.5 1.5 0 002.5 16h15a1.5 1.5 0 001.5-1.5V7.68z" />
-                  </svg>
-                  <span>{CONTACT.admissionsEmail}</span>
-                </a>
-                {/* Hospital lines: cyan hospital icon, bright white number. */}
-                {[CONTACT.receptionPhone, CONTACT.hospitalPhone2].map((phone) => (
+      <footer className="atmos-footer bg-[#0d2346] dark:bg-[#040810] px-5 sm:px-8 lg:px-16 pt-10 pb-8 max-md:pb-28 tracking-[0.015em] border-t border-white/10 transition-colors duration-300">
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="flex flex-col gap-6 border-b border-white/15 pb-8 sm:flex-row sm:items-center sm:justify-between">
+            <a href="/" className="self-start">
+              <img
+                loading="lazy"
+                decoding="async"
+                src={logoWhite}
+                alt="Arundathi Institute of Medical Sciences & Hospital"
+                className="-ml-2 h-14 w-auto object-contain md:h-16"
+              />
+            </a>
+            <ul className="flex items-center gap-3">
+              {socialLinks.map((social) => (
+                <li key={social.name}>
                   <a
-                    key={phone}
-                    href={telHref(phone)}
-                    aria-label={`Call the hospital on ${phone}`}
-                    className="flex items-center gap-3 text-sm font-semibold text-white transition-colors hover:text-[#A5F3FC]"
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#7DD3FC] transition-colors hover:border-[#7DD3FC] hover:bg-[#7DD3FC] hover:text-[#0d2346]"
                   >
-                    <Hospital className="h-4 w-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
-                    <span>{phone}</span>
+                    <svg className="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={social.path} />
+                    </svg>
                   </a>
-                ))}
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors"
-                >
-                  <svg
-                    className="w-4 h-4 text-white/70 shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                    <path d="M18 8.118l-8 4-8-4v6a2 2 0 002 2h12a2 2 0 002-2v-6z" />
-                  </svg>
-                  <span>{CONTACT.email}</span>
-                </a>
-              </div>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-              <div className="flex items-center gap-4 mt-6">
-                <a
-                  href="https://www.facebook.com/people/Aims-MedCollege/100092051179931/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                  aria-label="Facebook"
-                >
-                  <svg className="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.instagram.com/arundathihospital/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                  aria-label="Instagram"
-                >
-                  <svg className="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.youtube.com/@arundathihospital"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                  aria-label="YouTube"
-                >
-                  <svg className="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/arundathi-institute-of-medical-sciences/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <svg className="w-4 h-4 text-white/70" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
-                </a>
-              </div>
+          {/* Desktop: five columns with their headings on one line. Tablet: contact and map, then the three link lists.
+              Phones: the lists pair up and the odd third one splits in two, so no row is half empty. */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:grid-cols-6 md:gap-x-8 xl:grid-cols-[1.45fr_1fr_1.1fr_0.95fr_1.5fr] xl:gap-x-10">
+            <div className="col-span-2 md:col-span-3 xl:col-span-1">
+              <h3 className={HEADING}>Contact Us</h3>
+              <ul className="mt-5 flex flex-col gap-3.5">
+                {contactRows.map(({ Icon, href, label, text }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      {...(href === MAPS_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className={`flex items-start gap-3 ${TEXT_LINK}`}
+                    >
+                      <Icon className={`${ICON} mt-0.5`} aria-hidden="true" />
+                      <span className="min-w-0">
+                        {label && <span className="block">{label}</span>}
+                        <span className={href.startsWith("tel:") ? "whitespace-nowrap font-semibold text-white" : "break-words"}>{text}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {footerColumns.map((col, i) => (
-              // Phones: the odd third column spans the row and splits its links in two, so no half-empty row.
-              <div key={col.title} className={`lg:col-span-2 flex flex-col items-start ${i === 2 ? "max-md:col-span-2" : ""}`}>
-                <h3 className="text-sm text-white font-medium">{col.title}</h3>
-                <ul className={`flex flex-col gap-2.5 mt-4 ${i === 2 ? "max-md:grid max-md:grid-cols-2 max-md:gap-x-6 max-md:w-full" : ""}`}>
+              <div key={col.title} className={`md:order-2 md:col-span-2 xl:order-none xl:col-span-1 ${i === 2 ? "max-md:col-span-2" : ""}`}>
+                <h3 className={HEADING}>{col.title}</h3>
+                <ul className={`mt-5 flex flex-col gap-3.5 ${i === 2 ? "max-md:grid max-md:grid-cols-2 max-md:gap-x-6" : ""}`}>
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-white/60 hover:text-white transition-colors duration-200"
-                      >
+                      <a href={link.href} className={TEXT_LINK}>
                         {link.label}
                       </a>
                     </li>
@@ -209,17 +167,15 @@ export default function Footer() {
               </div>
             ))}
 
-            <div className="col-span-2 md:col-span-3 lg:col-span-3 flex flex-col items-center md:items-start max-md:items-start">
-              <h3 className="text-sm text-white font-medium mb-4">
-                Find Us on Map
-              </h3>
-              <div className="w-full rounded-[26px] max-md:rounded-2xl overflow-hidden border border-white/10 max-md:shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
+            <div className="col-span-2 md:order-1 md:col-span-3 xl:order-none xl:col-span-1">
+              <h3 className={HEADING}>Find Us on Map</h3>
+              <div className="mt-5 overflow-hidden rounded-2xl border border-white/15">
                 <iframe
                   src={MAPS_EMBED_URL}
                   title="Arundathi Institute of Medical Sciences"
                   aria-label="Map showing Arundathi Institute of Medical Sciences"
                   loading="lazy"
-                  className="w-full h-56 max-md:h-auto max-md:aspect-[4/3] rounded-[26px] max-md:rounded-2xl border-0 max-md:block"
+                  className="block h-60 w-full border-0"
                   allowFullScreen
                 />
               </div>
@@ -227,33 +183,23 @@ export default function Footer() {
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#FBBF24] hover:text-white"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#7DD3FC]"
               >
                 Open in Google Maps for directions
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRight className={ICON} aria-hidden="true" />
               </a>
             </div>
-
           </div>
 
-          <div className="w-full h-px mt-6 sm:mt-8 mb-4 bg-linear-to-r from-black via-white/25 to-black"></div>
-
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-white/60">
-              &copy; 2026 Arundathi Institute of Medical Sciences & Hospital
-            </p>
-            <div className="flex items-center gap-6">
-              <a
-                href="/terms-and-conditions"
-                className="text-xs text-white/60 hover:text-white transition-colors"
-              >
-                Terms & Conditions
+          {/* The assistant button floats over this corner: room on the right here, and below on phones (footer padding). */}
+          <div className="flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-[#C3D3EA] md:flex-row md:items-center md:justify-between md:pr-16 min-[1480px]:pr-0">
+            <p>&copy; 2026 Arundathi Institute of Medical Sciences &amp; Hospital</p>
+            <div className="flex items-center gap-5">
+              <a href="/terms-and-conditions" className="transition-colors hover:text-[#7DD3FC]">
+                Terms &amp; Conditions
               </a>
-              <div className="w-px h-4 bg-white/20"></div>
-              <a
-                href="/privacy-policy"
-                className="text-xs text-white/60 hover:text-white transition-colors"
-              >
+              <span className="h-4 w-px bg-white/25" aria-hidden="true" />
+              <a href="/privacy-policy" className="transition-colors hover:text-[#7DD3FC]">
                 Privacy Policy
               </a>
             </div>
