@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Cookie, Settings2 } from "lucide-react";
-import { getConsent, onConsentChange, openConsentSettings, type ConsentChoice } from "../lib/consent";
+import { getConsent, onConsentChange, openConsentSettings } from "../lib/consent";
 
-/** "Cookie settings" panel at the foot of the Privacy Policy page: shows the current choice and reopens the banner. */
+/** "Cookie settings" panel at the foot of the Privacy Policy page: shows the current choices and reopens the popup. */
 export default function CookieSettingsPanel() {
-  const [choice, setChoice] = useState<ConsentChoice | null>(() => (typeof window !== "undefined" ? getConsent() : null));
-  useEffect(() => onConsentChange(setChoice), []);
+  const [choice, setChoice] = useState(getConsent);
+  useEffect(() => onConsentChange(() => setChoice(getConsent())), []);
 
-  const status =
-    choice === "granted" ? "Analytics cookies are on." : choice === "denied" ? "Analytics cookies are off." : "You have not chosen yet.";
+  const status = choice
+    ? `Analytics cookies are ${choice.analytics ? "on" : "off"}. Advertising cookies are ${choice.ads ? "on" : "off"}.`
+    : "You have not chosen yet, so optional cookies are off.";
 
   return (
     <section className="flex flex-col gap-5 rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-[0_16px_40px_rgba(19,42,82,0.10)] sm:flex-row sm:items-center sm:justify-between sm:p-8 dark:border-white/10 dark:bg-white/[0.04]">

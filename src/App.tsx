@@ -2,7 +2,6 @@ import Navbar from "./layouts/navbar"
 import Footer from "./layouts/footer"
 import ChatAssistant from "./components/ChatAssistant"
 import HomeApplyTabs from "./components/HomeApplyTabs"
-import CookieConsent from "./components/CookieConsent"
 import HeroPage from "./pages/HomePage"
 import { COMMITTEES } from "./data/committees"
 import { PG_PROGRAMMES } from "./data/pages/postgraduate"
@@ -118,7 +117,6 @@ function App() {
       <Footer />
       <HomeApplyTabs />
       <ChatAssistant />
-      <CookieConsent />
     </>
   )
 }

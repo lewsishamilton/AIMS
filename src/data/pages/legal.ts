@@ -77,19 +77,19 @@ export const LEGAL_PAGES: Record<string, StaticPageDef> = {
       {
         title: "Information You Send Us",
         content:
-          "The only personal information this website collects is what you type into the contact form: your name, email address, phone number, the subject you choose and your message. It is delivered by email to the institute (arundathihospital@gmail.com) through FormSubmit, a third-party form-delivery service, and is used only to reply to your enquiry.",
+          "We collect what you type into the forms on this website: the contact form, the admission enquiry, the complaints and feedback form (including any photos you attach) and the faculty application. Each is delivered to the institute by email through FormSubmit, a third-party form-delivery service, and is used to deal with your enquiry, complaint or application.",
         layout: "full",
       },
       {
-        title: "What We Do Not Collect",
+        title: "Cookies We Use With Your Permission",
         content:
-          "Only if you choose \"Accept all\" in the cookie banner, this website uses Google Analytics, loaded through Google Tag Manager, which sets its own cookies (_ga), to measure visits to public pages. The site sends page titles and page addresses without query strings and never sends form entries to Google Analytics. If you choose \"Essential only\", neither Google Tag Manager nor Google Analytics loads. This site does not ask you to create an account or take payments online.",
+          "Optional cookies stay off until you allow them in the cookie popup. Analytics: Google Analytics (_ga cookies, kept for up to two years) counts visits to public pages and taps on phone and WhatsApp links. Advertising: Google Ads (_gcl cookies, kept for about 90 days) shows us which of our Google adverts lead to visits and calls; we do not use it to personalise adverts. Google receives the address of the page you are on and technical details such as your IP address. We do not send what you type into our forms to either service. Google Tag Manager, which helps run these tools, loads only if you allow both.",
         layout: "half",
       },
       {
-        title: "Stored in Your Browser",
+        title: "Essential Storage",
         content:
-          "Your light or dark mode choice and your cookie choice are saved in your own browser so the site remembers them. They are never sent to us, and clearing your browser data removes them. You can change your cookie choice at any time with Cookie Settings at the foot of this page.",
+          "Your light or dark mode choice and your cookie choices are saved in your own browser so the site remembers them. They are never sent to us, and clearing your browser data removes them. We ask about cookies again after a year. You can change your choices at any time with Cookie Settings at the foot of this page; turning a category off also deletes the cookies it saved on this site.",
         layout: "half",
       },
       {
@@ -117,7 +117,7 @@ export const LEGAL_PAGES: Record<string, StaticPageDef> = {
       {
         title: "Your Choices and Contact",
         content:
-          "To ask what information we hold from a contact-form enquiry, or to have it deleted, email arundathihospital@gmail.com or write to the institute at Beside MLRIT, Dundigal, Gandi Maisamma, Medchal-Malkajgiri District, Telangana 500043.",
+          "To ask what information we hold from a form you sent us, or to have it deleted, email arundathihospital@gmail.com or write to the institute at Beside MLRIT, Dundigal, Gandi Maisamma, Medchal-Malkajgiri District, Telangana 500043.",
         layout: "half",
       },
       {
