@@ -7,6 +7,8 @@ const MARGIN = 16;
 const TOP_INSET = 84;
 /** Extra breathing room used when steering away from another poster. */
 const AVOID_PADDING = 14;
+/** Angular velocity for circular orbit mode (one full revolution every 11s). */
+const ORBIT_ANGULAR_SPEED = (Math.PI * 2) / 11000;
 
 export type FloatingPosterProps = {
   /** Image source for the poster. */
@@ -28,6 +30,8 @@ export type FloatingPosterProps = {
   avoidSelector?: string;
   /** Keep the poster fixed in the middle of the viewport instead of drifting. */
   staticCentered?: boolean;
+  /** Motion style when not staticCentered: edge-bouncing drift or circular orbit. */
+  motionMode?: "bounce" | "orbit";
   zIndexClass?: string;
 };
 
@@ -50,6 +54,7 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
   speedY = -0.035,
   avoidSelector,
   staticCentered = false,
+  motionMode = "bounce",
   zIndexClass = "z-[70]",
 }) => {
   const [open, setOpen] = useState(true);
@@ -60,6 +65,8 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
 
   const posRef = useRef<Point>({ x: 0, y: 0 });
   const velRef = useRef<Point>({ x: speedX, y: speedY });
+  const angleRef = useRef(-Math.PI / 2);
+  const orbitOffsetRef = useRef<Point>({ x: 0, y: 0 });
   const pausedRef = useRef(false);
   const placedRef = useRef(false);
   const dragRef = useRef<{ pointerId: number; dx: number; dy: number } | null>(null);
@@ -101,19 +108,42 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
       posRef.current.y = Math.min(Math.max(posRef.current.y, b.minY), b.maxY);
     };
 
+    const orbitPosition = (angle: number): Point => {
+      const b = bounds();
+      const cx = (b.minX + b.maxX) / 2;
+      const cy = (b.minY + b.maxY) / 2;
+      const rxMax = Math.max(0, (b.maxX - b.minX) / 2);
+      const ryMax = Math.max(0, (b.maxY - b.minY) / 2);
+      const ry = ryMax * 0.85;
+      const rx = Math.min(rxMax * 0.85, Math.max(ry * 1.4, rxMax * 0.55));
+      return {
+        x: cx + Math.cos(angle) * rx + orbitOffsetRef.current.x,
+        y: cy + Math.sin(angle) * ry + orbitOffsetRef.current.y,
+      };
+    };
+
     if (!placedRef.current) {
       placedRef.current = true;
       velRef.current = { x: speedX, y: speedY };
+      angleRef.current = -Math.PI / 2;
+      orbitOffsetRef.current = { x: 0, y: 0 };
 
-      const b = bounds();
-      const nearBottom = start === "bottom-right" || start === "bottom-left";
-      const nearRight = start === "bottom-right" || start === "top-right";
-      posRef.current = {
-        x: nearRight ? b.maxX : b.minX,
-        y: nearBottom
-          ? Math.max(b.minY, b.maxY - 80)
-          : Math.min(b.maxY, b.minY + 48),
-      };
+      if (motionMode === "orbit") {
+        const b = bounds();
+        posRef.current = reduced
+          ? { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }
+          : orbitPosition(angleRef.current);
+      } else {
+        const b = bounds();
+        const nearBottom = start === "bottom-right" || start === "bottom-left";
+        const nearRight = start === "bottom-right" || start === "top-right";
+        posRef.current = {
+          x: nearRight ? b.maxX : b.minX,
+          y: nearBottom
+            ? Math.max(b.minY, b.maxY - 80)
+            : Math.min(b.maxY, b.minY + 48),
+        };
+      }
     }
     clampPos();
 
@@ -167,9 +197,10 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
 
     const render = () => {
       card.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`;
-      poster.style.transform = reduced
-        ? "none"
-        : `rotate(${Math.sin(elapsed / 1600) * 2.2}deg)`;
+      poster.style.transform =
+        reduced || motionMode === "orbit"
+          ? "none"
+          : `rotate(${Math.sin(elapsed / 1600) * 2.2}deg)`;
     };
 
     const tick = (now: number) => {
@@ -178,30 +209,40 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
       elapsed += dt;
 
       if (!reduced && !pausedRef.current && !dragRef.current) {
-        const b = bounds();
-        const pos = posRef.current;
-        const vel = velRef.current;
+        if (motionMode === "orbit") {
+          angleRef.current =
+            (angleRef.current + ORBIT_ANGULAR_SPEED * dt) % (Math.PI * 2);
+          posRef.current = orbitPosition(angleRef.current);
+          clampPos();
+          resolveOverlap();
+        } else {
+          const b = bounds();
+          const pos = posRef.current;
+          const vel = velRef.current;
 
-        pos.x += vel.x * dt;
-        pos.y += vel.y * dt;
+          pos.x += vel.x * dt;
+          pos.y += vel.y * dt;
 
-        if (pos.x <= b.minX) {
-          pos.x = b.minX;
-          vel.x = Math.abs(vel.x);
-        } else if (pos.x >= b.maxX) {
-          pos.x = b.maxX;
-          vel.x = -Math.abs(vel.x);
+          if (pos.x <= b.minX) {
+            pos.x = b.minX;
+            vel.x = Math.abs(vel.x);
+          } else if (pos.x >= b.maxX) {
+            pos.x = b.maxX;
+            vel.x = -Math.abs(vel.x);
+          }
+
+          if (pos.y <= b.minY) {
+            pos.y = b.minY;
+            vel.y = Math.abs(vel.y);
+          } else if (pos.y >= b.maxY) {
+            pos.y = b.maxY;
+            vel.y = -Math.abs(vel.y);
+          }
+
+          resolveOverlap();
         }
-
-        if (pos.y <= b.minY) {
-          pos.y = b.minY;
-          vel.y = Math.abs(vel.y);
-        } else if (pos.y >= b.maxY) {
-          pos.y = b.maxY;
-          vel.y = -Math.abs(vel.y);
-        }
-
-        resolveOverlap();
+      } else {
+        clampPos();
       }
 
       render();
@@ -229,6 +270,14 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
       posRef.current.x = e.clientX - drag.dx;
       posRef.current.y = e.clientY - drag.dy;
       clampPos();
+      if (motionMode === "orbit") {
+        orbitOffsetRef.current = { x: 0, y: 0 };
+        const base = orbitPosition(angleRef.current);
+        orbitOffsetRef.current = {
+          x: posRef.current.x - base.x,
+          y: posRef.current.y - base.y,
+        };
+      }
     };
 
     const endDrag = (e: PointerEvent) => {
@@ -275,7 +324,7 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
       window.removeEventListener("resize", onResize);
       reduceQuery.removeEventListener("change", onReduceChange);
     };
-  }, [open, start, speedX, speedY, avoidSelector, staticCentered]);
+  }, [open, start, speedX, speedY, avoidSelector, staticCentered, motionMode]);
 
   if (!open) return null;
 
