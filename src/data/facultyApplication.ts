@@ -14,7 +14,7 @@ export const COLLEGE_POSTAL_ADDRESS =
   "Arundathi Institute of Medical Sciences, Survey No. 444, Dundigal, Medchal–Malkajgiri, Hyderabad – 500043, Telangana";
 
 /**
- * Openings on the current recruitment notification poster. Shown on the Careers page banner
+ * Openings on the current recruitment notification poster. Shown on the Careers page
  * (components/RecruitmentShowcase.tsx) and answered by the site assistant — update here only.
  */
 export const RECRUITMENT_OPENINGS = [
@@ -35,6 +35,24 @@ export const RECRUITMENT_OPENINGS = [
   },
 ] as const;
 
+/** The 14 departments named on the recruitment poster. (The application form offers the longer list below.) */
+export const RECRUITMENT_DEPARTMENTS = [
+  "Anatomy",
+  "Physiology",
+  "Biochemistry",
+  "Pathology",
+  "Microbiology",
+  "Pharmacology",
+  "Community Medicine",
+  "Forensic Medicine",
+  "General Medicine",
+  "General Surgery",
+  "Ophthalmology",
+  "ENT",
+  "Anaesthesia",
+  "Radiology",
+] as const;
+
 /** Walk-in interview note from the recruitment poster. */
 export const RECRUITMENT_WALK_IN = "Walk-in interview at the Dean's Office, or apply through the website / email.";
 
@@ -42,7 +60,7 @@ export const RECRUITMENT_WALK_IN = "Walk-in interview at the Dean's Office, or a
 export const BLANK_FORM_URL = "/forms/aims-faculty-application-form.pdf";
 export const BLANK_FORM_FILENAME = "AIMS-Faculty-Application-Form.pdf";
 
-/** Departments inviting faculty applications, from the recruitment notification poster. */
+/** Departments an applicant can choose on the faculty application form. */
 export const TEACHING_DEPARTMENTS = [
   "Anatomy",
   "Physiology",

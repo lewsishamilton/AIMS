@@ -404,7 +404,7 @@ const Navbar = () => {
                 {/* Menu Button */}
                 <Link
                     to={link.path}
-                    className={`relative z-10 flex items-center gap-1.5 whitespace-nowrap px-1.5 min-[1440px]:px-2.5 2xl:px-3.5 py-1.5 rounded-full font-bold tracking-wide text-[14px] min-[1440px]:text-[15px] 2xl:text-[16px] border border-transparent transition-all duration-300 ease-out ${activeHoverPill}`}
+                    className={`relative z-10 flex items-center gap-1.5 whitespace-nowrap px-1.5 min-[1500px]:px-2.5 min-[1800px]:px-3.5 py-1.5 rounded-full font-bold text-[13px] min-[1366px]:text-[14px] min-[1366px]:tracking-wide min-[1500px]:text-[15px] min-[1800px]:text-[16px] border border-transparent transition-all duration-300 ease-out ${activeHoverPill}`}
                 >
                     <span>{link.name}</span>
                     {link.dropdown && <ChevronDown />}
@@ -505,7 +505,7 @@ const Navbar = () => {
             `}</style>
 
             <nav
-                className={`fixed top-0 left-0 w-full px-2.5 min-[360px]:px-3 min-[400px]:px-5 md:px-12 xl:px-6 min-[1440px]:px-8 2xl:px-20 font-['Inter',sans-serif] transition-colors duration-300 z-50 ${
+                className={`fixed top-0 left-0 w-full px-2.5 min-[360px]:px-3 min-[400px]:px-5 md:px-12 xl:px-6 min-[1440px]:px-8 min-[1800px]:px-20 font-['Inter',sans-serif] transition-colors duration-300 z-50 ${
                     theme === "dark" ? "text-white" : isWhiteTheme ? "text-gray-900" : "text-white"
                 }`}
             >
@@ -531,8 +531,9 @@ const Navbar = () => {
                         />
                     </Link>
 
-                    {/* Desktop Links */}
-                    <div className="hidden xl:flex items-center gap-1 2xl:gap-3 h-16">
+                    {/* Desktop Links. Larger text and margins wait for 1800px: the full menu needs about 1670px at that size,
+                        and 1920px laptops at 125% scaling are only 1536px wide. */}
+                    <div className="hidden xl:flex items-center gap-1 min-[1800px]:gap-3 h-16">
                         {navLinks.map((link, i) => renderDesktopNavItem(link, i, i >= navLinks.length - 2))}
                     </div>
 
@@ -541,14 +542,14 @@ const Navbar = () => {
                         <Link
                             to="/aims-in-the-news"
                             title="AIMS Chronicles"
-                            className={`virtual-tour-btn ${isNavTransparent ? "is-glass" : ""} flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide`}
+                            className={`virtual-tour-btn ${isNavTransparent ? "is-glass" : ""} flex items-center justify-center px-2.5 min-[1366px]:px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide`}
                         >
                             <span className="relative z-10 whitespace-nowrap">AIMS Chronicles</span>
                         </Link>
                         <Link
                             to="/virtual-tour"
                             title="Explore Campus & Hospital in 360°"
-                            className={`virtual-tour-btn ${isNavTransparent ? "is-glass" : ""} flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide`}
+                            className={`virtual-tour-btn ${isNavTransparent ? "is-glass" : ""} flex items-center justify-center px-2.5 min-[1366px]:px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide`}
                         >
                             <span className="relative z-10 whitespace-nowrap">Virtual Tour</span>
                         </Link>

@@ -1,48 +1,28 @@
 /**
- * Cookie consent for optional (analytics) cookies.
+ * Cookie consent: the visitor's choices for optional cookies.
  *
- * - "granted": the visitor chose "Accept all"; Google Analytics may load.
- * - "denied": the visitor chose "Essential only"; no analytics script or cookies.
- * - null: no choice yet; the banner is shown and nothing optional loads.
+ * The popup itself, and the code that reads and saves the choice, live in index.html so the popup can appear
+ * before the app loads. That script keeps the current choice in window.aimsConsent and fires
+ * "aims:consent-change" when it changes; this file is how the app reads it.
  *
- * The choice itself is kept in this browser's localStorage (not a cookie) and never sent anywhere.
+ * null means no choice yet: the popup is showing and nothing optional may load.
  */
-export type ConsentChoice = "granted" | "denied";
+export type Consent = { analytics: boolean; ads: boolean };
 
-const STORAGE_KEY = "aims-cookie-consent-v1";
+type ConsentWindow = Window & { aimsConsent?: Consent | null };
+
 const CHANGE_EVENT = "aims:consent-change";
 const OPEN_EVENT = "aims:consent-open";
 
-export function getConsent(): ConsentChoice | null {
-  try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === "granted" || value === "denied" ? value : null;
-  } catch {
-    return null;
-  }
+export const getConsent = (): Consent | null =>
+  typeof window === "undefined" ? null : ((window as ConsentWindow).aimsConsent ?? null);
+
+export function onConsentChange(listener: () => void) {
+  window.addEventListener(CHANGE_EVENT, listener);
+  return () => window.removeEventListener(CHANGE_EVENT, listener);
 }
 
-export function setConsent(choice: ConsentChoice) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, choice);
-  } catch {
-    // Storage blocked (private mode): the choice still applies for this visit.
-  }
-  window.dispatchEvent(new CustomEvent<ConsentChoice>(CHANGE_EVENT, { detail: choice }));
-}
-
-export function onConsentChange(listener: (choice: ConsentChoice) => void) {
-  const handler = (e: Event) => listener((e as CustomEvent<ConsentChoice>).detail);
-  window.addEventListener(CHANGE_EVENT, handler);
-  return () => window.removeEventListener(CHANGE_EVENT, handler);
-}
-
-/** Re-opens the cookie banner, e.g. from a "Cookie settings" button. */
+/** Re-opens the cookie popup with the visitor's current choices. */
 export function openConsentSettings() {
   window.dispatchEvent(new Event(OPEN_EVENT));
-}
-
-export function onConsentOpen(listener: () => void) {
-  window.addEventListener(OPEN_EVENT, listener);
-  return () => window.removeEventListener(OPEN_EVENT, listener);
 }

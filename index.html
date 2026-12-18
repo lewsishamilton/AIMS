@@ -75,58 +75,175 @@
     </style>
     <noscript><style>#boot-splash { display: none; }</style></noscript>
     <div id="boot-splash" aria-hidden="true"><span class="boot-ring"></span><img src="/favicon.svg" alt="" /></div>
-    <!-- First-visit cookie banner. Plain HTML + a tiny script so it appears instantly, before the app's JavaScript
-         loads (and above the loading screen). The choice uses the same storage key and event as src/lib/consent.ts;
-         the app's own banner (CookieConsent.tsx) only handles reopening from Cookie Settings. -->
+    <!-- Cookie popup. Plain HTML and a tiny script so it appears instantly, before the app's JavaScript loads (and
+         above the loading screen). This is the only place the choice is read and saved: the app reads
+         window.aimsConsent through src/lib/consent.ts, and src/lib/analytics.ts loads only what was allowed. -->
     <style>
-      #aims-cookie { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483647; max-width: 720px; margin: 0 auto; padding: 2px; border-radius: 24px; background: linear-gradient(90deg, #F97316, #F59E0B, #2563EB); box-shadow: 0 24px 60px rgba(11,31,69,.35); font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; animation: aims-cookie-in .45s cubic-bezier(.22,1,.36,1); }
-      #aims-cookie[hidden] { display: none; }
-      #aims-cookie .ck-card { display: flex; gap: 16px; align-items: flex-start; border-radius: 22px; background: #fff; padding: 18px 20px; }
-      #aims-cookie .ck-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #F59E0B, #EA580C); color: #fff; font-size: 22px; }
-      #aims-cookie h2 { margin: 0; font: 800 18px/1.3 Manrope, Inter, sans-serif; color: #0b1f45; }
-      #aims-cookie p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; font-weight: 500; color: #000; }
-      #aims-cookie a { color: #C2410C; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-      #aims-cookie .ck-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-      #aims-cookie button { cursor: pointer; border-radius: 999px; padding: 10px 22px; font: 700 15px/1 Inter, sans-serif; transition: transform .2s ease; }
-      #aims-cookie button:hover { transform: translateY(-1px); }
-      #aims-cookie .ck-accept { border: 0; color: #fff; background: linear-gradient(90deg, #F97316, #EA580C); box-shadow: 0 8px 20px rgba(249,115,22,.35); }
-      #aims-cookie .ck-essential { border: 1px solid rgba(11,31,69,.2); color: #0b1f45; background: #fff; }
-      @media (max-width: 560px) { #aims-cookie .ck-icon { display: none; } #aims-cookie .ck-actions button { flex: 1; } }
-      @keyframes aims-cookie-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-      @media (prefers-reduced-motion: reduce) { #aims-cookie { animation: none; } }
+      #aims-cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483647; box-sizing: border-box; max-height: 100vh; max-height: 100dvh; overflow-y: auto; border-top: 3px solid #F97316; background: radial-gradient(70% 220% at 100% 0, #1d437c 0, rgba(29,67,124,0) 70%), #0d2346; color: #d9e4f3; box-shadow: 0 -14px 44px rgba(7,20,42,.38); font: 500 15px/1.55 "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: left; animation: aims-cookie-in .5s cubic-bezier(.22,1,.36,1); }
+      #aims-cookie[hidden], #aims-cookie [hidden] { display: none; }
+      #aims-cookie *, #aims-cookie *::before { box-sizing: border-box; }
+      #aims-cookie .ck-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 36px; max-width: 1320px; margin: 0 auto; padding: 18px 28px; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+      #aims-cookie .ck-head { display: flex; align-items: center; gap: 18px; min-width: 0; }
+      #aims-cookie .ck-logo { flex: none; display: block; width: 52px; height: 52px; padding: 7px; border-radius: 14px; background: #fff; }
+      #aims-cookie h2 { margin: 0; font: 800 18px/1.3 Manrope, "DM Sans", sans-serif; color: #fff; outline: none; }
+      #aims-cookie p { margin: 3px 0 0; max-width: 78ch; }
+      #aims-cookie a { color: #FDBA74; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+      #aims-cookie .ck-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; overflow: hidden; }
+      #aims-cookie .ck-row { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+      #aims-cookie .ck-row + .ck-row { border-left: 1px solid rgba(255,255,255,.22); }
+      #aims-cookie label.ck-row { cursor: pointer; }
+      #aims-cookie label.ck-row:hover { background: rgba(255,255,255,.06); }
+      #aims-cookie .ck-row > span:first-child { flex: 1; min-width: 0; }
+      #aims-cookie .ck-row strong { display: block; font: 800 15px/1.4 Manrope, "DM Sans", sans-serif; color: #fff; }
+      #aims-cookie .ck-row small { display: block; font-size: 13.5px; line-height: 1.45; color: #c3d2e8; }
+      #aims-cookie .ck-on { flex: none; font-size: 13px; font-weight: 700; color: #86EFAC; }
+      #aims-cookie input { flex: none; appearance: none; -webkit-appearance: none; position: relative; width: 46px; height: 26px; margin: 0; border: 0; border-radius: 999px; background: #7287a6; cursor: pointer; transition: background .2s ease; }
+      #aims-cookie input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s ease; }
+      #aims-cookie input:checked { background: #F97316; }
+      #aims-cookie input:checked::before { transform: translateX(20px); }
+      #aims-cookie .ck-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+      #aims-cookie.ck-open .ck-actions { grid-column: 1 / -1; }
+      #aims-cookie button { cursor: pointer; }
+      #aims-cookie .ck-btn { min-height: 46px; padding: 10px 24px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: 700 15px/1.2 "DM Sans", system-ui, sans-serif; white-space: nowrap; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+      #aims-cookie .ck-btn:hover { background: #fff; color: #0d2346; }
+      #aims-cookie .ck-accept { border-color: #C9410C; background: #C9410C; }
+      #aims-cookie .ck-accept:hover { border-color: #A83508; background: #A83508; color: #fff; }
+      #aims-cookie .ck-more { min-height: 44px; padding: 4px 8px; border: 0; background: none; color: #fff; font: 700 15px/1.2 "DM Sans", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+      #aims-cookie .ck-close { flex: none; align-self: flex-start; margin-left: auto; width: 40px; height: 40px; padding: 10px; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+      #aims-cookie .ck-close:hover { background: rgba(255,255,255,.14); }
+      #aims-cookie.ck-open .ck-head { grid-column: 1 / -1; }
+      #aims-cookie :focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+      @media (max-width: 1023px) {
+        #aims-cookie .ck-in { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      }
+      @media (max-width: 767px) {
+        #aims-cookie .ck-list { grid-template-columns: minmax(0, 1fr); }
+        #aims-cookie .ck-row { padding: 11px 14px; }
+        #aims-cookie .ck-row + .ck-row { border-left: 0; border-top: 1px solid rgba(255,255,255,.22); }
+      }
+      @media (max-width: 560px) {
+        #aims-cookie { font-size: 14.5px; line-height: 1.5; }
+        #aims-cookie .ck-in { gap: 14px; padding: 16px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+        #aims-cookie .ck-logo { display: none; }
+        #aims-cookie .ck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        #aims-cookie .ck-btn { padding: 10px 12px; }
+        #aims-cookie .ck-more, #aims-cookie .ck-save { grid-column: 1 / -1; }
+        #aims-cookie .ck-more { order: 1; min-height: 32px; }
+      }
+      @keyframes aims-cookie-in { from { transform: translateY(100%); } to { transform: none; } }
+      @media (prefers-reduced-motion: reduce) { #aims-cookie { animation: none; } #aims-cookie input, #aims-cookie input::before, #aims-cookie .ck-btn { transition: none; } }
+      @media print { #aims-cookie { display: none; } }
     </style>
     <div id="aims-cookie" role="dialog" aria-labelledby="aims-cookie-title" aria-describedby="aims-cookie-text" hidden>
-      <div class="ck-card">
-        <span class="ck-icon" aria-hidden="true">&#127850;</span>
-        <div>
-          <h2 id="aims-cookie-title">Cookies on the AIMS website</h2>
-          <p id="aims-cookie-text">We use essential storage so the site works, and, only if you agree, Google Analytics cookies to count visits to public pages. Form entries are never sent to analytics. <a href="/privacy-policy">Privacy Policy</a></p>
-          <div class="ck-actions">
-            <button type="button" class="ck-accept" data-choice="granted">Accept all</button>
-            <button type="button" class="ck-essential" data-choice="denied">Essential only</button>
+      <div class="ck-in">
+        <div class="ck-head">
+          <img class="ck-logo" src="/favicon.svg" alt="" width="52" height="52" />
+          <div>
+            <h2 id="aims-cookie-title" tabindex="-1">We value your privacy</h2>
+            <p id="aims-cookie-text">With your permission, we use cookies to see which pages help visitors and which adverts bring people to AIMS. What you type into our forms is never used for this. <a href="/privacy-policy">Privacy Policy</a></p>
           </div>
+          <button type="button" class="ck-close" data-cookie="close" aria-label="Close cookie settings" hidden>
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+          </button>
+        </div>
+        <div class="ck-list" id="aims-cookie-options" hidden>
+          <div class="ck-row">
+            <span><strong>Essential</strong><small>Remembers your display mode and this choice.</small></span>
+            <span class="ck-on">Always on</span>
+          </div>
+          <label class="ck-row">
+            <span><strong>Analytics</strong><small>Counts visits to public pages with Google Analytics.</small></span>
+            <input type="checkbox" role="switch" id="aims-cookie-analytics" />
+          </label>
+          <label class="ck-row">
+            <span><strong>Advertising</strong><small>Shows us which Google adverts lead to visits and calls.</small></span>
+            <input type="checkbox" role="switch" id="aims-cookie-ads" />
+          </label>
+        </div>
+        <div class="ck-actions">
+          <button type="button" class="ck-more" data-cookie="more" aria-expanded="false" aria-controls="aims-cookie-options">Choose cookies</button>
+          <button type="button" class="ck-btn ck-save" data-cookie="save" hidden>Save my choices</button>
+          <button type="button" class="ck-btn" data-cookie="essential">Essential only</button>
+          <button type="button" class="ck-btn ck-accept" data-cookie="all">Accept all</button>
         </div>
       </div>
     </div>
     <script>
       (function () {
-        var KEY = "aims-cookie-consent-v1";
+        var KEY = "aims-cookie-consent-v2";
+        var OLD_KEY = "aims-cookie-consent-v1";
+        var YEAR = 365 * 24 * 60 * 60 * 1000; // ask again after a year
         var box = document.getElementById("aims-cookie");
-        var saved = null;
-        try { saved = localStorage.getItem(KEY); } catch (e) {}
-        if (saved === "granted" || saved === "denied") return;
-        box.hidden = false;
-        box.addEventListener("click", function (e) {
-          var btn = e.target.closest && e.target.closest("button[data-choice]");
-          if (!btn) return;
-          var choice = btn.getAttribute("data-choice");
-          try { localStorage.setItem(KEY, choice); } catch (err) {}
+        var analytics = document.getElementById("aims-cookie-analytics");
+        var ads = document.getElementById("aims-cookie-ads");
+        var part = function (name) { return box.querySelector('[data-cookie="' + name + '"]'); };
+        var opener = null;
+
+        function read() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(KEY));
+            if (saved && typeof saved.analytics === "boolean" && typeof saved.ads === "boolean" && Date.now() - saved.at < YEAR) {
+              return { analytics: saved.analytics, ads: saved.ads };
+            }
+            // The first banner never mentioned advertising, so only its "Essential only" answer still holds.
+            if (!saved && localStorage.getItem(OLD_KEY) === "denied") return { analytics: false, ads: false };
+          } catch (e) {}
+          return null;
+        }
+
+        function showOptions(show) {
+          box.classList.toggle("ck-open", show);
+          document.getElementById("aims-cookie-options").hidden = !show;
+          part("save").hidden = !show;
+          part("more").hidden = show;
+          part("more").setAttribute("aria-expanded", String(show));
+        }
+
+        function close() {
           box.hidden = true;
-          window.dispatchEvent(new CustomEvent("aims:consent-change", { detail: choice }));
+          if (opener && opener.focus) opener.focus();
+          opener = null;
+        }
+
+        function save(choice) {
+          window.aimsConsent = choice;
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ analytics: choice.analytics, ads: choice.ads, at: Date.now() }));
+            localStorage.removeItem(OLD_KEY);
+          } catch (e) {} // storage blocked: the choice still applies to this visit
+          close();
+          window.dispatchEvent(new Event("aims:consent-change"));
+        }
+
+        window.aimsConsent = read();
+        if (!window.aimsConsent) box.hidden = false;
+
+        box.addEventListener("click", function (e) {
+          var btn = e.target.closest && e.target.closest("button[data-cookie]");
+          if (!btn) return;
+          var action = btn.getAttribute("data-cookie");
+          if (action === "all") save({ analytics: true, ads: true });
+          else if (action === "essential") save({ analytics: false, ads: false });
+          else if (action === "save") save({ analytics: analytics.checked, ads: ads.checked });
+          else if (action === "close") close();
+          else { showOptions(true); analytics.focus(); }
+        });
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && window.aimsConsent) close();
+        });
+        // "Change cookie settings" on the Privacy Policy page.
+        window.addEventListener("aims:consent-open", function () {
+          var current = window.aimsConsent;
+          opener = document.activeElement;
+          analytics.checked = !!(current && current.analytics);
+          ads.checked = !!(current && current.ads);
+          part("close").hidden = !current;
+          showOptions(true);
+          box.hidden = false;
+          document.getElementById("aims-cookie-title").focus();
         });
       })();
     </script>
-    <noscript><style>#aims-cookie { display: none; }</style></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

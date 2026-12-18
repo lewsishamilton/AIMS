@@ -1,37 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
-import {
-  Briefcase,
-  Download,
-  FileText,
-  HeartPulse,
-  Mail,
-  Monitor,
-  Phone,
-  UserCheck,
-  X,
-  ZoomIn,
-} from "lucide-react";
+import { X } from "lucide-react";
 import poster from "../assets/careers/recruitment-notification.webp";
 import {
   BLANK_FORM_FILENAME,
   BLANK_FORM_URL,
+  COLLEGE_POSTAL_ADDRESS,
+  RECRUITMENT_DEPARTMENTS,
   RECRUITMENT_EMAIL,
   RECRUITMENT_OPENINGS,
   RECRUITMENT_PHONES,
 } from "../data/facultyApplication";
+import { telHref } from "../data/siteInfo";
 
 /**
- * "We're hiring" banner built around the recruitment notification poster, shown at the top of
- * the Careers page. The poster's content is repeated as real text so it
- * reads well on phones and to screen readers; the poster itself opens full size on click.
+ * The Careers page: current openings, how to apply and who to contact, set out as a plain notice.
+ * Every fact comes from the recruitment poster, which opens full size from the contact panel.
  */
-
-/** Icon per opening; the openings themselves live in data/facultyApplication.ts (shared with the site assistant). */
-const OPENING_ICONS = { faculty: Briefcase, nursing: HeartPulse, computer: Monitor } as const;
-const OPENINGS = RECRUITMENT_OPENINGS.map((o) => ({ ...o, icon: OPENING_ICONS[o.key] }));
 
 function Lightbox({ onClose }: { onClose: () => void }) {
   useEffect(() => {
@@ -70,125 +56,151 @@ function Lightbox({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Showcase() {
-  const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+const HEADING = "font-['Manrope',sans-serif] font-extrabold text-[#0d2346] dark:text-white";
+const BODY = "text-base leading-relaxed text-[#33445c] dark:text-slate-300";
+const LINK =
+  "font-semibold text-[#1d4f9c] underline decoration-[#1d4f9c]/35 underline-offset-4 transition-colors hover:decoration-current dark:text-[#7DD3FC] dark:decoration-[#7DD3FC]/40";
+const BUTTON =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[#0d2346] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#1d4f9c] dark:bg-white dark:text-[#0d2346] dark:hover:bg-[#7DD3FC]";
 
+const cvLink = (post: string) => `mailto:${RECRUITMENT_EMAIL}?subject=${encodeURIComponent(`Job application: ${post}`)}`;
+
+function Opening({ title, children, action }: { title: string; children: ReactNode; action: ReactNode }) {
   return (
-    <section
-      aria-labelledby="hiring-heading"
-      className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0f2347] via-[#173a73] to-[#1f4f9c] p-5 text-white shadow-[0_30px_80px_rgba(15,35,71,0.35)] sm:p-8 lg:p-10"
-    >
-      {/* Soft orange and blue glows */}
-      <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-[#f28c28]/30 blur-3xl" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 -z-10 h-80 w-80 rounded-full bg-[#3b82f6]/30 blur-3xl" />
-
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-12">
-        {/* Poster */}
-        <div className="relative mx-auto w-full max-w-[380px]">
-          <motion.button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="View the recruitment poster full size"
-            className="group relative block w-full rounded-2xl bg-white p-2 shadow-[0_25px_60px_rgba(0,0,0,0.45)] outline-none focus-visible:ring-4 focus-visible:ring-[#f28c28]"
-            initial={{ rotate: -2.5 }}
-            whileHover={{ rotate: 0, scale: 1.02 }}
-            animate={reduce ? undefined : { y: [0, -8, 0] }}
-            transition={{ y: { duration: 5, repeat: Infinity, ease: "easeInOut" }, default: { duration: 0.3 } }}
-          >
-            <img
-              src={poster}
-              alt="Recruitment notification: faculty posts, nursing staff and computer operators at Arundathi Institute of Medical Sciences"
-              className="w-full rounded-xl"
-              loading="eager"
-            />
-            <span className="absolute inset-2 grid place-items-center rounded-xl bg-black/0 transition-colors group-hover:bg-black/25">
-              <span className="flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#1f3351] opacity-0 shadow-md transition-opacity group-hover:opacity-100">
-                <ZoomIn className="h-4 w-4" /> View full poster
-              </span>
-            </span>
-          </motion.button>
-          {/* Ribbon */}
-          <span className="absolute -left-3 -top-3 flex items-center gap-2 rounded-full bg-[#f28c28] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-lg">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-            </span>
-            Now Hiring
-          </span>
-        </div>
-
-        {/* Details */}
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#ffb36b]">Recruitment Notification</p>
-          <h2 id="hiring-heading" className="mt-2 font-['Manrope',sans-serif] text-3xl font-extrabold leading-tight sm:text-4xl">
-            We're Hiring at AIMS
-          </h2>
-          <p className="mt-2 text-base text-white/80 sm:text-lg">Inviting applications for broad specialities.</p>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {OPENINGS.map(({ icon: Icon, title, lines }) => (
-              <div key={title} className="rounded-2xl border border-white/15 bg-white/[0.08] p-4 backdrop-blur-sm">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f28c28]/20 text-[#ffb36b]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="mt-3 font-bold">{title}</p>
-                <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-white/75">
-                  {lines.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="flex items-start gap-3 rounded-2xl bg-white/[0.06] p-3.5">
-              <UserCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb36b]" aria-hidden="true" />
-              <p className="text-sm">
-                <b>Walk-in interview</b> at the Dean's Office, or apply through the website / email.
-              </p>
-            </div>
-            <div className="flex items-start gap-3 rounded-2xl bg-white/[0.06] p-3.5">
-              <Download className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb36b]" aria-hidden="true" />
-              <p className="text-sm">
-                <b>Application form:</b> download it from this website, or apply online for faculty posts.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/careers/teaching/apply" className="apply-cta inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold">
-              <FileText className="h-4 w-4" aria-hidden="true" /> Apply Online (Faculty)
-            </Link>
-            <a href={BLANK_FORM_URL} download={BLANK_FORM_FILENAME} className="apply-cta apply-cta--alt inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold">
-              <Download className="h-4 w-4" aria-hidden="true" /> Download Form (PDF)
-            </a>
-            <a
-              href={`mailto:${RECRUITMENT_EMAIL}?subject=${encodeURIComponent("Job Application – AIMS")}`}
-              className="apply-cta inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold"
-              style={{ animationDelay: "-6s" }}
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" /> Email Your CV
-            </a>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-sm">
-            {RECRUITMENT_PHONES.map((p) => (
-              <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-2 font-semibold hover:text-[#ffb36b]">
-                <Phone className="h-4 w-4 text-[#ffb36b]" aria-hidden="true" /> {p}
-              </a>
-            ))}
-            <a href={`mailto:${RECRUITMENT_EMAIL}`} className="flex items-center gap-2 font-semibold hover:text-[#ffb36b]">
-              <Mail className="h-4 w-4 text-[#ffb36b]" aria-hidden="true" /> {RECRUITMENT_EMAIL}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {open && <Lightbox onClose={() => setOpen(false)} />}
-    </section>
+    <li className="grid gap-x-10 gap-y-4 border-t border-[#0d2346]/15 py-8 lg:grid-cols-[240px_minmax(0,1fr)_200px] dark:border-white/15">
+      <h3 className={`${HEADING} text-xl sm:text-[22px]`}>{title}</h3>
+      <div className={BODY}>{children}</div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-start">{action}</div>
+    </li>
   );
 }
 
-export default Showcase;
+export default function RecruitmentShowcase() {
+  const [posterOpen, setPosterOpen] = useState(false);
+  const [faculty, ...staff] = RECRUITMENT_OPENINGS;
+
+  return (
+    <div className="space-y-16 sm:space-y-20">
+      <section aria-labelledby="openings-heading">
+        <h2 id="openings-heading" className={`${HEADING} text-3xl sm:text-4xl`}>
+          Current openings
+        </h2>
+        <p className={`${BODY} mb-8 mt-3 max-w-[65ch] sm:text-lg`}>
+          We are recruiting faculty, nursing staff and computer operators for the college and hospital at Dundigal.
+        </p>
+
+        <ul className="border-b border-[#0d2346]/15 dark:border-white/15">
+          <Opening
+            title={faculty.title}
+            action={
+              <>
+                <Link to="/careers/teaching/apply" className={BUTTON}>
+                  Apply online
+                </Link>
+                <a href={BLANK_FORM_URL} download={BLANK_FORM_FILENAME} className={LINK}>
+                  Download form (PDF)
+                </a>
+              </>
+            }
+          >
+            <p className="font-semibold text-[#0d2346] dark:text-white">
+              Professor, Associate Professor, Assistant Professor and Senior Resident
+            </p>
+            <p className="mt-4">In these {RECRUITMENT_DEPARTMENTS.length} departments:</p>
+            <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">
+              {RECRUITMENT_DEPARTMENTS.map((department) => (
+                <li key={department}>{department}</li>
+              ))}
+            </ul>
+          </Opening>
+
+          {staff.map(({ key, title, lines: [qualification, ...details] }) => (
+            <Opening
+              key={key}
+              title={title}
+              action={
+                <a href={cvLink(title)} className={BUTTON}>
+                  Email your CV
+                </a>
+              }
+            >
+              <p className="font-semibold text-[#0d2346] dark:text-white">{qualification}</p>
+              {details.map((detail) => (
+                <p key={detail} className="mt-1">
+                  {detail}
+                </p>
+              ))}
+            </Opening>
+          ))}
+        </ul>
+      </section>
+
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
+        <section aria-labelledby="apply-heading">
+          <h2 id="apply-heading" className={`${HEADING} text-2xl sm:text-3xl`}>
+            How to apply
+          </h2>
+          <dl className="mt-6 max-w-[65ch] space-y-6">
+            <div>
+              <dt className={`${HEADING} text-lg`}>Walk in</dt>
+              <dd className={`${BODY} mt-1`}>
+                Interviews are held at the Dean's Office, {COLLEGE_POSTAL_ADDRESS}.
+              </dd>
+            </div>
+            <div>
+              <dt className={`${HEADING} text-lg`}>Online, for faculty posts</dt>
+              <dd className={`${BODY} mt-1`}>
+                Fill in the{" "}
+                <Link to="/careers/teaching/apply" className={LINK}>
+                  faculty application form
+                </Link>{" "}
+                on this website.
+              </dd>
+            </div>
+            <div>
+              <dt className={`${HEADING} text-lg`}>By email</dt>
+              <dd className={`${BODY} mt-1`}>
+                Send your CV to{" "}
+                <a href={`mailto:${RECRUITMENT_EMAIL}`} className={`${LINK} break-words`}>
+                  {RECRUITMENT_EMAIL}
+                </a>{" "}
+                and name the post you are applying for.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <aside
+          aria-labelledby="recruitment-contact-heading"
+          className="self-start rounded-2xl border border-[#0d2346]/12 bg-white p-6 sm:p-8 dark:border-white/15 dark:bg-white/[0.04]"
+        >
+          <h2 id="recruitment-contact-heading" className={`${HEADING} text-xl`}>
+            Questions about a post?
+          </h2>
+          <p className={`${BODY} mt-2`}>Call the recruitment team.</p>
+          <ul className="mt-4 space-y-2">
+            {RECRUITMENT_PHONES.map((phone) => (
+              <li key={phone}>
+                <a
+                  href={telHref(phone)}
+                  className="inline-flex min-h-11 items-center text-xl font-bold tabular-nums text-[#0d2346] transition-colors hover:text-[#1d4f9c] dark:text-white dark:hover:text-[#7DD3FC]"
+                >
+                  {phone}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => setPosterOpen(true)}
+            className={`${LINK} mt-4 min-h-11 cursor-pointer border-0 bg-transparent p-0 text-left text-base`}
+          >
+            View the recruitment poster
+          </button>
+        </aside>
+      </div>
+
+      {posterOpen && <Lightbox onClose={() => setPosterOpen(false)} />}
+    </div>
+  );
+}
