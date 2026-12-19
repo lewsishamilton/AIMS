@@ -98,7 +98,12 @@ export default function LeadershipProfilePage({ id }: { id?: string }) {
                     <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-white/20" />
                     <span className="relative">{member.role}</span>
                   </span>
-                  <h2 className="mt-3 font-['Manrope',sans-serif] text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">{profile.fullName}</h2>
+                  <h2 className="mt-3 font-['Manrope',sans-serif] text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
+                    {profile.fullName}
+                    {profile.qualifications && (
+                      <span className="ml-2 align-middle text-sm font-bold tracking-wide text-white/90 sm:text-base">{profile.qualifications}</span>
+                    )}
+                  </h2>
                   <p className="mt-1 text-sm font-semibold text-white sm:text-base">Arundathi Institute of Medical Sciences</p>
                 </div>
               </div>
@@ -119,6 +124,11 @@ export default function LeadershipProfilePage({ id }: { id?: string }) {
                   <span className="bg-linear-to-r from-[#0d2346] via-[#1D4ED8] to-[#D9581A] bg-clip-text text-transparent dark:from-white dark:via-[#93C5FD] dark:to-[#FDBA74]">
                     {profile.fullName}
                   </span>
+                  {profile.qualifications && (
+                    <span className="ml-2.5 align-middle text-base font-bold tracking-wide text-[#C2410C] sm:text-lg lg:text-xl dark:text-[#FDBA74]">
+                      {profile.qualifications}
+                    </span>
+                  )}
                 </h2>
                 <p className="mt-2 text-lg font-bold tracking-wide text-[#C2410C] sm:text-xl dark:text-[#FDBA74]">{profile.title}</p>
                 <span aria-hidden="true" className="mt-4 block h-1.5 w-24 rounded-full bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />
@@ -174,6 +184,11 @@ export default function LeadershipProfilePage({ id }: { id?: string }) {
                       </p>
                       <p className="mt-1 font-['Manrope',sans-serif] text-xl font-extrabold text-[#0b1f45] sm:text-2xl dark:text-white">
                         {profile.signOff?.name || profile.fullName}
+                        {profile.qualifications && (
+                          <span className="ml-2 align-middle text-sm font-bold tracking-wide text-[#C2410C] sm:text-base dark:text-[#FDBA74]">
+                            {profile.qualifications}
+                          </span>
+                        )}
                       </p>
                       <p className="text-base font-bold text-[#C2410C] dark:text-[#FDBA74]">{profile.signOff?.role || member.role}</p>
                       <p className="mt-0.5 text-sm font-semibold text-black sm:text-base dark:text-slate-300">

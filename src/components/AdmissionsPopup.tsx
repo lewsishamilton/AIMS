@@ -1,7 +1,7 @@
 import React from "react";
 import FloatingPoster from "./FloatingPoster";
 
-const POPUP_IMAGE = "/images/admissions-popup.jpg?v=7";
+const POPUP_IMAGE = "/images/admissions-popup.jpg?v=8";
 
 /**
  * Admissions poster, orbiting in a circular path around the home page.

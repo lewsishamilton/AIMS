@@ -330,15 +330,25 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
 
   const styleTag = (
     <style>{`
+      /* Entrance: the poster spins one full circle as it grows into place. */
       @keyframes floatingPosterIn {
-        from { opacity: 0; transform: translateY(14px) scale(0.92); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
+        from { opacity: 0; transform: perspective(1200px) rotateY(-360deg) scale(0.55); }
+        60% { opacity: 1; }
+        to { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
       }
       .floating-poster-enter {
-        animation: floatingPosterIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: floatingPosterIn 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      /* A glowing gradient ring that keeps rotating around the poster. */
+      @keyframes floatingPosterRing { to { transform: translate(-50%, -50%) rotate(360deg); } }
+      .floating-poster-ring {
+        position: absolute; left: 50%; top: 50%; width: 180%; aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        background: conic-gradient(from 0deg, #F97316, #F59E0B, #FDE68A, #2563EB, #7C3AED, #F97316);
+        animation: floatingPosterRing 4s linear infinite;
       }
       @media (prefers-reduced-motion: reduce) {
-        .floating-poster-enter { animation: none; }
+        .floating-poster-enter, .floating-poster-ring { animation: none; }
       }
     `}</style>
   );
@@ -364,14 +374,18 @@ export const FloatingPoster: React.FC<FloatingPosterProps> = ({
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="overflow-hidden rounded-xl border border-white/25 bg-white shadow-[0_18px_45px_rgba(0,0,0,0.4)] dark:border-white/15">
-          <img
-            src={src}
-            alt={alt}
-            draggable={false}
-            className="block h-auto w-full"
-            onError={close}
-          />
+        {/* Rotating gradient ring framing the poster */}
+        <div className="relative overflow-hidden rounded-2xl p-[4px] shadow-[0_18px_45px_rgba(0,0,0,0.4),0_0_30px_rgba(249,115,22,0.35)]">
+          <span aria-hidden="true" className="floating-poster-ring" />
+          <div className="relative overflow-hidden rounded-xl bg-white">
+            <img
+              src={src}
+              alt={alt}
+              draggable={false}
+              className="block h-auto w-full"
+              onError={close}
+            />
+          </div>
         </div>
       </div>
     </div>

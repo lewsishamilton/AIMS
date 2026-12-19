@@ -19,6 +19,8 @@ export interface ManagementMember {
   badges?: string[];
   profile?: {
     fullName: string;
+    /** Degrees shown after the name in smaller type, e.g. "D.A., M.D., D.N.B." */
+    qualifications?: string;
     title: string;
     bio?: string[];
     messageTitle?: string;
@@ -155,6 +157,7 @@ export const DEAN_AND_PRINCIPAL: ManagementMember[] = [
     photoUrl: devanandImg,
     profile: {
       fullName: "Dr. B. Devanand",
+      qualifications: "D.A., M.D., D.N.B.",
       title: "Dean · Arundathi Institute of Medical Sciences (AIMS)",
       bio: [
         "Dr. B. Devanand is a distinguished medical educator and healthcare administrator serving as the Dean of Arundathi Institute of Medical Sciences (AIMS).",
@@ -181,6 +184,7 @@ export const DEAN_AND_PRINCIPAL: ManagementMember[] = [
     photoUrl: sumaPreethiImg,
     profile: {
       fullName: "Dr. A. Suma Preethi",
+      qualifications: "M.D.",
       title: "Principal · Arundathi Institute of Medical Sciences",
       messageTitle: "PRINCIPAL’S DESK",
       message: [
