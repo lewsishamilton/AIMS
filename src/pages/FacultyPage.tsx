@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
+import { PremiumKeyframes } from "../components/MbbsShowcase";
 import {
   Search,
   X,
@@ -228,252 +229,240 @@ export const FacultyPage: React.FC = () => {
     "Clinical",
   ];
 
+  const STAT_TILES = [
+    { icon: Users, value: totalFacultyCount, label: "Total Faculty", tone: "from-[#0b1f45] to-[#2563EB]" },
+    { icon: BookOpen, value: preClinicalCount, label: "Pre-Clinical Faculty", tone: "from-[#3B0764] to-[#A855F7]" },
+    { icon: Microscope, value: paraClinicalCount, label: "Para-Clinical Faculty", tone: "from-[#0B1F5C] to-[#3B82F6]" },
+    { icon: Stethoscope, value: clinicalCount, label: "Clinical Faculty", tone: "from-[#022C22] to-[#10B981]" },
+  ];
+
   return (
-    <section className="atmos-page relative min-h-screen bg-[#fbfaf5] pb-24 pt-24 tracking-[0.015em] transition-colors duration-300 lg:pt-32 dark:bg-transparent">
+    <MotionConfig reducedMotion="user">
+    <PremiumKeyframes />
+    <section className="atmos-page relative min-h-screen overflow-hidden bg-[#FAF9F5] pb-24 pt-24 tracking-[0.015em] transition-colors duration-300 lg:pt-32 dark:bg-transparent">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <span className="absolute -left-32 top-24 h-96 w-96 rounded-full bg-[#F97316]/12 blur-3xl motion-safe:animate-[mbbs-blob_16s_ease-in-out_infinite]" />
+        <span className="absolute -right-32 top-[30%] h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl motion-safe:animate-[mbbs-blob_20s_ease-in-out_infinite_reverse]" />
+        <span className="absolute bottom-20 left-1/3 h-80 w-80 rounded-full bg-[#7C3AED]/10 blur-3xl motion-safe:animate-[mbbs-blob_18s_ease-in-out_infinite]" />
+      </div>
+
       <div className="relative z-10 mx-auto w-full max-w-[1340px] px-4 sm:px-10 lg:px-16">
-        {/* Main Heading & Subtitle */}
-        <div className="mx-auto mb-10 max-w-3xl text-center lg:mb-12">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-xs font-bold text-[#1f3351] shadow-2xs dark:border-white/10 dark:bg-white/5 dark:text-white">
-            <GraduationCap className="h-4 w-4 text-[#1f3351] dark:text-white" />
-            <span>Arundathi Institute of Medical Sciences</span>
-          </div>
-          <h1 className="font-['Manrope',sans-serif] text-3xl font-semibold leading-[1.15] tracking-[0.02em] text-[#1f3351] sm:text-4xl lg:text-[44px] dark:text-white">
-            Faculty Directory
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#596d86] sm:text-lg dark:text-slate-300">
-            Distinguished medical educators, researchers, and clinical specialists leading 21 academic departments in accordance with National Medical Commission (NMC) standards.
-          </p>
+        {/* ─── Header ─── */}
+        <motion.header
+          className="mx-auto mb-12 max-w-4xl text-center"
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
+        >
+          {[
+            <motion.span
+              key="icon"
+              className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-linear-to-br from-[#F59E0B] via-[#F97316] to-[#2563EB] text-white shadow-[0_18px_40px_rgba(249,115,22,0.4)]"
+              animate={{ y: [0, -8, 0], rotate: [0, -5, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <GraduationCap className="h-10 w-10" />
+            </motion.span>,
+            <span key="pill" className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#EA580C] shadow-[0_0_24px_rgba(249,115,22,0.18)] sm:text-[13px] dark:text-[#FDBA74]">
+              <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#F97316]" />
+              Arundathi Institute of Medical Sciences
+            </span>,
+            <h1 key="h" className="mt-5 font-['Manrope',sans-serif] text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0b1f45] sm:text-5xl lg:text-[62px] dark:text-white">
+              Faculty{" "}
+              <span className="bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB] bg-size-[200%_auto] bg-clip-text text-transparent motion-safe:animate-[mbbs-flow_6s_ease-in-out_infinite]">
+                Directory
+              </span>
+            </h1>,
+            <span key="bar" aria-hidden="true" className="mx-auto mt-5 block h-1.5 w-28 rounded-full bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />,
+            <p key="p" className="mx-auto mt-6 max-w-3xl text-lg font-medium leading-relaxed text-black sm:text-xl lg:text-[22px] dark:text-slate-100">
+              Distinguished medical educators, researchers, and clinical specialists leading {DEPARTMENTS.length} academic departments in accordance with National Medical Commission (NMC) standards.
+            </p>,
+          ].map((node, i) => (
+            <motion.div
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+                show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } },
+              }}
+            >
+              {node}
+            </motion.div>
+          ))}
+        </motion.header>
+
+        {/* ─── Stats ─── */}
+        <div className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
+          {STAT_TILES.map((t, i) => (
+            <motion.div
+              key={t.label}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.5 + i * 0.1, ease: EASE }}
+              className="group relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-5 text-center shadow-[0_14px_36px_rgba(19,42,82,0.08)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(19,42,82,0.16)] sm:p-6 dark:border-white/10 dark:bg-white/[0.04]"
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />
+              <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${t.tone}`}>
+                <t.icon className="h-6 w-6" />
+              </span>
+              <p className="mt-3 font-['Manrope',sans-serif] text-3xl font-extrabold text-black sm:text-4xl dark:text-white">{t.value}</p>
+              <p className="mt-1 text-sm font-bold uppercase tracking-[0.06em] text-black sm:text-base dark:text-slate-200">{t.label}</p>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Overview Stats Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="mb-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5"
-        >
-          {/* Total Faculty */}
-          <div className="flex flex-col rounded-[22px] border border-[#e4ecf2] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f3351]/10 text-[#1f3351] dark:bg-white/10 dark:text-white">
-              <Users className="h-5 w-5" />
-            </span>
-            <span className="mt-3 text-2xl font-extrabold text-[#162740] sm:text-3xl dark:text-white">
-              {totalFacultyCount}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#596d86] dark:text-slate-300">
-              Total Faculty
-            </span>
-          </div>
-
-          {/* Pre-Clinical */}
-          <div className="flex flex-col rounded-[22px] border border-[#e4ecf2] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f3351]/10 text-[#1f3351] dark:bg-white/10 dark:text-white">
-              <BookOpen className="h-5 w-5" />
-            </span>
-            <span className="mt-3 text-2xl font-extrabold text-[#162740] sm:text-3xl dark:text-white">
-              {preClinicalCount}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#596d86] dark:text-slate-300">
-              Pre-Clinical Faculty
-            </span>
-          </div>
-
-          {/* Para-Clinical */}
-          <div className="flex flex-col rounded-[22px] border border-[#e4ecf2] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f3351]/10 text-[#1f3351] dark:bg-white/10 dark:text-white">
-              <Microscope className="h-5 w-5" />
-            </span>
-            <span className="mt-3 text-2xl font-extrabold text-[#162740] sm:text-3xl dark:text-white">
-              {paraClinicalCount}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#596d86] dark:text-slate-300">
-              Para-Clinical Faculty
-            </span>
-          </div>
-
-          {/* Clinical */}
-          <div className="flex flex-col rounded-[22px] border border-[#e4ecf2] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-white/[0.03]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f3351]/10 text-[#1f3351] dark:bg-white/10 dark:text-white">
-              <Stethoscope className="h-5 w-5" />
-            </span>
-            <span className="mt-3 text-2xl font-extrabold text-[#162740] sm:text-3xl dark:text-white">
-              {clinicalCount}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#596d86] dark:text-slate-300">
-              Clinical Faculty
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Interactive Controls Bar (Search, Category Tabs, Expand/Collapse, Export) */}
+        {/* ─── Controls ─── */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-          className="mb-8 flex flex-col gap-4 rounded-[22px] border border-[#e4ecf2] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.04)] sm:p-5 dark:border-white/10 dark:bg-white/[0.03]"
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8, ease: EASE }}
+          className="mb-10 rounded-[28px] bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB] p-[2px] shadow-[0_18px_44px_rgba(19,42,82,0.12)]"
         >
-          {/* Top Row: Search Bar + Department Filter */}
-          <div className="flex flex-col gap-3 md:flex-row md:items-center">
-            {/* Search Input */}
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b] dark:text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search faculty name, designation, department, or registration..."
-                className="w-full rounded-full border border-[#cbd5e1] bg-[#f8fafc] py-2.5 pl-10 pr-9 text-xs text-[#1e293b] placeholder:text-[#64748b] transition-all focus:border-[#1f3351] focus:bg-white focus:outline-hidden dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-white sm:text-sm"
-              />
-              {searchQuery && (
+          <div className="flex flex-col gap-4 rounded-[26px] bg-white p-4 sm:p-6 dark:bg-[#0b1626]">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#C2410C]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search faculty name, designation, department, or registration..."
+                  className="w-full rounded-full border-2 border-black/10 bg-[#FAF9F5] py-3 pl-12 pr-10 text-base font-medium text-black placeholder:text-black/50 transition-all focus:border-[#F97316] focus:bg-white focus:outline-hidden dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-400"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-black/60 hover:bg-black/5 hover:text-black dark:text-slate-400 dark:hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+              <div className="w-full md:w-72">
+                <select
+                  value={selectedDeptFilter}
+                  onChange={(e) => setSelectedDeptFilter(e.target.value)}
+                  className="w-full rounded-full border-2 border-black/10 bg-[#FAF9F5] px-4 py-3 text-base font-bold text-black transition-all focus:border-[#F97316] focus:bg-white focus:outline-hidden dark:border-white/10 dark:bg-white/5 dark:text-slate-100"
+                >
+                  <option value="all">All Departments ({DEPARTMENTS.length})</option>
+                  {DEPARTMENTS.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name} ({d.facultyCount})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4 dark:border-white/5">
+              <div className="flex flex-wrap items-center gap-2">
+                {categories.map((cat) => {
+                  const isActive = selectedCategory === cat;
+                  const count =
+                    cat === "All" ? totalFacultyCount : cat === "Pre-Clinical" ? preClinicalCount : cat === "Para-Clinical" ? paraClinicalCount : clinicalCount;
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => handleCategorySelect(cat)}
+                      className={`relative cursor-pointer overflow-hidden rounded-full px-4 py-2 text-sm font-bold transition-colors sm:text-base ${
+                        isActive ? "text-white" : "border border-black/10 bg-white text-black hover:text-[#C2410C] dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="faculty-cat-glow"
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-linear-to-r from-[#F97316] to-[#EA580C] shadow-[0_8px_20px_rgba(249,115,22,0.35)]"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative z-10">
+                        {cat} ({count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#64748b] hover:text-[#1e293b] dark:text-slate-400 dark:hover:text-white"
+                  onClick={expandAll}
+                  className="cursor-pointer rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-bold text-black transition-colors hover:border-[#F97316]/50 hover:text-[#C2410C] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  Expand All
                 </button>
-              )}
-            </div>
-
-            {/* Department Filter Dropdown */}
-            <div className="w-full md:w-64">
-              <select
-                value={selectedDeptFilter}
-                onChange={(e) => setSelectedDeptFilter(e.target.value)}
-                className="w-full rounded-full border border-[#cbd5e1] bg-[#f8fafc] px-4 py-2.5 text-xs font-semibold text-[#1f3351] transition-all focus:border-[#1f3351] focus:bg-white focus:outline-hidden dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:focus:border-white sm:text-sm"
-              >
-                <option value="all">All Departments ({DEPARTMENTS.length})</option>
-                {DEPARTMENTS.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name} ({d.facultyCount})
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Bottom Row: Category Tabs & Action Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#f1f5f9] pt-3.5 dark:border-white/5">
-            {/* Category Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              {categories.map((cat) => {
-                const isActive = selectedCategory === cat;
-                const count =
-                  cat === "All"
-                    ? totalFacultyCount
-                    : cat === "Pre-Clinical"
-                    ? preClinicalCount
-                    : cat === "Para-Clinical"
-                    ? paraClinicalCount
-                    : clinicalCount;
-
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => handleCategorySelect(cat)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-200 ${
-                      isActive
-                        ? "bg-[#1f3351] text-white shadow-sm dark:bg-white dark:text-[#0b172a]"
-                        : "border border-[#cbd5e1] bg-white text-[#1f3351] hover:bg-[#f8fafc] dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
-                    }`}
-                  >
-                    {cat} ({count})
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Expand/Collapse & Export */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={expandAll}
-                className="cursor-pointer rounded-full border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-bold text-[#1f3351] transition-all hover:bg-[#f1f5f9] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
-              >
-                Expand All
-              </button>
-              <button
-                type="button"
-                onClick={collapseAll}
-                className="cursor-pointer rounded-full border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-bold text-[#1f3351] transition-all hover:bg-[#f1f5f9] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
-              >
-                Collapse All
-              </button>
-
-              <button
-                type="button"
-                onClick={exportFacultyPDF}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1f3351] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#162740] dark:bg-white/15 dark:text-white dark:hover:bg-white/25"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Download PDF</span>
-                <span className="sm:hidden">PDF</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={collapseAll}
+                  className="cursor-pointer rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-bold text-black transition-colors hover:border-[#F97316]/50 hover:text-[#C2410C] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+                >
+                  Collapse All
+                </button>
+                <button
+                  type="button"
+                  onClick={exportFacultyPDF}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-linear-to-r from-[#0b1f45] to-[#1E3A8A] px-4 py-2 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5"
+                >
+                  <Download className="h-4 w-4" />
+                  <span className="hidden sm:inline">Download PDF</span>
+                  <span className="sm:hidden">PDF</span>
+                </button>
+              </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Search Results Summary */}
         {searchQuery && (
-          <div className="mb-6 flex items-center justify-between text-xs font-semibold text-[#1f3351] dark:text-white">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white px-5 py-3 text-base font-semibold text-black shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:text-white">
             <span>
-              Found <strong>{totalFilteredFaculty}</strong> matching faculty across <strong>{filteredData.length}</strong> departments for &ldquo;<span className="italic">{searchQuery}</span>&rdquo;
+              Found <strong className="text-[#C2410C] dark:text-[#FDBA74]">{totalFilteredFaculty}</strong> matching faculty across{" "}
+              <strong className="text-[#C2410C] dark:text-[#FDBA74]">{filteredData.length}</strong> departments for &ldquo;<span className="italic">{searchQuery}</span>&rdquo;
             </span>
-            <button
-              onClick={() => setSearchQuery("")}
-              className="cursor-pointer text-[#1f3351] font-bold underline hover:text-[#0f172a] dark:text-white dark:hover:text-slate-200"
-            >
+            <button onClick={() => setSearchQuery("")} className="cursor-pointer font-bold text-[#C2410C] underline hover:no-underline dark:text-[#FDBA74]">
               Clear Search
             </button>
           </div>
         )}
 
-        {/* Department Sections List (Heading -> HOD Profile with Image -> Rows of Faculty Data) */}
         {filteredData.length === 0 ? (
-          <div className="rounded-[24px] border border-[#e4ecf2] bg-white p-16 text-center shadow-xs dark:border-white/10 dark:bg-white/[0.03]">
-            <Building2 className="mx-auto h-12 w-12 text-[#94a3b8] dark:text-slate-500" />
-            <h3 className="mt-4 font-['Manrope',sans-serif] text-xl font-bold text-[#162740] dark:text-white">
-              No matching faculty found
-            </h3>
-            <p className="mt-1.5 text-sm text-[#64748b] dark:text-slate-400">
-              Try adjusting your search query or selecting a different department category.
-            </p>
+          <div className="rounded-[28px] border border-black/[0.06] bg-white p-16 text-center shadow-[0_16px_40px_rgba(19,42,82,0.08)] dark:border-white/10 dark:bg-white/[0.03]">
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-[#F97316] to-[#EA580C] text-white shadow-md">
+              <Building2 className="h-8 w-8" />
+            </span>
+            <h3 className="mt-5 font-['Manrope',sans-serif] text-2xl font-extrabold text-[#0b1f45] dark:text-white">No matching faculty found</h3>
+            <p className="mt-2 text-base font-medium text-black dark:text-slate-300">Try adjusting your search query or selecting a different department category.</p>
             <button
               onClick={() => {
                 setSearchQuery("");
                 setSelectedDeptFilter("all");
                 handleCategorySelect("All");
               }}
-              className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1f3351] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#15243b] dark:bg-white dark:text-[#0b172a] dark:hover:bg-slate-100"
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-linear-to-r from-[#F97316] to-[#EA580C] px-6 py-2.5 text-base font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.35)] transition-transform hover:-translate-y-0.5"
             >
               Reset Filters
             </button>
           </div>
         ) : (
           <div className="space-y-6">
-            {filteredData.map(({ department, hod, filteredMembers }) => {
-              const isOpen = !!expandedDepts[department.id];
-
-              return (
-                <DepartmentFacultySection
-                  key={department.id}
-                  department={department}
-                  hod={hod}
-                  members={filteredMembers}
-                  isOpen={isOpen}
-                  onToggle={() => toggleDept(department.id)}
-                  searchQuery={searchQuery}
-                  showDeptLink={true}
-                />
-              );
-            })}
+            {filteredData.map(({ department, hod, filteredMembers }) => (
+              <DepartmentFacultySection
+                key={department.id}
+                department={department}
+                hod={hod}
+                members={filteredMembers}
+                isOpen={!!expandedDepts[department.id]}
+                onToggle={() => toggleDept(department.id)}
+                searchQuery={searchQuery}
+                showDeptLink={true}
+              />
+            ))}
           </div>
         )}
       </div>
     </section>
+    </MotionConfig>
   );
 };
 
