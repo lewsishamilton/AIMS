@@ -22,6 +22,8 @@ import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
 import CookieSettingsPanel from "./CookieSettingsPanel";
 import { CharterIntro, CharterList, CharterNotice, CharterTiles } from "./CharterShowcase";
 import SpecialitiesShowcase, {
+  CentresIntro,
+  CentresShowcase,
   DiagnosticsIntro,
   DiagnosticsShowcase,
   HospitalFacilitiesShowcase,
@@ -507,11 +509,13 @@ const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
   "/services/super-specialities": SuperSpecialitiesShowcase,
   "/services/diagnostics": DiagnosticsShowcase,
   "/facilities/hospital": HospitalFacilitiesShowcase,
+  "/about/centres-of-excellence": CentresShowcase,
 };
 
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */
 type SectionLayout = { titles: string[]; Layout: React.FC<{ blocks: ContentBlock[] }> };
 const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
+  "/about/centres-of-excellence": [{ titles: ["What Makes a Centre of Excellence Here"], Layout: CentresIntro }],
   "/patient-care/citizen-charter": [
     { titles: ["General Information"], Layout: CharterIntro },
     { titles: ["Working Hours", "Staff Uniform"], Layout: CharterTiles },

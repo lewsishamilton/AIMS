@@ -252,6 +252,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
 
   // ── Discover & approvals ──
   "/about/centres-of-excellence": {
+    heroSubtitleStrong: true,
     sectionImages: { "What Makes a Centre of Excellence Here": IMG.microsurgery },
     cardImages: {
       "Cardiac Sciences": IMG.cathLab,

@@ -35,6 +35,7 @@ const MachinesPage = lazy(() => import("./pages/MachinesPage"))
 const AccreditationsPage = lazy(() => import("./pages/AccreditationsPage"))
 const VirtualTourPage = lazy(() => import("./pages/VirtualTourPage"))
 const PdfViewerSection = lazy(() => import("./layouts/PdfViewer"))
+const CommitteeRosterPage = lazy(() => import("./pages/CommitteeRosterPage"))
 const StaticRoute = lazy(() => import("./components/StaticRoute"))
 
 const TransportPage = lazy(() => import("./pages/TransportPage"))
@@ -53,7 +54,13 @@ function App() {
           <Route
             key={c.path}
             path={c.path}
-            element={<PdfViewerSection title={c.title} subtitle={c.subtitle} pdfUrl={c.pdfUrl} />}
+            element={
+              c.members ? (
+                <CommitteeRosterPage committee={c} />
+              ) : (
+                <PdfViewerSection title={c.title} subtitle={c.subtitle} pdfUrl={c.pdfUrl} />
+              )
+            }
           />
         ))}
 

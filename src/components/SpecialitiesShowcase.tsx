@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { SERVICE_PAGES } from "../data/pages/services";
 import { FACILITY_PAGES } from "../data/pages/facilities";
+import { DISCOVER_PAGES } from "../data/pages/discover";
 import type { StaticPageDef } from "./StaticPage";
 import { PAGE_MEDIA } from "../data/pageImages";
 import { Heading, KenBurns, PremiumKeyframes } from "./MbbsShowcase";
@@ -69,6 +70,12 @@ const ICONS: Record<string, LucideIcon> = {
   "Cardiac Cath Lab": HeartPulse,
   "Endoscopy & ERCP": Microscope,
   "Cardiac & Neuro Testing": Waves,
+  "Cardiac Sciences": HeartPulse,
+  Neurosciences: Brain,
+  "Renal Sciences": Droplets,
+  "Gastrointestinal Sciences": Activity,
+  "Trauma & Critical Care": Siren,
+  "Mother & Child": Baby,
   "Outpatient Department": ClipboardList,
   "Inpatient Department": BedDouble,
   "Critical Care": Activity,
@@ -402,5 +409,96 @@ export function HospitalFacilitiesShowcase() {
         { icon: Ambulance, value: "24×7", label: "Casualty, blood bank & ambulance" },
       ]}
     />
+  );
+}
+
+/** Centres of Excellence page cards. Facts: the number of centres and the two standards its intro names. */
+export function CentresShowcase() {
+  return (
+    <HospitalCardsGrid
+      path="/about/centres-of-excellence"
+      source={DISCOVER_PAGES}
+      pill="Approvals & Excellence"
+      title="Our Centres of Excellence"
+      intro="The units where AIMS has invested beyond the baseline: dedicated equipment, round-the-clock consultant cover and the case volume to stay sharp."
+      facts={(n) => [
+        { icon: HeartPulse, value: String(n), label: "Centres of excellence" },
+        { icon: Siren, value: "24×7", label: "Consultant cover" },
+        { icon: ScanLine, value: "Dedicated", label: "Equipment per centre" },
+      ]}
+    />
+  );
+}
+
+// The three tests named in "What Makes a Centre of Excellence Here".
+const PILLARS = [
+  { icon: ScanLine, title: "Dedicated equipment", text: "Not shared out of a general pool.", tone: "from-[#1E3A8A] to-[#3B82F6]" },
+  { icon: Siren, title: "Round-the-clock team", text: "Consultants at night and at weekends, not just on a Tuesday morning.", tone: "from-[#C2410C] to-[#F97316]" },
+  { icon: Activity, title: "Enough case volume", text: "So the team stays good at what it does.", tone: "from-[#047857] to-[#10B981]" },
+];
+
+/** "What Makes a Centre of Excellence Here" intro on the Centres of Excellence page. */
+export function CentresIntro({ blocks }: { blocks: ContentBlock[] }) {
+  const block = blocks[0];
+  const text = Array.isArray(block.content) ? block.content : block.content ? [block.content] : [];
+  return (
+    <section className="relative">
+      <PremiumKeyframes />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#F59E0B]/15 blur-3xl motion-safe:animate-[mbbs-blob_16s_ease-in-out_infinite]" />
+        <span className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#2563EB]/12 blur-3xl motion-safe:animate-[mbbs-blob_20s_ease-in-out_infinite_reverse]" />
+      </div>
+      <div className="relative grid items-stretch gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+        <motion.div {...rise()} className="flex flex-col justify-center">
+          <Heading pill="The AIMS Standard" title={block.title ?? "What Makes a Centre of Excellence Here"} align="left" />
+          <div className="mt-6 space-y-4 text-justify text-lg font-medium leading-[1.8] text-black [hyphens:auto] sm:text-xl dark:text-slate-100">
+            {text.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 60, rotate: 3 }}
+          whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1, ease: EASE }}
+          className="relative min-h-[340px] sm:min-h-[440px]"
+        >
+          <motion.span
+            aria-hidden="true"
+            className="absolute -inset-2 rounded-[34px] bg-linear-to-br from-[#F59E0B] via-[#F97316] to-[#2563EB]"
+            animate={{ rotate: [2, 3.5, 2] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="absolute inset-0 overflow-hidden rounded-[30px] border-4 border-white shadow-[0_28px_70px_rgba(19,42,82,0.25)] dark:border-white/10">
+            <KenBurns
+              images={[IMG.microsurgery, IMG.cathLab, IMG.neuroMicroscope, IMG.dialysis, IMG.icuVentilator, IMG.maternity]}
+              alt="Centres of excellence at Arundathi Hospital"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0b172a]/60 via-transparent to-transparent" />
+          </div>
+        </motion.div>
+      </div>
+
+      {/* The three tests, as pillars */}
+      <div className="relative mt-14 grid gap-5 md:grid-cols-3">
+        {PILLARS.map((p, i) => (
+          <motion.div
+            key={p.title}
+            {...rise(i * 0.12)}
+            className="group relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-6 shadow-[0_14px_36px_rgba(19,42,82,0.08)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(19,42,82,0.16)] dark:border-white/10 dark:bg-white/[0.04]"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB]" />
+            <span className="absolute right-5 top-4 font-['Manrope',sans-serif] text-5xl font-extrabold text-black/[0.06] dark:text-white/10">0{i + 1}</span>
+            <span className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${p.tone}`}>
+              <p.icon className="h-7 w-7" />
+            </span>
+            <h3 className="mt-4 font-['Manrope',sans-serif] text-xl font-extrabold text-[#0b1f45] sm:text-2xl dark:text-white">{p.title}</h3>
+            <p className="mt-1.5 text-base font-medium leading-relaxed text-black sm:text-lg dark:text-slate-100">{p.text}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
   );
 }
