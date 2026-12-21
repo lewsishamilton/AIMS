@@ -127,7 +127,9 @@ export interface TodayStats {
   ultrasound: number;
   mri: number;
   ct: number;
-  dental: number;
+  bloodBankRbc: number;
+  echo2d: number;
+  specialSurgeries: number;
   dialysis: number;
   endoscopy: number;
   cathLab: number;
@@ -147,7 +149,9 @@ export const TODAY_DEFAULTS: TodayStats = {
   ultrasound: 59,
   mri: 23,
   ct: 22,
-  dental: 22,
+  bloodBankRbc: 0,
+  echo2d: 0,
+  specialSurgeries: 0,
   dialysis: 10,
   endoscopy: 5,
   cathLab: 4,
@@ -175,12 +179,14 @@ export const TODAY_METRICS: TodayMetric[] = [
   { key: "biochemistry", label: "Biochemistry", group: "Laboratory" },
   { key: "pathology", label: "Pathology", group: "Laboratory" },
   { key: "microbiology", label: "Microbiology", group: "Laboratory" },
+  { key: "bloodBankRbc", label: "Blood Bank - Red Blood Cells", group: "Laboratory" },
   { key: "xray", label: "X-Ray", group: "Imaging" },
   { key: "ultrasound", label: "Ultrasound", group: "Imaging" },
   { key: "mri", label: "MRI", group: "Imaging" },
   { key: "ct", label: "CT", group: "Imaging" },
+  { key: "echo2d", label: "2D Echo", group: "Imaging" },
   { key: "surgeries", label: "Surgeries", group: "Procedures" },
-  { key: "dental", label: "Dental", group: "Procedures" },
+  { key: "specialSurgeries", label: "Special Surgeries", group: "Procedures" },
   { key: "dialysis", label: "Dialysis", group: "Procedures" },
   { key: "endoscopy", label: "Endoscopy", group: "Procedures" },
   { key: "cathLab", label: "Cath Lab", group: "Procedures" },
@@ -202,7 +208,9 @@ export const EMPTY_MANUAL_STATS: ManualStats = {
   ultrasound: "",
   mri: "",
   ct: "",
-  dental: "",
+  bloodBankRbc: "",
+  echo2d: "",
+  specialSurgeries: "",
   dialysis: "",
   endoscopy: "",
   cathLab: "",

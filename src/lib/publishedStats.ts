@@ -29,7 +29,8 @@ function normalizeStats(value: unknown): TodayStats | null {
   const source = value as Record<string, unknown>;
   const stats = {} as TodayStats;
   for (const { key } of TODAY_METRICS) {
-    const n = Number(source[key]);
+    // Stats added after these figures were published count as 0 until the next publish.
+    const n = source[key] === undefined || source[key] === null ? 0 : Number(source[key]);
     if (!Number.isFinite(n) || n < 0) return null;
     stats[key] = Math.round(n);
   }

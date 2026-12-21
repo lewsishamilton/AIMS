@@ -293,6 +293,7 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
     },
   },
   "/facilities/campus-life": {
+    heroSubtitleStrong: true,
     cardImages: {
       Hostels: IMG.hostel,
       "Food Court & Mess": g(facilityMods, "mess.webp"),

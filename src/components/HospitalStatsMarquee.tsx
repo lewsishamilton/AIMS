@@ -194,19 +194,33 @@ export const HospitalStatsMarquee: React.FC<HospitalStatsMarqueeProps> = ({
   // Every figure from the Today dataset scrolls across the ticker.
   const items = TODAY_METRICS.map((metric) => ({
     label: metric.label,
+    group: metric.group,
     value: metric.key === "opd" ? `${fmt(stats.opd)}+` : fmt(stats[metric.key]),
   }));
+
+  // A coloured dot per group, so Patients / Laboratory / Imaging / Procedures read at a glance.
+  const GROUP_DOT: Record<string, string> = {
+    Patients: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]",
+    Laboratory: "bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.8)]",
+    Imaging: "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]",
+    Procedures: "bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.8)]",
+  };
 
   const renderGroup = (copy: number) => (
     <ul className="flex items-center shrink-0" aria-hidden={copy > 0 || undefined}>
       {items.map((item, idx) => (
-        <li key={idx} className="flex items-center gap-2.5 whitespace-nowrap border-r border-white/15 px-5 sm:px-7">
-          <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/65">
-            {item.label}
+        <li key={idx} className="flex items-center whitespace-nowrap">
+          <span className="flex items-center gap-2.5 px-5 sm:px-6">
+            <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${GROUP_DOT[item.group] ?? "bg-white"}`} />
+            <span className="bg-linear-to-r from-[#F5D78E] via-[#FDE68A] to-[#FDBA74] bg-clip-text font-['Manrope',sans-serif] text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-transparent sm:text-[12.5px]">
+              {item.label}
+            </span>
+            <span className="font-['Manrope',sans-serif] text-base font-extrabold tabular-nums tracking-tight text-white drop-shadow-[0_1px_6px_rgba(255,255,255,0.25)] sm:text-[18px]">
+              {item.value}
+            </span>
           </span>
-          <span className="font-['Manrope',sans-serif] text-[15px] sm:text-base font-bold tabular-nums tracking-tight text-white">
-            {item.value}
-          </span>
+          {/* Gold diamond separator */}
+          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-linear-to-br from-[#F5D78E] to-[#D97706] opacity-80" />
         </li>
       ))}
     </ul>

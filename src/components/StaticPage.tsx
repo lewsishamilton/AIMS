@@ -22,6 +22,7 @@ import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
 import CookieSettingsPanel from "./CookieSettingsPanel";
 import { CharterIntro, CharterList, CharterNotice, CharterTiles } from "./CharterShowcase";
 import SpecialitiesShowcase, {
+  CampusLifeShowcase,
   CentresIntro,
   CentresShowcase,
   DiagnosticsIntro,
@@ -510,6 +511,7 @@ const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
   "/services/diagnostics": DiagnosticsShowcase,
   "/facilities/hospital": HospitalFacilitiesShowcase,
   "/about/centres-of-excellence": CentresShowcase,
+  "/facilities/campus-life": CampusLifeShowcase,
 };
 
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */

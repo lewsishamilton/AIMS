@@ -1,8 +1,16 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import type { ContentBlock } from "../data/types";
 import { IMG } from "../data/pageImages";
 import {
   Activity,
+  ArrowRight,
+  Bus,
+  Dumbbell,
+  House,
+  Medal,
+  Trophy,
+  UtensilsCrossed,
   Ambulance,
   BedDouble,
   ClipboardList,
@@ -70,6 +78,12 @@ const ICONS: Record<string, LucideIcon> = {
   "Cardiac Cath Lab": HeartPulse,
   "Endoscopy & ERCP": Microscope,
   "Cardiac & Neuro Testing": Waves,
+  Hostels: House,
+  "Food Court & Mess": UtensilsCrossed,
+  "Gymnasium & Fitness Centre": Dumbbell,
+  "Indoor Stadium": Trophy,
+  "Sports & Games": Medal,
+  Transportation: Bus,
   "Cardiac Sciences": HeartPulse,
   Neurosciences: Brain,
   "Renal Sciences": Droplets,
@@ -222,6 +236,19 @@ function HospitalCardsGrid({
                           </li>
                         ))}
                       </ul>
+                    )}
+                    {card.link && (
+                      <div className="mt-auto pt-6">
+                        <Link
+                          to={card.link.path}
+                          className="group/btn inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#F97316] to-[#EA580C] py-2 pl-5 pr-2 text-sm font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.35)] transition-transform duration-300 hover:-translate-y-0.5 sm:text-base"
+                        >
+                          {card.link.label}
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#EA580C] transition-transform duration-300 group-hover/btn:translate-x-0.5">
+                            <ArrowRight className="h-4 w-4" />
+                          </span>
+                        </Link>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -500,5 +527,23 @@ export function CentresIntro({ blocks }: { blocks: ContentBlock[] }) {
         ))}
       </div>
     </section>
+  );
+}
+
+/** Campus Life page cards. Facts: the number of facilities and two details its cards state. */
+export function CampusLifeShowcase() {
+  return (
+    <HospitalCardsGrid
+      path="/facilities/campus-life"
+      source={FACILITY_PAGES}
+      pill="Life at AIMS"
+      title="More Than a Campus"
+      intro="Hostels, food, fitness, sport and transport: the everyday comforts that keep a residential medical campus running alongside a working hospital."
+      facts={(n) => [
+        { icon: House, value: String(n), label: "Campus facilities" },
+        { icon: BedDouble, value: "Separate", label: "Boys' & girls' hostels" },
+        { icon: Bus, value: "College", label: "Bus service across Hyderabad" },
+      ]}
+    />
   );
 }

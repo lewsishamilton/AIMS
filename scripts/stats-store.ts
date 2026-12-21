@@ -15,7 +15,11 @@ import type { Workbook as ExcelWorkbook } from 'exceljs'
  * bundle: it uses Node APIs and the spreadsheet library.
  */
 
-/** Keep in sync with TODAY_METRICS in src/lib/hospitalStats.ts. */
+/**
+ * Keep in sync with TODAY_METRICS in src/lib/hospitalStats.ts.
+ * 'dental' is no longer shown on the website but stays here so its past figures remain in the
+ * history and workbook; new days record it as 0. A key missing from older data is read as 0.
+ */
 export const STAT_KEYS = [
   'opd',
   'admitted',
@@ -23,11 +27,14 @@ export const STAT_KEYS = [
   'biochemistry',
   'pathology',
   'microbiology',
+  'bloodBankRbc',
   'xray',
   'ultrasound',
   'mri',
   'ct',
+  'echo2d',
   'surgeries',
+  'specialSurgeries',
   'dental',
   'dialysis',
   'endoscopy',
@@ -53,12 +60,15 @@ export const STAT_METRICS: StatMetric[] = [
   { key: 'biochemistry', label: 'Biochemistry', group: 'Laboratory' },
   { key: 'pathology', label: 'Pathology', group: 'Laboratory' },
   { key: 'microbiology', label: 'Microbiology', group: 'Laboratory' },
+  { key: 'bloodBankRbc', label: 'Blood Bank - Red Blood Cells', group: 'Laboratory' },
   { key: 'xray', label: 'X-Ray', group: 'Imaging' },
   { key: 'ultrasound', label: 'Ultrasound', group: 'Imaging' },
   { key: 'mri', label: 'MRI', group: 'Imaging' },
   { key: 'ct', label: 'CT', group: 'Imaging' },
+  { key: 'echo2d', label: '2D Echo', group: 'Imaging' },
   { key: 'surgeries', label: 'Surgeries', group: 'Procedures' },
-  { key: 'dental', label: 'Dental', group: 'Procedures' },
+  { key: 'specialSurgeries', label: 'Special Surgeries', group: 'Procedures' },
+  { key: 'dental', label: 'Dental (no longer shown)', group: 'Procedures' },
   { key: 'dialysis', label: 'Dialysis', group: 'Procedures' },
   { key: 'endoscopy', label: 'Endoscopy', group: 'Procedures' },
   { key: 'cathLab', label: 'Cath Lab', group: 'Procedures' },
@@ -100,6 +110,12 @@ export function normalizeStats(value: unknown): StatValues | null {
   const source = value as Record<string, unknown>
   const stats = {} as StatValues
   for (const key of STAT_KEYS) {
+    // A stat added after a day was recorded (or retired from the editor) counts as 0, so older
+    // days are kept instead of being dropped from the history.
+    if (source[key] === undefined || source[key] === null || source[key] === '') {
+      stats[key] = 0
+      continue
+    }
     if (!isStatValue(source[key])) return null
     stats[key] = Number(source[key])
   }

@@ -284,7 +284,9 @@ function ownerStatsPlugin(mode: string, env: Record<string, string>): Plugin | n
 
         const stats = {} as StatValues
         for (const key of STAT_KEYS) {
-          const value = Number((statsInput as Record<string, unknown>)[key])
+          const raw = (statsInput as Record<string, unknown>)[key]
+          // Stats the editor no longer shows (e.g. dental) are recorded as 0.
+          const value = raw === undefined || raw === null || raw === '' ? 0 : Number(raw)
           if (!Number.isInteger(value) || value < 0 || value > 10_000_000) {
             sendJson(res, 400, {
               ok: false,
