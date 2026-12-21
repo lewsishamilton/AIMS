@@ -4,10 +4,10 @@ import FloatingPoster from "./FloatingPoster";
 const POPUP_IMAGE = "/images/admissions-popup.jpg?v=8";
 
 /**
- * Admissions poster, orbiting in a circular path around the home page.
+ * Admissions poster, held steady in the centre of the home page.
  *
- * The artwork is ~2:3 (682x1024), so width drives height; the cap keeps the
- * whole card inside the viewport on short laptop screens while leaving room to orbit.
+ * The artwork is ~2:3 (1024x1536), so width drives height; the cap keeps the
+ * whole card inside the viewport on short laptop screens.
  */
 export const AdmissionsPopup: React.FC = () => (
   <FloatingPoster
@@ -16,8 +16,8 @@ export const AdmissionsPopup: React.FC = () => (
     label="Admissions announcement poster"
     closeLabel="Close admissions poster"
     posterId="admissions"
-    motionMode="orbit"
-    widthClass="w-[min(86vw,380px,52svh)]"
+    staticCentered
+    widthClass="w-[min(86vw,400px,58svh)]"
   />
 );
 
