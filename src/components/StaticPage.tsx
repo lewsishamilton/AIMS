@@ -19,8 +19,10 @@ import AdmissionsShowcase from "./AdmissionsShowcase";
 import { groupSections } from "./ContentBlocks";
 import PgProgrammesShowcase from "./PgProgrammesShowcase";
 import AcademicFacilitiesShowcase from "./AcademicFacilitiesShowcase";
+import { InsuranceIntro, InsuranceRoutes } from "./InsuranceShowcase";
+import { FeedbackCommittees, FeedbackContact, FeedbackLadder, FeedbackPair } from "./FeedbackShowcase";
 import CookieSettingsPanel from "./CookieSettingsPanel";
-import { CharterIntro, CharterList, CharterNotice, CharterTiles } from "./CharterShowcase";
+import { CharterIntro, CharterList, CharterNotice, CharterTiles, StayDischarge, StayIntro } from "./CharterShowcase";
 import SpecialitiesShowcase, {
   CampusLifeShowcase,
   CentresIntro,
@@ -517,6 +519,24 @@ const PAGE_CARD_GRIDS: Record<string, React.FC | undefined> = {
 /** Purpose-built layouts for chosen sections of one page; `titles` names the section(s) each replaces. */
 type SectionLayout = { titles: string[]; Layout: React.FC<{ blocks: ContentBlock[] }> };
 const PAGE_SECTION_LAYOUTS: Record<string, SectionLayout[] | undefined> = {
+  "/patient-care/insurance": [
+    { titles: ["The Insurance Desk"], Layout: InsuranceIntro },
+    { titles: ["Planned Admission", "Emergency Admission"], Layout: InsuranceRoutes },
+    { titles: ["Documents Required"], Layout: CharterList },
+    { titles: ["Non-Admissible Items", "Schemes & Panels"], Layout: CharterTiles },
+  ],
+  "/patient-care/feedback": [
+    { titles: ["Who to Approach"], Layout: FeedbackLadder },
+    { titles: ["What Happens Next", "Helps Us Act Faster"], Layout: FeedbackPair },
+    { titles: ["Specialised Committees"], Layout: FeedbackCommittees },
+    { titles: ["Reach Us"], Layout: FeedbackContact },
+  ],
+  "/patient-care/admission-discharge": [
+    { titles: ["Getting Admitted"], Layout: StayIntro },
+    { titles: ["Bring With You", "During the Stay"], Layout: CharterTiles },
+    { titles: ["Discharge"], Layout: StayDischarge },
+    { titles: ["Before You Leave", "Medical Records"], Layout: CharterTiles },
+  ],
   "/about/centres-of-excellence": [{ titles: ["What Makes a Centre of Excellence Here"], Layout: CentresIntro }],
   "/patient-care/citizen-charter": [
     { titles: ["General Information"], Layout: CharterIntro },

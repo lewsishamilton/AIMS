@@ -29,8 +29,8 @@ const FEEDBACK_TOPICS = [
 ];
 
 const inputClass =
-  "w-full px-4 py-3 rounded-xl bg-[#f8fafc] dark:bg-white/5 border border-[#dce8ee] dark:border-white/15 text-[#1f3351] dark:text-white placeholder-[#94a3b8] dark:placeholder-slate-400 text-sm focus:bg-white dark:focus:bg-white/10 focus:border-[#1f3351] dark:focus:border-teal-400 focus:ring-2 focus:ring-[#1f3351]/10 outline-none transition-all";
-const labelClass = "block text-xs font-bold uppercase tracking-wider text-[#1f3351] dark:text-slate-200 mb-1.5";
+  "w-full px-4 py-3.5 rounded-2xl bg-[#FAF9F5] dark:bg-white/5 border-2 border-black/10 dark:border-white/15 text-black dark:text-white placeholder-black/45 dark:placeholder-slate-400 text-base font-medium focus:bg-white dark:focus:bg-white/10 focus:border-[#F97316] focus:ring-4 focus:ring-[#F97316]/15 outline-none transition-all";
+const labelClass = "block text-sm font-extrabold uppercase tracking-[0.08em] text-black dark:text-slate-200 mb-2";
 
 // "YYYY-MM-DDTHH:mm" in local time, the format datetime-local inputs use.
 const nowLocal = () => {
@@ -164,11 +164,17 @@ const ComplaintsFeedbackForm: React.FC = () => {
   const topics = kind === "complaint" ? COMPLAINT_TOPICS : FEEDBACK_TOPICS;
 
   return (
-    <div className="rounded-[24px] border border-[#1f3351]/15 dark:border-white/15 bg-white dark:bg-white/[0.04] p-5 sm:p-8 lg:p-10 shadow-[0_10px_35px_rgba(13,35,70,0.05)]">
-      <h2 className="font-['Manrope',sans-serif] text-xl sm:text-2xl font-semibold text-[#1f3351] dark:text-white">
-        Share a complaint or feedback
+    <div className="rounded-[32px] bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB] p-[2px] shadow-[0_24px_60px_rgba(19,42,82,0.14)]">
+    <div className="rounded-[30px] bg-white dark:bg-[#0b1626] p-5 sm:p-8 lg:p-10">
+      <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#EA580C] dark:text-[#FDBA74]">
+        <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#F97316]" />
+        Your voice matters
+      </span>
+      <h2 className="mt-4 font-['Manrope',sans-serif] text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b1f45] dark:text-white">
+        Share a complaint or{" "}
+        <span className="bg-linear-to-r from-[#F97316] via-[#F59E0B] to-[#2563EB] bg-clip-text text-transparent">feedback</span>
       </h2>
-      <p className="mt-1 text-sm text-[#1f3351]/75 dark:text-slate-300">
+      <p className="mt-2 text-base sm:text-lg font-medium text-black dark:text-slate-300">
         It goes straight to the hospital administration. Fields marked <Req /> are required.
       </p>
 
@@ -191,8 +197,8 @@ const ComplaintsFeedbackForm: React.FC = () => {
                 onClick={() => switchKind(value)}
                 className={`flex items-center gap-2.5 sm:gap-3 text-left p-3 sm:p-4 min-h-14 rounded-2xl border-2 transition-all cursor-pointer ${
                   active
-                    ? "border-[#1f3351] bg-[#1f3351] text-white dark:border-white dark:bg-white dark:text-[#1f3351]"
-                    : "border-[#1f3351]/15 bg-[#fbfaf5] text-[#1f3351] hover:border-[#1f3351]/40 dark:border-white/15 dark:bg-transparent dark:text-white"
+                    ? "border-transparent bg-linear-to-r from-[#F97316] to-[#EA580C] text-white shadow-[0_10px_24px_rgba(249,115,22,0.35)]"
+                    : "border-black/10 bg-[#FAF9F5] text-black hover:border-[#F97316]/50 dark:border-white/15 dark:bg-transparent dark:text-white"
                 }`}
               >
                 <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" aria-hidden="true" />
@@ -382,12 +388,13 @@ const ComplaintsFeedbackForm: React.FC = () => {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-8 rounded-xl bg-[#1f3351] hover:bg-[#0d2346] text-white dark:bg-white dark:text-[#1f3351] text-sm font-semibold shadow-sm transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-13 px-9 rounded-full bg-linear-to-r from-[#F97316] to-[#EA580C] text-white text-base font-bold shadow-[0_10px_24px_rgba(249,115,22,0.35)] transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
           >
             {status === "sending" ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Send className="w-4 h-4" aria-hidden="true" />}
             {status === "sending" ? "Sending..." : kind === "complaint" ? "Send complaint" : "Send feedback"}
           </button>
         </form>
+    </div>
     </div>
   );
 };

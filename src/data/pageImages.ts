@@ -187,6 +187,9 @@ export const PAGE_MEDIA: Record<string, PageMedia> = {
   "/admissions/criteria": { heroSubtitleStrong: true },
   "/admissions/seat-matrix": { heroSubtitleStrong: true },
   "/patient-care/citizen-charter": { heroSubtitleStrong: true },
+  "/patient-care/admission-discharge": { heroSubtitleStrong: true },
+  "/patient-care/feedback": { heroSubtitleStrong: true },
+  "/patient-care/insurance": { heroSubtitleStrong: true },
   "/admissions": { heroSubtitleStrong: true },
   "/approvals/government": { heroSubtitleStrong: true },
 

@@ -3,7 +3,18 @@ import {
   Accessibility,
   AlarmClock,
   BadgeCheck,
+  BedDouble,
+  BriefcaseMedical,
   Building2,
+  ClipboardCheck,
+  DoorOpen,
+  FileCheck2,
+  FileWarning,
+  FolderOpen,
+  Landmark,
+  Hospital,
+  Pill,
+  Receipt,
   Check,
   Clock,
   Coffee,
@@ -26,7 +37,8 @@ import { IMG } from "../data/pageImages";
 import { Heading, KenBurns, PremiumKeyframes } from "./MbbsShowcase";
 
 /*
- * Premium layouts for the Citizen Charter page (/patient-care/citizen-charter). Each replaces a group of sections
+ * Premium layouts for the Citizen Charter (/patient-care/citizen-charter) and Admission & Discharge
+ * (/patient-care/admission-discharge) pages. Each replaces a group of sections
  * of the standard static page; the words still come from data/pages/patientCare.ts.
  */
 
@@ -52,6 +64,12 @@ const ICONS: Record<string, LucideIcon> = {
   "Medical Certificates": FileText,
   "Patient Assistance": Accessibility,
   "Visiting Hours": Users,
+  "Bring With You": BriefcaseMedical,
+  "During the Stay": BedDouble,
+  "Before You Leave": ClipboardCheck,
+  "Medical Records": FolderOpen,
+  "Non-Admissible Items": FileWarning,
+  "Schemes & Panels": Landmark,
 };
 
 const TONES = [
@@ -217,6 +235,7 @@ const LIST_LOOKS: Record<string, { pill: string; icon: LucideIcon; photos: strin
   "Casualty and Emergency Services": { pill: "24×7 Emergency", icon: Siren, photos: [IMG.hospitalPorch, IMG.icuVentilator, IMG.otTeam], tone: "from-[#DC2626] to-[#F97316]" },
   "Support Services and Facilities": { pill: "Patient Comfort", icon: HeartHandshake, photos: [IMG.atrium, IMG.lobbyCorridor, IMG.opdWaiting], tone: "from-[#047857] to-[#10B981]" },
   "Eligibility for MBBS Admissions": { pill: "Admissions", icon: GraduationCap, photos: [IMG.collegeBuildingFront, IMG.meuLectureHall, IMG.examHall], tone: "from-[#1E3A8A] to-[#3B82F6]" },
+  "Documents Required": { pill: "Keep These Ready", icon: FileCheck2, photos: [IMG.atrium, IMG.lobbyCorridor, IMG.hospitalPorch], tone: "from-[#047857] to-[#10B981]" },
 };
 
 export function CharterList({ blocks }: { blocks: ContentBlock[] }) {
@@ -307,5 +326,148 @@ export function CharterNotice({ blocks }: { blocks: ContentBlock[] }) {
         </div>
       </div>
     </motion.section>
+  );
+}
+
+/* ───────────────────────── Admission & Discharge ───────────────────────── */
+
+const STAY_JOURNEY = [
+  { icon: Hospital, label: "Admission", text: "Consultant's decision · admission slip", tone: "from-[#1E3A8A] to-[#3B82F6]" },
+  { icon: BedDouble, label: "Your stay", text: "Care, daily rounds, one attendant", tone: "from-[#C2410C] to-[#F97316]" },
+  { icon: DoorOpen, label: "Discharge", text: "Summary, medicines, follow-up", tone: "from-[#047857] to-[#10B981]" },
+];
+
+/** "Getting Admitted": text, the three-stage journey and a photo slideshow. */
+export function StayIntro({ blocks }: { blocks: ContentBlock[] }) {
+  const block = blocks[0];
+  return (
+    <section className="relative">
+      <PremiumKeyframes />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#F97316]/15 blur-3xl motion-safe:animate-[mbbs-blob_16s_ease-in-out_infinite]" />
+        <span className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#2563EB]/12 blur-3xl motion-safe:animate-[mbbs-blob_20s_ease-in-out_infinite_reverse]" />
+      </div>
+      <div className="relative grid items-stretch gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+        <motion.div {...rise()} className="flex flex-col justify-center">
+          <Heading pill="Step 1 · Admission" title={block.title ?? "Getting Admitted"} align="left" />
+          <div className="mt-6 space-y-4 text-justify text-lg font-medium leading-[1.8] text-black [hyphens:auto] sm:text-xl dark:text-slate-100">
+            {paragraphs(block.content).map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-linear-to-r from-[#DC2626] to-[#F97316] px-4 py-2 text-sm font-bold text-white shadow-md sm:text-base">
+            <Siren className="h-4 w-4" /> Emergency admissions are processed immediately
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 60, rotate: 3 }}
+          whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1, ease: EASE }}
+          className="relative min-h-[320px] sm:min-h-[420px]"
+        >
+          <motion.span
+            aria-hidden="true"
+            className="absolute -inset-2 rounded-[34px] bg-linear-to-br from-[#F97316] via-[#F59E0B] to-[#2563EB]"
+            animate={{ rotate: [2, 3.5, 2] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="absolute inset-0 overflow-hidden rounded-[30px] border-4 border-white shadow-[0_28px_70px_rgba(19,42,82,0.25)] dark:border-white/10">
+            <KenBurns images={[IMG.hospitalPorch, IMG.atrium, IMG.lobbyCorridor, IMG.icuVentilator, IMG.opdWaiting]} alt="Arundathi Hospital" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0b172a]/60 via-transparent to-transparent" />
+          </div>
+        </motion.div>
+      </div>
+
+      {/* The patient's journey, drawn in as it scrolls into view */}
+      <div className="relative mt-14">
+        <div aria-hidden="true" className="absolute left-[16%] right-[16%] top-8 hidden h-1 rounded-full bg-black/[0.06] md:block dark:bg-white/10" />
+        <motion.div
+          aria-hidden="true"
+          className="absolute left-[16%] right-[16%] top-8 hidden h-1 origin-left rounded-full bg-linear-to-r from-[#2563EB] via-[#F97316] to-[#10B981] md:block"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 1.6, ease: EASE }}
+        />
+        <ol className="relative grid gap-6 md:grid-cols-3">
+          {STAY_JOURNEY.map((j, i) => (
+            <motion.li
+              key={j.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 + i * 0.3, ease: EASE }}
+              className="flex flex-col items-center text-center"
+            >
+              <span className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-lg ring-4 ring-[#FAF9F5] dark:ring-[#0b1626] ${j.tone}`}>
+                <j.icon className="h-7 w-7" />
+              </span>
+              <span className="mt-3 text-sm font-extrabold uppercase tracking-[0.12em] text-[#C2410C] dark:text-[#FDBA74]">Stage {i + 1}</span>
+              <span className="mt-0.5 font-['Manrope',sans-serif] text-xl font-extrabold text-[#0b1f45] sm:text-2xl dark:text-white">{j.label}</span>
+              <span className="mt-1 text-base font-semibold text-black sm:text-lg dark:text-slate-200">{j.text}</span>
+            </motion.li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const DISCHARGE_STEPS = [
+  { icon: FileText, label: "Discharge summary", text: "Prepared by the ward", tone: "from-[#1E3A8A] to-[#3B82F6]" },
+  { icon: Pill, label: "Pharmacy returns", text: "Unused items returned", tone: "from-[#5B21B6] to-[#8B5CF6]" },
+  { icon: Receipt, label: "Final bill", text: "Issued by the billing desk", tone: "from-[#047857] to-[#10B981]" },
+];
+
+/** "Discharge": a photo panel, the text and the three discharge steps. */
+export function StayDischarge({ blocks }: { blocks: ContentBlock[] }) {
+  const block = blocks[0];
+  return (
+    <section className="relative">
+      <motion.div {...rise()} className="mb-10">
+        <Heading pill="Step 3 · Going Home" title={block.title ?? "Discharge"} />
+      </motion.div>
+      <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, ease: EASE }}
+          className="relative min-h-[300px] overflow-hidden rounded-[30px] border-4 border-white shadow-[0_24px_60px_rgba(19,42,82,0.2)] dark:border-white/10"
+        >
+          <KenBurns images={[IMG.hospitalPorch, IMG.lobbyCorridor, IMG.atrium]} alt="Arundathi Hospital" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0b172a]/70 via-transparent to-transparent" />
+          <span className="pointer-events-none absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-extrabold text-black shadow-md">
+            <DoorOpen className="h-4 w-4 text-[#10B981]" /> Discharge date set by your consultant
+          </span>
+        </motion.div>
+
+        <motion.div {...rise(0.1)} className="flex flex-col justify-center">
+          <div className="space-y-4 text-justify text-lg font-medium leading-[1.8] text-black [hyphens:auto] sm:text-xl dark:text-slate-100">
+            {paragraphs(block.content).map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-7 grid gap-4 sm:grid-cols-3">
+            {DISCHARGE_STEPS.map((d, i) => (
+              <motion.div
+                key={d.label}
+                {...rise(0.15 + i * 0.1)}
+                className="group relative overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_10px_28px_rgba(19,42,82,0.08)] transition-all duration-300 hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/[0.04]"
+              >
+                <span className="absolute right-3 top-2 font-['Manrope',sans-serif] text-3xl font-extrabold text-black/[0.06] dark:text-white/10">0{i + 1}</span>
+                <span className={`flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br text-white shadow-md transition-transform duration-300 group-hover:scale-110 ${d.tone}`}>
+                  <d.icon className="h-5 w-5" />
+                </span>
+                <p className="mt-3 font-['Manrope',sans-serif] text-lg font-extrabold leading-tight text-[#0b1f45] dark:text-white">{d.label}</p>
+                <p className="mt-0.5 text-sm font-semibold text-black sm:text-base dark:text-slate-200">{d.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 }
