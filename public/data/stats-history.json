@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T10:54:03.054Z",
+  "updatedAt": "2026-12-22T04:42:10.686Z",
   "entries": [
     {
       "date": "2026-11-05",
@@ -245,6 +245,31 @@
         "echo2d": 36,
         "surgeries": 21,
         "specialSurgeries": 5,
+        "dental": 0,
+        "dialysis": 6,
+        "endoscopy": 3,
+        "cathLab": 4,
+        "ercp": 2
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "updatedAt": "2026-12-22T04:42:10.686Z",
+      "stats": {
+        "opd": 1430,
+        "admitted": 92,
+        "discharges": 32,
+        "biochemistry": 729,
+        "pathology": 324,
+        "microbiology": 157,
+        "bloodBankRbc": 4,
+        "xray": 110,
+        "ultrasound": 53,
+        "mri": 11,
+        "ct": 10,
+        "echo2d": 21,
+        "surgeries": 25,
+        "specialSurgeries": 17,
         "dental": 0,
         "dialysis": 6,
         "endoscopy": 3,
