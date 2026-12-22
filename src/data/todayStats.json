@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "updatedAt": "2026-12-22T04:42:10.686Z",
+  "updatedAt": "2026-12-22T04:45:42.918Z",
   "stats": {
     "opd": 1430,
     "admitted": 92,
@@ -9,6 +9,7 @@
     "pathology": 324,
     "microbiology": 157,
     "bloodBankRbc": 4,
+    "bloodBankFfp": 2,
     "xray": 110,
     "ultrasound": 53,
     "mri": 11,
