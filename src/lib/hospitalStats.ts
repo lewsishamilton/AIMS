@@ -128,6 +128,7 @@ export interface TodayStats {
   mri: number;
   ct: number;
   bloodBankRbc: number;
+  bloodBankFfp: number;
   echo2d: number;
   specialSurgeries: number;
   dialysis: number;
@@ -150,6 +151,7 @@ export const TODAY_DEFAULTS: TodayStats = {
   mri: 23,
   ct: 22,
   bloodBankRbc: 0,
+  bloodBankFfp: 0,
   echo2d: 0,
   specialSurgeries: 0,
   dialysis: 10,
@@ -180,6 +182,7 @@ export const TODAY_METRICS: TodayMetric[] = [
   { key: "pathology", label: "Pathology", group: "Laboratory" },
   { key: "microbiology", label: "Microbiology", group: "Laboratory" },
   { key: "bloodBankRbc", label: "Blood Bank - Red Blood Cells", group: "Laboratory" },
+  { key: "bloodBankFfp", label: "Blood Bank - Fresh Frozen Plasma", group: "Laboratory" },
   { key: "xray", label: "X-Ray", group: "Imaging" },
   { key: "ultrasound", label: "Ultrasound", group: "Imaging" },
   { key: "mri", label: "MRI", group: "Imaging" },
@@ -209,6 +212,7 @@ export const EMPTY_MANUAL_STATS: ManualStats = {
   mri: "",
   ct: "",
   bloodBankRbc: "",
+  bloodBankFfp: "",
   echo2d: "",
   specialSurgeries: "",
   dialysis: "",
