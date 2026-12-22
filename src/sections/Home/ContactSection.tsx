@@ -135,19 +135,11 @@ export const ContactSection: React.FC = () => {
         throw new Error(data.message || "Unable to send message.");
       }
     } catch (err: unknown) {
-      console.warn(
-        "FormSubmit encountered an error, triggering mail client fallback:",
-        err
+      console.warn("Contact form was not delivered:", err);
+      // Never claim success when nothing was sent: keep what the visitor typed and show how else to reach us.
+      setErrorMessage(
+        `We couldn't send your message just now. Please try again, or email ${targetEmail} or call ${CONTACT.admissionsPhone}.`
       );
-      // Fallback: trigger user's default email client pre-filled to arundathihospital@gmail.com
-      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(
-        subjectLine
-      )}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nSubject: ${formData.subject || "General Inquiry"
-        }\n\nMessage:\n${formData.message}`
-      )}`;
-      window.location.href = mailtoUrl;
-      setIsSubmitted(true);
     } finally {
       setIsSubmitting(false);
     }
