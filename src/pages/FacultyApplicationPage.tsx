@@ -17,6 +17,7 @@ import {
   buildApplicationPdf,
   postTitle,
   durationText,
+  emailSummary,
   emptyApplication,
   fileSlug,
   type ExperienceRow,
@@ -584,12 +585,10 @@ function ApplicationForm() {
 
       {/* Relay form: a normal multipart POST to FormSubmit carrying the PDF. Kept outside the main form (forms can't nest). */}
       <form ref={relayForm} action={`https://formsubmit.co/${RECRUITMENT_EMAIL}`} method="POST" encType="multipart/form-data" className="hidden" aria-hidden="true">
-        <input type="hidden" name="Post applied for" value={app.post} />
-        <input type="hidden" name="Department" value={app.department} />
-        <input type="hidden" name="Candidate name" value={app.name} />
-        <input type="hidden" name="Mobile" value={app.mobile} />
-        <input type="hidden" name="email" value={app.email} />
-        <input type="hidden" name="Full application" value="Attached as PDF" />
+        {emailSummary(app).map(([name, value]) => (
+          <input key={name} type="hidden" name={name} value={value} />
+        ))}
+        <input type="hidden" name="Full application" value="See the attached PDF" />
         <input type="hidden" name="_subject" value={`[AIMS Careers] Faculty application – ${postTitle(app)} – ${app.name}`} />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_autoresponse" value={`${THANK_YOU}\n\n– Arundathi Institute of Medical Sciences, Dundigal, Hyderabad`} />

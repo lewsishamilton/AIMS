@@ -257,6 +257,36 @@ const today = () => {
 export const postTitle = (a: Pick<FacultyApplication, "post" | "department">) =>
   [a.post, a.department].filter(Boolean).join(" – ");
 
+/**
+ * Rows for the notification email's table, so an application can be shortlisted without opening
+ * the PDF. Address, date of birth, religion and caste are deliberately left to the PDF.
+ */
+export const emailSummary = (a: FacultyApplication): [label: string, value: string][] => [
+  ["Post applied for", a.post],
+  ["Department", a.department],
+  ["Candidate name", a.name],
+  ["Mobile", a.mobile],
+  ["email", a.email], // FormSubmit replies to the field with this exact name
+  [
+    "Qualifications",
+    QUALIFICATION_DEGREES.flatMap((deg, i) => {
+      const q = a.qualifications[i];
+      return q.notApplicable ? [] : [`${deg} (${q.year}) – ${q.college}, ${q.university} – ${q.marks}`];
+    }).join("; ") || "None",
+  ],
+  ["Medical council registration", `${a.registrationNumber}, ${formatDate(a.registrationDate)} – ${a.stateMedicalCouncil}`],
+  ["Present place of working", a.presentWorking],
+  ["Total teaching experience", a.totalTeachingExperience],
+  [
+    "Teaching posts held",
+    EXPERIENCE_DESIGNATIONS.flatMap((des, i) => {
+      const e = a.experience[i];
+      return e.notApplicable ? [] : [`${des}, ${e.department} – ${e.institution} – ${durationText(e.from, e.to)}`];
+    }).join("; ") || "None",
+  ],
+  ["Research articles", `International: ${a.internationalJournals}, National: ${a.nationalJournals}, State / Institutional: ${a.stateJournals}`],
+];
+
 /** Safe file name part from the candidate's name. */
 export const fileSlug = (s: string) =>
   s.trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "Applicant";
